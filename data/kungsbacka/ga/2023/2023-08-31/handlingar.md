@@ -14,7 +14,7 @@ bytes: null
 sidor: null
 hamtad: 2026-10-13T00:58:19+00:00
 konverterad: null
-pipeline: kommunhandlingar 0.12.0
+pipeline: kommunhandlingar 0.20.0
 kvalitet: ej-hamtad
 fel: kapad
 kvalitet_per_sida: null
