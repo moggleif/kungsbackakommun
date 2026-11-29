@@ -45,6 +45,7 @@ inte här. Regionens beslut står i dess PR-texter.
 | 0131 | [regionhalland PR #88](https://github.com/moggleif/regionhalland/pull/88) |
 | 0132 | [regionhalland PR #89](https://github.com/moggleif/regionhalland/pull/89) |
 | 0134 | [regionhalland PR #92](https://github.com/moggleif/regionhalland/pull/92) |
+| 0135 | [regionhalland PR #93](https://github.com/moggleif/regionhalland/pull/93) |
 
 Ett nummer i tabellen är upptaget också om PR:en där stängs utan merge.
 En ny ADR här tar numret efter det högsta i indexet och i tabellen.
