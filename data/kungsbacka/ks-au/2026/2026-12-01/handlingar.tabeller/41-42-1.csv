@@ -1,0 +1,33 @@
+Verksamhetstyp:,2. Ge verksamhetsstöd,,,,
+Verksamhetsområde:,2.1. Informationsförvaltning,,,,
+Processgrupp:,2.1.1. Informationssäkerhet,,,,
+Process:,2.1.1.1 Hantera informationssäkerhet,,,,
+Aktivitet,Handling,Förvaring,Format,Bevara/Gallra,Anmärkning
+Informationsklassa,"Rutin för
+informationsklassificering",Samarbetsrum,Digitalt,Vid inaktualitet,Uppdateras kontinuerligt.
+,Mall,Samarbetsrum,Digitalt,Vid inaktualitet,"Avser exempelvis mall för
+informationsklassning. Uppdateras
+kontinuerligt."
+,"Protokoll för klassificering av
+informationstillgångar",Diarium,Digitalt,Bevaras,Diarieförs hos respektive förvaltning.
+"Hantera incidenter
+enligt NIS2-direktivet","Incidentrapporteringsformulär
+(skede 1, 2 och 3)",Diarium,Digitalt,Bevaras,"Incidentrapporteringsformuläret finns
+på myndigheten för samhällsskydd och
+beredskaps hemsida."
+,"Komplettering till
+incidentrapporteringsformulär",Diarium,Digitalt,Bevaras,
+,"Bekräftelse från MSB om att
+ärende har mottagits",Diarium,Digitalt,Bevaras,
+,"Bekräftelse från IVO om att
+rapporten har mottagits",Diarium,Digitalt,Bevaras,
+,Planering,Diarium,Digitalt,Bevaras,"Exempel på planering: Akut planering
+och långsiktig planering."
+"Systematisk
+informationssäkerhet",Analys,Diarium,Digitalt,Bevaras,"Exempelvis GAP-analys, riskanalys,
+verksamhetsanalys och
+omvärldsanalys."
+,Kontinuitetsplan,Diarium,Digitalt,Bevaras,
+,Årsrapport,Diarium,Digitalt,Bevaras,"För beslut i förvaltningsledning, se
+ledingsprocess 1.1.3.1 Överlägga och
+besluta"
