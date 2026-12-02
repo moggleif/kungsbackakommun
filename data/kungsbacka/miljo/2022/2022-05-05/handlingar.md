@@ -16,7 +16,7 @@ hamtad: 2026-10-26T10:19:08+00:00
 konverterad: null
 pipeline: kommunhandlingar 0.20.0
 kvalitet: ej-hamtad
-fel: kapad
+fel: http-404
 kvalitet_per_sida: null
 tal_obekraftade: null
 figurer: null
