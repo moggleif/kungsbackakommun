@@ -1,8 +1,10 @@
-# Kalibreringen av väg H (K84, ADR-0105): väg H mäts på textlagersidor ur
-# poolen, med textlagret som facit. Körs för hand och i varje PR som ändrar
-# regeln, mätningen, OCR-läsningen eller beroendena, där Dependabot byter
-# motor och modell. Faller när en bekräftad sida har ett fel eller när för
-# få sidor gick att mäta.
+# Kalibreringen av väg H (K84, ADR-0105, ADR-0138): väg H mäts på
+# textlagersidor, med textlagret som facit. I varje PR som ändrar regeln,
+# mätningen, OCR-läsningen eller beroendena, där Dependabot byter motor och
+# modell, mäts det frysta urvalet, så att bara en kodändring fäller
+# kontrollen. En gång i månaden, och för hand när "poolen" är vald, mäts
+# ett nytt urval ur poolen, så att nya sorters sidor prövas för sig. Faller
+# när en bekräftad sida har ett fel eller när för få sidor gick att mäta.
 name: Kalibrering av väg H
 
 on:
@@ -11,6 +13,12 @@ on:
       antal:
         description: Antal sidor
         default: "300"
+      poolen:
+        description: Nytt urval ur poolen i stället för det frysta
+        type: boolean
+        default: false
+  schedule:
+    - cron: "17 3 1 * *"
   pull_request:
     paths:
       - src/kommunhandlingar/konvertering/vag_h.py
@@ -51,9 +59,15 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-swe
       - uses: ./.github/actions/installera
       - name: Mätningen
-        run: python -m kommunhandlingar.kalibrering data kalibrering --antal "${ANTAL:-300}"
+        run: |
+          urval=(--urval src/kommunhandlingar/kalibrering/urval.csv)
+          if [ "$HANDELSE" = schedule ] || [ "$POOLEN" = true ]; then urval=(); fi
+          python -m kommunhandlingar.kalibrering data kalibrering \
+            --antal "${ANTAL:-300}" "${urval[@]}"
         env:
           ANTAL: ${{ inputs.antal }}
+          POOLEN: ${{ inputs.poolen }}
+          HANDELSE: ${{ github.event_name }}
       - name: Rapporten i sammanfattningen
         if: always()
         run: cat kalibrering/rapport.md >> "$GITHUB_STEP_SUMMARY"

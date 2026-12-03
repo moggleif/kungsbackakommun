@@ -1,4 +1,4 @@
-"""Krav: K84 i docs/02-KRAV.md, ADR-0005, ADR-0105 och ADR-0116.
+"""Krav: K84 i docs/02-KRAV.md, ADR-0005, ADR-0105, ADR-0116 och ADR-0138.
 Test: tests/test_vag_h.py.
 
 Väg H avgör en rad som RapidOCR och Tesseract har läst. Raden är bekräftad
@@ -16,8 +16,10 @@ kring ett bindestreck eller minustecken kvar, eftersom `116 −4` är två
 tal och inte `116-4`.
 
 En rad där en siffra står direkt intill en bokstav i någon av de två
-läsningarna bekräftas aldrig. Där läser båda motorerna gärna en bokstav
-som en siffra på samma sätt, som `Kl.` som `K1.`. Inte heller en rad där
+läsningarna bekräftas aldrig, och inte heller en rad där en siffra står
+före ett snedstreck och en bokstav. Där läser båda motorerna gärna en
+bokstav som en siffra på samma sätt, som `Kl.` som `K1.` och `l/s` som
+`1/s`. Inte heller en rad där
 `o` eller `O` står utan en bokstav intill i någon av läsningarna
 (`Årskurs o`, `o-5`, `o,5 %`, `(o)`), eftersom nollan i ett typsnitt med
 gemena siffror, som Georgia, ser ut som ett `o`, och båda motorerna läser
@@ -35,7 +37,7 @@ TAL = re.compile(r"-?\d+(?:[,.:/-]\d+)*%?")
 STRECK = str.maketrans(dict.fromkeys("−–—‐‑‒", "-"))
 KRING_TANKSTRECK = re.compile(r"(?<=\d)(?: *[–—][-–—]* *| +- +)(?=\d)")
 PROCENT = re.compile(r"(\d) %")
-BOKSTAV_VID_SIFFRA = re.compile(r"[^\W\d_]\d|\d[^\W\d_]")
+BOKSTAV_VID_SIFFRA = re.compile(r"[^\W\d_]\d|\d/?[^\W\d_]")
 KRING_KOLON = re.compile(r"(?<=\d) *: *(?=\d)")
 BOKSTAV = r"[^\W\d_]"
 O_SOM_NOLLA = re.compile(

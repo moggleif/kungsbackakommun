@@ -1,10 +1,13 @@
-"""Krav: K84 i docs/02-KRAV.md och ADR-0105. Test: tests/test_kalibrering.py.
+"""Krav: K84 i docs/02-KRAV.md, ADR-0105 och ADR-0138. Test: tests/test_kalibrering.py.
 
 `python -m kommunhandlingar.kalibrering <datakatalog> <utkatalog> [--antal N]
-[--fro F]`. Väljer textlagersidor ur poolen (`urval`), hämtar varje PDF
-med poolens hämtning och kontrollerar dess sha256, mäter väg H på sidorna
-(`matning`) och skriver `rader.csv` och `rapport.md` i utkatalogen.
-Dokumenten tas i urvalets ordning tills `--antal` sidor är mätta. Är
+[--fro F] [--urval CSV]`. Väljer textlagersidor ur poolen (`urval`), eller
+läser dem ur ett fryst urval, hämtar varje PDF med poolens hämtning och
+kontrollerar dess sha256, mäter väg H på sidorna (`matning`) och skriver
+`rader.csv` och `rapport.md` i utkatalogen. Dokumenten tas i urvalets
+ordning tills `--antal` sidor är mätta. `urval.csv` i utkatalogen är de
+dokument som prövades och de 40 som står närmast i tur, som reserv för
+en PDF som inte går att hämta när urvalet frysts. Är
 kravet inte uppfyllt, eller är för få sidor mätta, avslutas kommandot
 med kod 1. `hamtning.toml` läses i katalogen ovanför datakatalogen, som
 i ett datarepo. En PDF
@@ -16,8 +19,10 @@ import argparse
 import hashlib
 import sys
 import tempfile
+from collections.abc import Iterator
 from contextlib import closing
 from dataclasses import replace
+from itertools import islice
 from pathlib import Path
 from typing import NamedTuple
 
@@ -30,6 +35,8 @@ from kommunhandlingar.hamtning.klient import Klient
 from kommunhandlingar.kalibrering import matning, rapport, urval
 from kommunhandlingar.konvertering import radlasning
 
+RESERV = 40
+
 
 class Pdf(NamedTuple):
     pdfium: pdfium.PdfDocument
@@ -40,15 +47,27 @@ def main(argv: list[str] | None = None) -> None:
     a = argumenten(argv)
     klient = Klient(installningar.las(a.data.parent / installningar.VAR))
     resultat = rapport.Resultat(a.antal)
-    for prov in urval.kandidater(a.data, a.fro):
-        kvar = a.antal - len(resultat.sidor)
-        if kvar <= 0:
-            break
-        mat_dokument(klient, replace(prov, sidor=prov.sidor[:kvar]), resultat)
+    prover = iter(urval.las(a.urval) if a.urval else urval.kandidater(a.data, a.fro))
+    provade = mat_tills_klart(klient, prover, resultat)
     a.ut.mkdir(parents=True, exist_ok=True)
     rapport.skriv(resultat, a.ut)
+    urval.skriv([*provade, *islice(prover, RESERV)], a.ut / "urval.csv")
     if not rapport.uppfyllt(resultat):
         sys.exit(1)
+
+
+def mat_tills_klart(
+    klient: Klient, prover: Iterator[urval.Prov], resultat: rapport.Resultat
+) -> list[urval.Prov]:
+    """Dokumenten som prövades, med de sidor som mättes, i tur och ordning."""
+    provade = []
+    for prov in prover:
+        kvar = resultat.antal - len(resultat.sidor)
+        provade.append(replace(prov, sidor=prov.sidor[:kvar]))
+        mat_dokument(klient, provade[-1], resultat)
+        if len(resultat.sidor) >= resultat.antal:
+            break
+    return provade
 
 
 def argumenten(argv: list[str] | None) -> argparse.Namespace:
@@ -57,6 +76,7 @@ def argumenten(argv: list[str] | None) -> argparse.Namespace:
     tolk.add_argument("ut", type=Path)
     tolk.add_argument("--antal", type=int, default=300)
     tolk.add_argument("--fro", type=int, default=411)
+    tolk.add_argument("--urval", type=Path)
     return tolk.parse_args(argv)
 
 

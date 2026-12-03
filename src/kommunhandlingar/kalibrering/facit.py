@@ -1,7 +1,8 @@
-"""Krav: K84 i docs/02-KRAV.md, ADR-0105 och ADR-0116. Test: tests/test_kalibrering.py.
+"""Krav: K84 i docs/02-KRAV.md, ADR-0105, ADR-0116 och ADR-0138.
+Test: tests/test_kalibrering.py.
 
 Facit för en rad som väg H läst på en renderad textlagersida: talen i
-textlagrets tecken vars mittpunkt ligger i radens ruta, från vänster.
+radens tecken (`facitsida.radens_tecken`), från vänster.
 Mellan två tecken står ett mellanslag när textlagret har ett, eller när
 avståndet är minst 15 % av tecknets storlek större än radens vanliga
 avstånd, eftersom pdfplumbers ord ibland läser ihop det som syns
@@ -24,36 +25,32 @@ i textlagret när en siffra står intill närmaste synliga tecken, närmare
 en fjärdedel av sin storlek ovanför det. Siffran jämförs bara med
 tecknet intill, eftersom en rubrik i mindre stil bredvid ett datum
 (`Upprättad 2016-08-16`) inte är upphöjd.
+
+Ett mellanslag mellan tusentalen (`1 193`) är form, inte ett skiljetecken
+mellan två tal, och båda motorerna tappar det ibland. Därför jämförs
+läsningen också med facit utan tusentalens mellanslag (`utan_tusental`).
 """
 
-from dataclasses import dataclass
+import re
 from itertools import pairwise
 from statistics import median
 
-import pdfplumber
-
-from kommunhandlingar.konvertering import tesseract, vag_h
+from kommunhandlingar.kalibrering.facitsida import (
+    Facitsida,
+    radens_tecken,
+    ror,
+    skalad,
+)
+from kommunhandlingar.konvertering import vag_h
 from kommunhandlingar.konvertering.rapid import Ruta
 
-SKALA = 72 / tesseract.DPI
 MINDRE = 0.85
 OVER = 0.25
 MELLANRUM = 0.15
 INTILL = 1.0
 SNETT = 0.01
 SPARRAD = 4
-
-
-@dataclass(frozen=True)
-class Facitsida:
-    ord: list[dict]
-    tecken: list[dict]
-    bilder: list[Ruta]
-
-
-def las(sida: pdfplumber.page.Page) -> Facitsida:
-    bilder = [(b["x0"], b["top"], b["x1"], b["bottom"]) for b in sida.images]
-    return Facitsida(sida.extract_words(), list(sida.chars), bilder)
+TUSENTAL = re.compile(r"(?<!\S)-?\d{1,3}(?: \d{3})+(?=,\d|\s|$)")
 
 
 def radens_tal(sida: Facitsida, ruta: Ruta) -> list[str] | None:
@@ -65,9 +62,9 @@ def radens_tal(sida: Facitsida, ruta: Ruta) -> list[str] | None:
     return vag_h.tal(med_mellanrum([t for t in tecken if rak(t)]))
 
 
-def radens_tecken(sida: Facitsida, ruta: Ruta) -> list[dict]:
-    pa_raden = (t for t in sida.tecken if inom(t, skalad(ruta)))
-    return sorted(pa_raden, key=lambda t: t["x0"])
+def utan_tusental(tal: list[str]) -> list[str]:
+    """Talen med tusentalens mellanslag borttagna: `1 193` blir `1193`."""
+    return TUSENTAL.sub(lambda m: m[0].replace(" ", ""), " ".join(tal)).split()
 
 
 def rak(tecken: dict) -> bool:
@@ -109,33 +106,3 @@ def upphojd(siffra: dict, granne: dict) -> bool:
         siffra["size"] < MINDRE * granne["size"]
         or siffra["bottom"] < granne["bottom"] - OVER * siffra["size"]
     )
-
-
-def tal_utanfor(sida: Facitsida, rutor: list[Ruta]) -> list[str]:
-    """Talen i textlagrets ord utanför alla rader och bilder."""
-    alla = [skalad(r) for r in rutor] + sida.bilder
-    return [
-        t
-        for o in sida.ord
-        if not any(inom(o, r) for r in alla)
-        for t in vag_h.tal(o["text"])
-    ]
-
-
-def skalad(ruta: Ruta) -> Ruta:
-    x0, y0, x1, y1 = (v * SKALA for v in ruta)
-    return x0, y0, x1, y1
-
-
-def ror(bild: Ruta, ruta: Ruta) -> bool:
-    return (
-        bild[0] < ruta[2]
-        and ruta[0] < bild[2]
-        and bild[1] < ruta[3]
-        and ruta[1] < bild[3]
-    )
-
-
-def inom(o: dict, ruta: Ruta) -> bool:
-    x, y = (o["x0"] + o["x1"]) / 2, (o["top"] + o["bottom"]) / 2
-    return ruta[0] <= x <= ruta[2] and ruta[1] <= y <= ruta[3]

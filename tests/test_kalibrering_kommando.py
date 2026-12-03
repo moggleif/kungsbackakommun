@@ -1,4 +1,4 @@
-"""Krav: K84, ADR-0105. Kod: src/kommunhandlingar/kalibrering/__main__.py
+"""Krav: K84, ADR-0105, ADR-0138. Kod: src/kommunhandlingar/kalibrering/__main__.py
 och rapport.py.
 
 Kommandot körs på tests/fixtures/pdf/vag-h.pdf i stället för en hämtad PDF.
@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 import warnings
+from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
@@ -68,8 +69,9 @@ class Kommando(unittest.TestCase):
         text = dokument("[ok]", "[]", self.sidor, sha256=sha256)
         (self.rot / "data" / "k" / namn).write_text(text)
 
-    def kor(self, hamta, antal: int = 1) -> tuple[str, int]:
+    def kor(self, hamta, antal: int = 1, *extra: str) -> tuple[str, int]:
         argv = [str(self.rot / "data"), str(self.rot / "ut"), "--antal", str(antal)]
+        argv += extra
         with patch.object(Klient, "fil", hamta), self.assertRaises(SystemExit) as slut:
             main(argv)
             raise SystemExit(0)
@@ -117,6 +119,19 @@ class Kommando(unittest.TestCase):
         andra = urval.Prov("k/b.md", "https://exempel.se/b.pdf", "b", [1])
         with patch.object(urval, "kandidater", return_value=iter([prov, andra])):
             text, kod = self.kor(kopiera)
+        self.assertEqual(kod, 0)
+        self.assertIn("Mätta sidor: 1 av 1. Ej mätta: 0.", text)
+
+    def test_urvalet_skrivs_med_reserv_och_kan_frysas(self):
+        prov = urval.Prov("k/a.md", "https://exempel.se/a.pdf", SHA, [1, 2])
+        reserv = urval.Prov("k/b.md", "https://exempel.se/b.pdf", "b", [3])
+        with patch.object(urval, "kandidater", return_value=iter([prov, reserv])):
+            self.kor(kopiera)
+        fryst = self.rot / "fryst.csv"
+        shutil.copy(self.rot / "ut" / "urval.csv", fryst)
+        self.assertEqual(urval.las(fryst), [replace(prov, sidor=[1]), reserv])
+        (self.rot / "data" / "k" / "a.md").unlink()
+        text, kod = self.kor(kopiera, 1, "--urval", str(fryst))
         self.assertEqual(kod, 0)
         self.assertIn("Mätta sidor: 1 av 1. Ej mätta: 0.", text)
 

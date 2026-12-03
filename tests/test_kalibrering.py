@@ -1,4 +1,4 @@
-"""Krav: K84, ADR-0105. Kod: src/kommunhandlingar/kalibrering/.
+"""Krav: K84, ADR-0105, ADR-0138. Kod: src/kommunhandlingar/kalibrering/.
 
 Mätningen körs på tests/fixtures/pdf/vag-h.pdf, där textlagret är facit.
 """
@@ -7,12 +7,13 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import pdfplumber
 import pypdfium2 as pdfium
 
-from kommunhandlingar.kalibrering import facit, matning, urval
+from kommunhandlingar.kalibrering import facit, facitsida, matning, urval
 from kommunhandlingar.kalibrering.matning import Utfall
 from kommunhandlingar.konvertering import radlasning
 from tests.kalibreringsfall import TALSIDA, VAG_H, dokument
@@ -76,10 +77,10 @@ class Facit(unittest.TestCase):
         {"text": "2027", "x0": 95, "x1": 115, "top": 100, "bottom": 110},
         {"text": "42", "x0": 60, "x1": 70, "top": 200, "bottom": 210},
     ]
-    RUTA = tuple(v / facit.SKALA for v in (50, 95, 300, 115))
+    RUTA = tuple(v / facitsida.SKALA for v in (50, 95, 300, 115))
 
-    def sida(self, bilder=(), tecken_=()) -> facit.Facitsida:
-        return facit.Facitsida(self.ORD, list(tecken_), list(bilder))
+    def sida(self, bilder=(), tecken_=(), rutor=()) -> facitsida.Facitsida:
+        return facitsida.Facitsida(self.ORD, list(tecken_), list(bilder), rutor)
 
     def text(self, text: str, x0: float = 60) -> list[dict]:
         """Tecken 5 punkter breda; ett `_` blir 1,5 punkts mellanrum."""
@@ -95,7 +96,7 @@ class Facit(unittest.TestCase):
     def test_radens_tal_och_talen_utanfor(self):
         sida = self.sida(tecken_=self.text("Budget 2027"))
         self.assertEqual(facit.radens_tal(sida, self.RUTA), ["2027"])
-        self.assertEqual(facit.tal_utanfor(sida, [self.RUTA]), ["42"])
+        self.assertEqual(facitsida.tal_utanfor(sida, [self.RUTA]), ["42"])
 
     def test_synligt_mellanrum_ar_mellanslag(self):
         sida = self.sida(tecken_=self.text("2021-03-22_15:33:39"))
@@ -146,10 +147,37 @@ class Facit(unittest.TestCase):
             facit.radens_tal(self.sida(tecken_=tecknen), self.RUTA), ["1", "2"]
         )
 
+    def test_tecken_hor_till_rutan_med_narmast_mitt(self):
+        """Rutan under går in i raden, men raden ovanför har sin mitt närmare."""
+        under = tuple(v / facitsida.SKALA for v in (50, 104, 300, 124))
+        tecknen = [
+            *self.text("400"),
+            *(tecken(t, 60 + 5 * i, 10, 122) for i, t in enumerate("800")),
+        ]
+        sida = self.sida(tecken_=tecknen, rutor=(self.RUTA, under))
+        self.assertEqual(facit.radens_tal(sida, self.RUTA), ["400"])
+        self.assertEqual(facit.radens_tal(sida, under), ["800"])
+
+    def test_tecken_utanfor_sidan_raknas_inte(self):
+        utanfor = {**tecken("7", -400), "text": "7"}
+        ord_ = [
+            *self.ORD,
+            {"text": "7", "x0": -400, "x1": -395, "top": 100, "bottom": 110},
+        ]
+        pdfsida = SimpleNamespace(
+            images=[],
+            chars=[*self.text("2027"), utanfor],
+            bbox=(0, 0, 595, 842),
+            extract_words=lambda: ord_,
+        )
+        sida = facitsida.las(pdfsida, [self.RUTA])
+        self.assertEqual(facit.radens_tal(sida, self.RUTA), ["2027"])
+        self.assertEqual(facitsida.tal_utanfor(sida, [self.RUTA]), ["42"])
+
     def test_en_rad_som_ror_en_bild_saknar_facit(self):
         bild = (250, 90, 350, 220)
         self.assertIsNone(facit.radens_tal(self.sida([bild]), self.RUTA))
-        self.assertEqual(facit.tal_utanfor(self.sida([bild]), [self.RUTA]), ["42"])
+        self.assertEqual(facitsida.tal_utanfor(self.sida([bild]), [self.RUTA]), ["42"])
 
     def test_upphojt_tecken_i_textlagret(self):
         rad = [tecken("2", 95), tecken("0", 100), tecken("7", 105)]
@@ -172,9 +200,9 @@ class Facit(unittest.TestCase):
 
     def test_fotnotssiffran_i_fixturen(self):
         with pdfplumber.open(VAG_H) as plumber:
-            sida = facit.las(plumber.pages[0])
-        fotnot = tuple(v / facit.SKALA for v in (55, 190, 400, 205))
-        forsta = tuple(v / facit.SKALA for v in (55, 70, 400, 90))
+            sida = facitsida.las(plumber.pages[0], [])
+        fotnot = tuple(v / facitsida.SKALA for v in (55, 190, 400, 205))
+        forsta = tuple(v / facitsida.SKALA for v in (55, 70, 400, 90))
         self.assertTrue(facit.har_upphojt(sida, fotnot))
         self.assertFalse(facit.har_upphojt(sida, forsta))
 
@@ -187,8 +215,18 @@ class Matning(unittest.TestCase):
         self.assertEqual(matning.varde(["8"], ["8"], lambda: False), "ratt")
         self.assertEqual(matning.varde(["8"], ["9"], lambda: False), "fel")
 
+    def test_tusentalens_mellanslag_ar_form(self):
+        self.assertEqual(matning.varde(["1193"], ["1", "193"], lambda: False), "ratt")
+        self.assertEqual(
+            matning.varde(["1", "193"], ["1", "193"], lambda: False), "ratt"
+        )
+        self.assertEqual(matning.varde(["1193"], ["11", "93"], lambda: False), "fel")
+        self.assertEqual(facit.utan_tusental(["1", "234", "567"]), ["1234567"])
+        self.assertEqual(facit.utan_tusental(["2021", "2022"]), ["2021", "2022"])
+        self.assertEqual(facit.utan_tusental(["4", "193,5"]), ["4193,5"])
+
     def test_missad_rad_och_tal_utanfor_raderna(self):
-        forsta = tuple(v / facit.SKALA for v in (55, 70, 400, 90))
+        forsta = tuple(v / facitsida.SKALA for v in (55, 70, 400, 90))
         lasning = radlasning.Sidlasning([], [forsta], 0)
         with (
             patch.object(radlasning, "las", return_value=lasning),
