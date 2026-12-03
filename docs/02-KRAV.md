@@ -2584,12 +2584,19 @@ Issue [#411](https://github.com/moggleif/kungsbackakommun/issues/411).
 - **Så** är det inget mellanrum, och facit är `730`.
 
 - **Givet** ett tecken i textlagret utanför sidan, som grannsidans
-  sidnummer i en PDF ur ett uppslag, eller ett tecken vars mittpunkt
-  ligger i två raders rutor
+  sidnummer i en PDF ur ett uppslag, ett tecken under en överstrykning
+  med tjock penna, eller ett tecken vars mittpunkt ligger i två raders
+  rutor
   ([ADR-0138](decisions/0138-kalibreringen-mater-ett-fryst-urval.md))
 - **När** kalibreringen läser facit
-- **Så** räknas tecknet utanför sidan inte, och tecknet i två rutor hör
-  bara till den rad vars mitt är närmast i höjdled.
+- **Så** räknas tecknet utanför sidan och tecknet under pennan inte, och
+  tecknet i två rutor hör bara till den rad vars mitt är närmast i
+  höjdled.
+
+- **Givet** en rad med två tecken tryckta ovanpå varandra, som ett
+  sidnummer ovanpå en tabellcell
+- **När** kalibreringen mäter den
+- **Så** räknas den som `utan-facit`.
 
 - **Givet** en bekräftad rad som läst `1193` där textlagret har `1 193`
 - **När** kalibreringen jämför den med facit

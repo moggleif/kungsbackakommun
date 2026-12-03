@@ -12,12 +12,17 @@ from tests.kalibreringsfall import VAG_H, fixturens_bild, tecken
 class Synligt(unittest.TestCase):
     def test_tecken_som_inte_syns_raknas_inte(self):
         """Tecknen står 40–50 punkter ned, med mittbandet på pixel 177–198:
-        bläck, en tjock penna, ljust, mörkt på en stapel och utanför sidan."""
+        bläck, en tjock penna, ljust, mörkt på en stapel, nedre halvan under
+        pennan, genomstruket och utanför sidan."""
         bild = Image.new("L", (400, 400), 255)
         ritning = ImageDraw.Draw(bild)
         ritning.line((50, 170, 50, 200), fill=0, width=4)
         ritning.rectangle((80, 172, 110, 203), fill=0)
         ritning.rectangle((250, 172, 290, 203), fill=100)
+        ritning.rectangle((290, 172, 320, 190), fill=0)
+        ritning.line((300, 191, 300, 203), fill=0, width=3)
+        ritning.line((330, 186, 360, 186), fill=0, width=2)
+        ritning.line((340, 175, 340, 200), fill=0, width=3)
         ritning.line((265, 175, 265, 200), fill=88, width=3)
         sidan = (0, 0, 96, 96)
         synlig, overstruken = tecken("1", 10, 10, 50), tecken("7", 20, 10, 50)
@@ -25,6 +30,8 @@ class Synligt(unittest.TestCase):
         self.assertFalse(facitsida.syns(overstruken, sidan, bild))
         self.assertTrue(facitsida.syns(tecken("2", 50, 10, 50), sidan, bild))
         self.assertTrue(facitsida.syns(tecken("3", 62, 10, 50), sidan, bild))
+        self.assertFalse(facitsida.syns(tecken("4", 70, 10, 50), sidan, bild))
+        self.assertTrue(facitsida.syns(tecken("5", 80, 10, 50), sidan, bild))
         self.assertFalse(facitsida.syns(tecken("8", -40, 10, 50), sidan, bild))
         self.assertTrue(facitsida.syns(tecken(" ", 20, 10, 50), sidan, bild))
 

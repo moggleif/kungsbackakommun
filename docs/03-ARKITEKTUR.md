@@ -1329,9 +1329,12 @@ hämtas med poolens hämtning (K10), och en PDF med annan sha256 än i
 front matter mäts inte. `facit.py` och `matning.py` jämför varje rad med
 talen i textlagrets tecken vars mittpunkt ligger i radens ruta
 (`facitsida.py`). Ligger mittpunkten i flera rutor hör tecknet till den
-vars mitt är närmast i höjdled, och tecken utanför sidan, som ett
-uppslags grannsida, räknas inte. En läsning utan tusentalens mellanslag
-(`1193` för `1 193`) är rätt (ADR-0138). Mellan två
+vars mitt är närmast i höjdled. Bara tecken som syns räknas: inte ett
+tecken utanför sidan, som ett uppslags grannsida, och inte ett tecken
+under en överstrykning, där minst hälften av pixelraderna mitt i tecknet
+är enfärgat mörka. En rad med två tecken tryckta ovanpå varandra har
+inget facit. En läsning utan tusentalens mellanslag (`1193` för
+`1 193`) är rätt (ADR-0138). Mellan två
 tecken räknas ett mellanslag när textlagret har ett eller när avståndet
 syns, eftersom pdfplumbers ord ibland läser ihop det som står åtskilt.
 Ett blanksteg som börjar inne i ett synligt tecken, som ett
@@ -1345,7 +1348,7 @@ vridna tecken hoppas över:
 | `ratt`       | bekräftad, med textlagrets tal                                 |
 | `fel`        | bekräftad, med andra tal                                       |
 | `upphojt`    | bekräftad, men textlagret har ett upphöjt tecken på raden      |
-| `utan-facit` | bekräftad, men rör en bild eller har en vriden siffra          |
+| `utan-facit` | bekräftad, men rör en bild, har en vriden siffra eller text på text |
 | `obekraftad` | inte bekräftad; orsaken står i `hur`                           |
 | `missad`     | ingen läsning har ett tal, men textlagret har det              |
 | `utanfor`    | textlagrets tal utanför alla rader och bilder, en rad per sida |

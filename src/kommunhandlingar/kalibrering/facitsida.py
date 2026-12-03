@@ -8,16 +8,17 @@ tecknet till den vars mitt är närmast i höjdled, eftersom RapidOCR:s
 rutor kan gå in i raden ovanför.
 
 Bara tecken som syns räknas, och ord av sådana tecken. Ett tecken syns
-inte när det står utanför sidan, eller när mittbandet av dess ruta, den
-mellersta hälften i höjdled, är enfärgat mörkt i sidbilden: ingen pixel
-ljusare än 128, och högst 8 gråtoner mellan den ljusaste och den
-mörkaste. En PDF ur ett uppslag kan ha grannsidans sidnummer till
-vänster om sidan, och en överstrykning med en tjock penna lämnar texten
-kvar i textlagret under sig. Bara mittbandet prövas, eftersom pennans
-kanter kan lämna ljust överst och nederst i rutan. Ett tecken vars ruta
-är ljus räknas, eftersom en upphöjd siffra kan stå ovanför sin ruta, och
-vit text på mörk botten har ljusa pixlar. Mörk text på en nästan lika
-mörk stapel i ett diagram räknas också, eftersom den syns i färg. Ett
+inte när det står utanför sidan, eller när minst hälften av
+pixelraderna i mittbandet av dess ruta, den mellersta hälften i höjdled,
+är enfärgat mörka i sidbilden: ingen pixel ljusare än 128, och högst 8
+gråtoner mellan den ljusaste och den mörkaste. En PDF ur ett uppslag
+kan ha grannsidans sidnummer till vänster om sidan, och en överstrykning
+med en tjock penna lämnar texten kvar i textlagret under sig, ibland
+med siffrornas nedre halva synlig under pennan. Ett tunt streck genom
+texten täcker färre rader och räknas inte. Ett tecken vars ruta är ljus
+räknas, eftersom en upphöjd siffra kan stå ovanför sin ruta, och vit
+text på mörk botten har ljusa pixlar. Mörk text på en nästan lika mörk
+stapel i ett diagram räknas också, eftersom den syns i färg. Ett
 blanksteg räknas alltid, eftersom mellanrummen hör till raden.
 
 En rad där två tecken är tryckta ovanpå varandra, som ett sidnummer
@@ -62,8 +63,14 @@ def syns(tecken: dict, sidan: Ruta, bild: Image.Image) -> bool:
         return False
     if tecken["text"].isspace():
         return True
-    morkast, ljusast = bild.crop(mittbandet(tecken, sidan)).getextrema()
-    return ljusast >= MORK or ljusast - morkast > ENFARGAT
+    band = bild.crop(mittbandet(tecken, sidan))
+    bredd, pixlar = band.width, list(band.getdata())
+    rader = [pixlar[i : i + bredd] for i in range(0, len(pixlar), bredd)]
+    return 2 * sum(map(tackt, rader)) < len(rader)
+
+
+def tackt(rad: list[int]) -> bool:
+    return max(rad) < MORK and max(rad) - min(rad) <= ENFARGAT
 
 
 def mittbandet(tecken: dict, sidan: Ruta) -> tuple[int, int, int, int]:

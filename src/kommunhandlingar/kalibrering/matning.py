@@ -6,7 +6,8 @@ med väg H, och varje rad jämförs med textlagret. En bekräftad rad är `ratt`
 när talen är textlagrets, också utan tusentalens mellanslag (`1193` för
 `1 193`), och annars `fel`, och `upphojt` när textlagret har ett upphöjt
 tecken på raden, eftersom det är just det skyddet ska stoppa. En rad som
-rör en bild eller har vridna tecken är `utan-facit`.
+rör en bild, har vridna tecken eller tecken tryckta ovanpå varandra är
+`utan-facit`.
 En rad som väg H inte avgjort, eftersom ingen läsning kan ha ett tal
 (`vag_h.kan_ha_tal`), men där textlagret har ett är `missad`, och
 textlagrets tal utanför alla rader räknas som `utanfor`. En sida är
