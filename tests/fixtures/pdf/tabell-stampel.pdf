@@ -1,0 +1,45 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 484 >>
+stream
+100 700 m 300 700 l S
+100 680 m 300 680 l S
+100 660 m 300 660 l S
+100 640 m 300 640 l S
+100 640 m 100 700 l S
+200 640 m 200 700 l S
+300 640 m 300 700 l S
+BT /F1 10 Tf 1 0 0 1 105 685 Tm (Post) Tj ET
+BT /F1 10 Tf 1 0 0 1 105 665 Tm (Hyra) Tj ET
+BT /F1 10 Tf 1 0 0 1 205 665 Tm (12) Tj ET
+BT /F1 10 Tf 1 0 0 1 105 645 Tm (El) Tj ET
+BT /F1 10 Tf 1 0 0 1 205 685 Tm (Belopp) Tj ET
+BT /F1 10 Tf 1 0 0 1 205 645 Tm (73) Tj ET
+BT /F1 10 Tf 0 -1 1 0 560 780 Tm (Bilaga till protokollet) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000776 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+873
+%%EOF

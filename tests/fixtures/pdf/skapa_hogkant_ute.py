@@ -1,4 +1,4 @@
-"""Krav: K6, K41, ADR-0103, ADR-0112. Skapar PDF:erna för
+"""Krav: K6, K41, K113, ADR-0103, ADR-0112, ADR-0136. Skapar PDF:erna för
 tests/test_ordning.py och tests/test_snett.py.
 
 Körs för hand, bara med standardbiblioteket:
@@ -18,6 +18,13 @@ Körs för hand, bara med standardbiblioteket:
 - `snett.pdf`: sex rader löptext och `98765` i 45° över stycket.
 - `gatunamn.pdf`: sex rader löptext med tal och gatunamnet
   `Kungsgatan` i 30° under stycket.
+- `tabell-upp-och-ned.pdf`: en tabell med linjer, `Post`/`Belopp`,
+  `Hyra`/`12` och `El`/`73`, där `73` står upp och ned (#479).
+- `tabell-rubrik-moturs.pdf`: samma tabell med `73` rakt och
+  kolumnrubriken `Belopp` på högkant, vriden moturs, i en hög rubrikrad.
+- `tabell-rak.pdf`: samma tabell med allt rakt.
+- `tabell-stampel.pdf`: samma raka tabell och en stämpel utan siffror
+  på högkant, vriden medurs, i högra marginalen.
 """
 
 from pathlib import Path
@@ -110,3 +117,30 @@ belopp = [*rader[:2], text(60, 672, "Belopp"), text(110, 672, "kronor"), *rader[
 pdf("upp-och-ned.pdf", [*belopp, text(106, 676, "73", UPP_OCH_NED)])
 pdf("snett.pdf", [*rader, text(150, 640, "98765", SNETT_45)])
 pdf("gatunamn.pdf", [*tal, text(100, 560, "Kungsgatan", SNETT_30)])
+
+
+def rutnat(overst: float) -> list[str]:
+    """Linjerna kring en tabell med två kolumner och tre rader, den
+    översta från `overst` ned till 680."""
+    ritning = [f"100 {y} m 300 {y} l S" for y in (overst, 680, 660, 640)]
+    return ritning + [f"{x} 640 m {x} {overst} l S" for x in (100, 200, 300)]
+
+
+def kostnader(rubrik: str, sjuttiotre: str) -> list[str]:
+    poster = [text(105, 685, "Post"), text(105, 665, "Hyra"), text(205, 665, "12")]
+    return [*poster, text(105, 645, "El"), rubrik, sjuttiotre]
+
+
+RAK_RUBRIK = text(205, 685, "Belopp")
+pdf(
+    "tabell-upp-och-ned.pdf",
+    rutnat(700) + kostnader(RAK_RUBRIK, text(222, 652, "73", UPP_OCH_NED)),
+)
+MOTURS = "0 1 -1 0"
+pdf(
+    "tabell-rubrik-moturs.pdf",
+    rutnat(760) + kostnader(text(255, 690, "Belopp", MOTURS), text(205, 645, "73")),
+)
+rak = rutnat(700) + kostnader(RAK_RUBRIK, text(205, 645, "73"))
+pdf("tabell-rak.pdf", rak)
+pdf("tabell-stampel.pdf", [*rak, medurs(560, 780, "Bilaga till protokollet")])

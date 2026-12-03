@@ -1,6 +1,6 @@
-"""Krav: K5, K6, K15, K19, K41 och K89 i docs/02-KRAV.md, ADR-0016, ADR-0017,
+"""Krav: K5, K6, K15, K19, K41, K89 och K113 i docs/02-KRAV.md, ADR-0016, ADR-0017,
 ADR-0024, ADR-0028, ADR-0033, ADR-0034, ADR-0036, ADR-0038, ADR-0063,
-ADR-0064, ADR-0103, ADR-0111 och ADR-0112.
+ADR-0064, ADR-0103, ADR-0111, ADR-0112 och ADR-0136.
 Test: tests/test_konvertering.py, tests/test_skarvar.py, tests/test_delade.py,
 tests/test_kvarvarande.py, tests/test_avskurna.py, tests/test_mellanslag.py,
 tests/test_ordning.py, tests/test_spalter.py, tests/test_hogkant.py,
@@ -39,14 +39,23 @@ from kommunhandlingar.konvertering.vag import olasliga
 
 
 def textsida(sida: Page) -> Sida:
-    """Text på högkant, snett eller upp och ned, utan siffror ger
-    obekräftade tal bara när sidan läses annorlunda utan den: tabellerna,
-    talraderna eller texten (ADR-0103, ADR-0112). Prövas bara på sidor
-    med sådan text."""
+    """Sidan läses en gång till utan text på högkant, snett eller upp och
+    ned, och läsningarna jämförs. Prövas bara på sidor med sådan text."""
     last = lasning(sida)
-    if last.tal_obekraftade or all(snett.rakt(c) for c in sida.chars):
+    if all(snett.rakt(c) for c in sida.chars):
         return last
-    utan = lasning(hogkant.staende(sida))
+    return jamford(last, lasning(hogkant.staende(sida)))
+
+
+def jamford(last: Sida, utan: Sida) -> Sida:
+    """Ändrar texten som inte står rakt tabellerna är sidan `tabell-osaker`
+    (ADR-0136). Utan siffror ger den obekräftade tal bara när sidan läses
+    annorlunda utan den: tabellerna, talraderna eller texten (ADR-0103,
+    ADR-0112)."""
+    if utan.tabeller != last.tabeller:
+        return replace(last, kvalitet=kvalitet.TABELL_OSAKER, tal_obekraftade=True)
+    if last.tal_obekraftade:
+        return last
     andrar = replace(utan, text="") != replace(last, text="")
     tillagt = last.text.removeprefix(utan.text)
     lika = last.text.startswith(utan.text) and not any(t.isnumeric() for t in tillagt)
