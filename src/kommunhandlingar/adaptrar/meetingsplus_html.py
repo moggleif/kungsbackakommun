@@ -4,13 +4,15 @@ Läser Meetings Plus sidor: organets sida med alla dess möten, och mötets
 sida med dess filer. Mötets egna filer, kallelsen och protokollet, ligger
 under mötessidans adress; bilagorna under ärendepunkterna ligger under en
 annan. Varje fil har en länk som öppnar den och en som laddar ner den,
-och bara den första läses.
+och bara den första läses. Mötets datum står i sista delen av dess adress.
 """
 
 import re
 from dataclasses import dataclass
+from datetime import date
 from urllib.parse import unquote, urlsplit
 
+from kommunhandlingar import monster
 from kommunhandlingar.adaptrar.gemensamt import lankar
 
 OPPNA = "downloadMode=open"
@@ -66,3 +68,9 @@ def del_(sokvag: str, mote: str, flik: str) -> str:
     if sokvag.startswith(f"{mote}/"):
         return "kallelse" if flik == "agenda" else "protokoll"
     return "bilaga" if flik == "agenda" else "protokollets bilaga"
+
+
+def motesdatum(motessida: str) -> date:
+    sista = urlsplit(motessida).path.rstrip("/").rpartition("/")[2]
+    traff = MOTESDATUM.search(sista)
+    return monster.datum_av(traff.groupdict(), ())

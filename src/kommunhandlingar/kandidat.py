@@ -1,4 +1,4 @@
-"""Krav: K2, K13, K16, K31 och K45 i docs/02-KRAV.md. Test: tests/test_kandidat.py
+"""Krav: K2, K13, K16, K31, K45 och K114 i docs/02-KRAV.md. Test: tests/test_kandidat.py
 och, för listan som steg 1 skriver och steg 2 läser, tests/test_upptack.py och
 tests/test_hamta.py."""
 
@@ -7,6 +7,8 @@ from dataclasses import asdict, dataclass, field
 from datetime import date
 from pathlib import Path
 
+# Hindret för en fil i ett samlingsmöte som filnamnet inte daterar (ADR-0137).
+UTAN_DATUM = "utan-datum"
 # Ordningen inom ett organ (ADR-0010); också de typer som finns (K2).
 TYPORDNING = ("protokoll", "kallelse", "bilaga", "handlingar")
 
@@ -24,6 +26,8 @@ class Kandidat:
     delar: tuple[str, ...] = ()
     # Platsens namn, när adaptern ger ett (ADR-0068).
     namn: str = ""
+    # Orsakskoden när originalet bara registreras som saknat (ADR-0137).
+    hinder: str = ""
 
     def kalla_url(self) -> str | list[str]:
         return list(self.delar) if self.delar else self.url

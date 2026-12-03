@@ -1,4 +1,5 @@
-"""Krav: K57 i docs/02-KRAV.md, ADR-0080. Test: tests/test_meetingsplus.py.
+"""Krav: K57 och K114 i docs/02-KRAV.md, ADR-0080 och ADR-0137.
+Test: tests/test_meetingsplus.py.
 
 Formpipe Meetings Plus. Organets sida listar alla dess möten, och varje
 mötes sida dess kallelse, protokoll och bilagor. Typen är avsnittets och
@@ -10,14 +11,13 @@ import re
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, replace
 from datetime import date
-from urllib.parse import urlsplit
 
 from kommunhandlingar import monster, schema
 from kommunhandlingar.adaptrar import meetingsplus_html
 from kommunhandlingar.adaptrar.gemensamt import organsidor
-from kommunhandlingar.adaptrar.meetingsplus_html import Fil
+from kommunhandlingar.adaptrar.meetingsplus_html import Fil, motesdatum
 from kommunhandlingar.fel import Hamtfel, IngenKandidat, Konfigurationsfel
-from kommunhandlingar.kandidat import Avvisad, Fynd, Kallsida, Kandidat
+from kommunhandlingar.kandidat import UTAN_DATUM, Avvisad, Fynd, Kallsida, Kandidat
 
 FALT = {"adapter", "sidor", "samlingsmoten", "monster"}
 # Länktexten slutar på .pdf; adressens sista del på pdf, ibland med ett löpnummer.
@@ -116,7 +116,7 @@ def motets_filer(filer: list[Fil]) -> list[Fil]:
 def kandidat(kalla: Kalla, sida: Kallsida, fil: Fil) -> Kandidat:
     if not PDF.search(fil.filnamn):
         raise IngenKandidat("inte en PDF")
-    typ, datum = typ_och_datum(kalla, sida.adress, fil)
+    typ, datum, hinder = typ_och_datum(kalla, sida.adress, fil)
     return Kandidat(
         organ=sida.organ,
         datum=datum,
@@ -125,20 +125,23 @@ def kandidat(kalla: Kalla, sida: Kallsida, fil: Fil) -> Kandidat:
         kalla=sida.adress,
         kallnyckel=f"meetingsplus:{fil.sokvag}",
         filnamn=fil.filnamn,
+        hinder=hinder,
     )
 
 
-def typ_och_datum(kalla: Kalla, motessida: str, fil: Fil) -> tuple[str, date]:
+def typ_och_datum(kalla: Kalla, motessida: str, fil: Fil) -> tuple[str, date, str]:
     if motessida in kalla.samlingsmoten:
-        tolkning = monster.tolka(kalla.monster, fil.filnamn, ())
-        if tolkning.datum is None:
-            raise IngenKandidat("samlingsmötets fil har inget datum i filnamnet")
-        return tolkning.typ, tolkning.datum
+        return ur_filnamnet(kalla, motessida, fil.filnamn)
     typ = "bilaga" if fil.del_ == "protokollets bilaga" else fil.del_
-    return typ, motesdatum(motessida)
+    return typ, motesdatum(motessida), ""
 
 
-def motesdatum(motessida: str) -> date:
-    sista = urlsplit(motessida).path.rstrip("/").rpartition("/")[2]
-    traff = meetingsplus_html.MOTESDATUM.search(sista)
-    return monster.datum_av(traff.groupdict(), ())
+def ur_filnamnet(kalla: Kalla, motessida: str, filnamn: str) -> tuple[str, date, str]:
+    """En fil som inget mönster daterar blir en bilaga med mötets datum,
+    som steg 2 registrerar som saknad utan att hämta (ADR-0137). Ett
+    mönster som matchar men inte ger ett giltigt datum avvisar filen."""
+    matchar = any(m.uttryck.search(filnamn) for m in kalla.monster)
+    tolkning = monster.tolka(kalla.monster, filnamn, ()) if matchar else None
+    if tolkning is None or tolkning.datum is None:
+        return "bilaga", motesdatum(motessida), UTAN_DATUM
+    return tolkning.typ, tolkning.datum, ""

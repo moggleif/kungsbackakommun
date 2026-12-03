@@ -726,8 +726,11 @@ kf = "https://exempelby.se/committees/fullmaktige"
   adressens sista del, avkodad. En fil vars filnamn inte slutar på `pdf`,
   eventuellt följt av `-` och ett löpnummer, blir ingen kandidat.
 - **Typen och datumet** är avsnittets och mötets. I ett samlingsmöte
-  prövas mönstren mot filnamnet i stället; en fil som inget mönster ger
-  ett datum blir ingen kandidat.
+  prövas mönstren mot filnamnet i stället, och ett mönster som matchar
+  utan att ge ett giltigt datum avvisar filen. En fil där som inget
+  mönster matchar, eller vars mönster saknar datum, blir en `bilaga` med samlingsmötets datum och hindret
+  `utan-datum`, som steg 2 registrerar som saknad utan att hämta den
+  (K114, [ADR-0137](decisions/0137-odaterade-filer-i-samlingsmoten-registreras-som-saknade.md)).
 - **Källnyckeln** är `meetingsplus:` och filens sökväg, utan värd och
   frågesträng. Kandidatens `url` är länkens adress, gjord absolut, och
   `kalla` mötessidan.
@@ -787,8 +790,9 @@ läser `hamtning.toml` i samma repo som kommunfilen och stoppas om
 arbetskatalogen ligger i repot. Det hämtar varje källsida, kör adaptern och skriver
 `<arbetskatalog>/<kommun>.kandidater.json`: en lista i ordningen från
 K13, en post per kandidat med fälten `organ`, `datum` (`ÅÅÅÅ-MM-DD`),
-`typ`, `url`, `kalla`, `kallnyckel`, `filnamn`, `delar` och `namn` (tomt
-utom för projektsidornas filer). Sammanfattningen
+`typ`, `url`, `kalla`, `kallnyckel`, `filnamn`, `delar`, `namn` (tomt
+utom för projektsidornas filer) och `hinder` (tomt utom för ett
+samlingsmötes filer utan datum, ADR-0137). Sammanfattningen
 skrivs ut: antal kandidater per organ och varje fil som inte blev
 kandidat, med orsak och källsida. En källsida som inte går att hämta
 stoppar upptäckten innan listan skrivs, med kod 3, utom i arkivet
@@ -913,7 +917,7 @@ inom hakparenteser på samma rad, som i exemplet.
 | ---------------------- | ------------------------------------------------------------ | ---------- |
 | `kommun`               | Kommunens id, kommunfilens namn utan `.toml`.                | aldrig |
 | `organ`                | Organets id i kommunfilen.                                   | aldrig |
-| `datum`                | Sammanträdets datum, `ÅÅÅÅ-MM-DD`.                           | aldrig |
+| `datum`                | Sammanträdets datum, `ÅÅÅÅ-MM-DD`; för `fel: utan-datum` samlingsmötets datum i källan, inte dokumentets (ADR-0137). | aldrig |
 | `lopnr`                | Sammanträdets löpnummer samma dag (ADR-0003).                | sökvägen saknar löpnummer |
 | `typ`                  | `kallelse`, `handlingar`, `protokoll` eller `bilaga`.        | aldrig |
 | `namn`                 | `<namn>` i sökvägen (ADR-0003).                              | sökvägen saknar namn |
@@ -924,7 +928,7 @@ inom hakparenteser på samma rad, som i exemplet.
 | `sha256`               | Originalets sha256; för ett dokument i delar en lista, en per del. | `ej-hamtad` |
 | `bytes`                | Originalets storlek i byte; för ett dokument i delar en lista, en per del. | `ej-hamtad` |
 | `sidor`                | Originalets antal sidor.                                     | `ej-hamtad`, filen gick inte att öppna, eller `fel: tidsgrans` |
-| `hamtad`               | Tiden för hämtningen; för `ej-hamtad` det första misslyckade försöket. | aldrig |
+| `hamtad`               | Tiden för hämtningen; för `ej-hamtad` det första misslyckade försöket, och för `fel: utan-datum` när dokumentet först registrerades. | aldrig |
 | `konverterad`          | Tiden för konverteringen.                                    | `ej-hamtad` |
 | `pipeline`             | Poolens version och verktygen som läste dokumentet (nedan).  | aldrig |
 | `kvalitet`             | Dokumentets kvalitet (nedan).                                | aldrig |
@@ -1820,6 +1824,9 @@ utfallen och nämner varje dokument som inte gick att hämta, med orsak.
 - **Ett dokument med samma källnyckel och sha256** under en ny adress får
   bara ny `kalla_url`; texten och tabellerna rörs inte. Kan en senare
   version av poolen ändra det (K86) konverteras det om i stället.
+- **En kandidat med ett hinder**, som `utan-datum` (ADR-0137), hämtas
+  inte. Den skrivs som ett misslyckat försök, `ej-hamtad` med hindret i
+  `fel`, på sin plats som andra kandidater.
 
 ## Tabeller
 

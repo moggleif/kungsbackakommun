@@ -112,6 +112,7 @@ class TestUpptack(unittest.TestCase):
                 "filnamn",
                 "delar",
                 "namn",
+                "hinder",
             },
         )
 

@@ -1,7 +1,8 @@
-"""Krav: K4, K6, K16, K23, K30, K34, K52 och K86 i docs/02-KRAV.md, ADR-0003,
-ADR-0018, ADR-0039, ADR-0048, ADR-0055, ADR-0075, ADR-0076 och ADR-0107. Test i
-tests/: test_hamta.py, test_hamta_arkiv.py, test_omkonvertering.py,
-test_plattformar.py, test_granskning.py och test_tidsbudget.py.
+"""Krav: K4, K6, K16, K23, K30, K34, K52, K86 och K114 i docs/02-KRAV.md,
+ADR-0003, ADR-0018, ADR-0039, ADR-0048, ADR-0055, ADR-0075, ADR-0076,
+ADR-0107 och ADR-0137. Test i tests/: test_hamta.py, test_hamta_arkiv.py,
+test_omkonvertering.py, test_plattformar.py, test_granskning.py och
+test_tidsbudget.py.
 
 Steg 2 för en kandidat: hoppa över det som redan finns, annars hämta, konvertera
 och skriv. Ett misslyckat försök skriver aldrig över en fullständig `.md`. En
@@ -68,9 +69,11 @@ def bara_omkonvertering(steg: Steg2, kandidat: Kandidat) -> bool:
 
 
 def hamta(steg: Steg2, dokument: Dokument) -> Utfall:
+    dokument = replace(dokument, hamtad=steg.tid())
+    if hinder := dokument.kandidat.hinder:  # ADR-0137
+        return misslyckad(steg, dokument, hinder)
     with tempfile.TemporaryDirectory() as katalog:
         pdf = Path(katalog) / "original.pdf"
-        dokument = replace(dokument, hamtad=steg.tid())
         adresser = dokument.kandidat.adresser()
         hamtsatt = original.Hamtsatt(steg.klient, steg.arkiv)
         try:

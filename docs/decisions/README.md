@@ -130,7 +130,7 @@ En ny ADR här tar numret efter det högsta i indexet och i tabellen.
 | 0077 | [Mötessidorna hämtas först i ett eget jobb, och varje ny version av ett dokument skrivs i en versionslogg](0077-motessidorna-forst-och-en-versionslogg.md) | accepted (0088 låter arkivet börja från mötenas gren också när de fallit, och ersätter incheckningens action med skript) |
 | 0078 | [Sammanträdet visas punkt för punkt ur kallelsens dagordning, med handlingens sidor, beslutet och historiken räknade fram vid bygget](0078-sammantradet-punkt-for-punkt-ur-kallelsen.md) | accepted (0110 läser tjänsteskrivelsernas dubblerade förled) |
 | 0079 | [En sida med fler än 500 000 tecken läses inte, utan blir `ej-konverterad` och märks som figur](0079-en-sida-med-fler-an-en-halv-miljon-tecken-lases-inte.md) | accepted (0115 gör detsamma med en sida för stor att rendera) |
-| 0080 | [Meetings Plus läses mötessida för mötessida, med bilagorna var för sig och det nyaste mötet först](0080-meetings-plus-las-motessidorna-nyast-forst.md) | accepted |
+| 0080 | [Meetings Plus läses mötessida för mötessida, med bilagorna var för sig och det nyaste mötet först](0080-meetings-plus-las-motessidorna-nyast-forst.md) | accepted (0137 registrerar ett samlingsmötes filer utan datum som saknade) |
 | 0081 | [Menyn följer projektets gemensamma form och laddar sajtraden från Giffå](0081-menyn-i-projektets-gemensamma-form.md) | accepted |
 | 0082 | [En enda kommuns grupper är menyns poster, och dess översikt är startsidan](0082-en-kommuns-grupper-ar-menyns-poster.md) | accepted (0084 lägger Handlingar och protokoll först i menyn) |
 | 0083 | [Temaknappen står i Giffås sajtrad, och valet gäller på projektets alla sajter](0083-temaknappen-i-giffas-sajtrad.md) | accepted |
@@ -164,3 +164,4 @@ En ny ADR här tar numret efter det högsta i indexet och i tabellen.
 | 0119 | [Dokumenten i sökindexet, och hela texten söks på GitHub](0119-dokumenten-i-sokindexet-och-texten-pa-github.md) | accepted |
 | 0133 | [Kommunfilen prövas med kommandot `python -m kommunhandlingar.konfiguration`](0133-kommunfilen-provas-med-ett-kommando.md) | accepted |
 | 0136 | [Text som inte står rakt och ändrar tabellerna märker sidan osäker](0136-tecken-som-inte-star-rakt-i-en-tabell.md) | accepted |
+| 0137 | [En fil i ett samlingsmöte utan datum i filnamnet står i poolen som saknad, under mötets datum](0137-odaterade-filer-i-samlingsmoten-registreras-som-saknade.md) | accepted |

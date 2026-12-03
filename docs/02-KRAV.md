@@ -58,7 +58,8 @@ tabellen.
 - **Givet** en rubrik, ett filnamn eller en sökväg som konfigurationen inte
   översätter till organ, datum och typ
 - **När** upptäckten körs
-- **Så** blir det ingen kandidat, och det nämns i körningens sammanfattning.
+- **Så** blir det ingen kandidat, och det nämns i körningens sammanfattning,
+  utom en fil i ett samlingsmöte som inget mönster daterar (K114).
 - **Givet** en fil som står på flera ställen i källan, till exempel under
   två sammanträden
 - **När** upptäckten körs
@@ -1991,9 +1992,8 @@ och [Meetings Plus](03-ARKITEKTUR.md#meetings-plus).
   protokollet blir en kandidat.
 - **Givet** ett möte som står som samlingsmöte i kommunfilen
 - **När** mötet läses
-- **Så** ger kommunfilens mönster varje fils typ och datum ur filnamnet,
-  och en fil vars filnamn inget datum ger blir ingen kandidat och nämns i
-  sammanfattningen.
+- **Så** ger kommunfilens mönster varje fils typ och datum ur filnamnet.
+  En fil vars filnamn inget datum ger står i poolen som saknad (K114).
 - **Givet** en fil som inte är en PDF
 - **När** mötet läses
 - **Så** blir den ingen kandidat och nämns i sammanfattningen.
@@ -2943,3 +2943,35 @@ kan få den att tappa en rad.
   står i marginalen utan att ändra tabellen
 - **När** dokumentet konverteras
 - **Så** märker tabellen inte sidan, och sidan kan vara `ok`, som förut.
+
+## K114 — En fil i ett samlingsmöte utan datum i filnamnet står i poolen som saknad
+
+Hur och varför står i
+[ADR-0137](decisions/0137-odaterade-filer-i-samlingsmoten-registreras-som-saknade.md)
+och [Meetings Plus](03-ARKITEKTUR.md#meetings-plus).
+Issue [#513](https://github.com/moggleif/kungsbackakommun/issues/513).
+Ett samlingsmöte (K57) läser typ och datum ur filnamnet, och en fil vars
+filnamn inget datum ger nämndes förut bara i körningens sammanfattning.
+
+- **Givet** en PDF i ett samlingsmöte vars filnamn inget mönster ger ett
+  datum, som `Revisionsrapport IT-säkerhet.pdf`
+- **När** upptäckten och steg 2 körs
+- **Så** står den i poolen som en `bilaga` under samlingsmötets datum, med
+  kvalitet `ej-hamtad`, `fel: utan-datum` och filens adress i
+  `kalla_url`, och originalet hämtas inte.
+- **Givet** samma fil i nästa körning
+- **När** steg 2 körs
+- **Så** skrivs dokumentet inte om.
+- **Givet** en fil i ett samlingsmöte vars filnamn ger ett datum
+- **När** upptäckten körs
+- **Så** blir den en kandidat med filnamnets typ och datum och hämtas, som
+  förut.
+- **Givet** ett filnamn i ett samlingsmöte som ett mönster matchar men
+  som inte ger ett giltigt datum, som `Protokoll 2018-31-08.pdf`
+- **När** upptäckten körs
+- **Så** blir det ingen kandidat, och orsaken nämns i sammanfattningen,
+  som förut.
+- **Givet** ett dokument med `fel: utan-datum`
+- **När** webbplatsen byggs
+- **Så** räknas dess datum inte som ett sammanträde och ger ingen lucka
+  (K7), men dokumentet står på organets sida med orsaken och källänken.
