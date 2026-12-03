@@ -1,5 +1,5 @@
-"""Krav: K6, K41, ADR-0112. Kod: src/kommunhandlingar/konvertering/snett.py,
-ordning.py och textlagret.py.
+"""Krav: K6, K41, K113, ADR-0112, ADR-0136. Kod:
+src/kommunhandlingar/konvertering/snett.py, ordning.py och textlagret.py.
 
 PDF:erna beskrivs i tests/fixtures/pdf/skapa_hogkant_ute.py. Tecknen är
 påhittade efter #401: `73` upp och ned blev `37`, och `98765` i 45° blev
@@ -13,7 +13,7 @@ from types import SimpleNamespace
 
 import pdfplumber
 
-from kommunhandlingar.konvertering import snett
+from kommunhandlingar.konvertering import kvalitet, snett
 from kommunhandlingar.konvertering.ordning import i_oordning
 from kommunhandlingar.konvertering.textlagret import textsida
 
@@ -41,7 +41,12 @@ def tecken(text: str, x: float, grader: float = 0, upright: bool = True) -> dict
 def las(namn: str) -> SimpleNamespace:
     with pdfplumber.open(PDF / namn) as pdf:
         sida = textsida(pdf.pages[0])
-    return SimpleNamespace(text=sida.text, obekraftade=sida.tal_obekraftade)
+    return SimpleNamespace(
+        text=sida.text,
+        obekraftade=sida.tal_obekraftade,
+        kvalitet=sida.kvalitet,
+        tabeller=sida.tabeller,
+    )
 
 
 class TestRiktning(unittest.TestCase):
@@ -119,4 +124,45 @@ class TestSidan(unittest.TestCase):
         sida = las("gatunamn.pdf")
         self.assertTrue(sida.text.endswith("Kungsgatan"))
         self.assertEqual(sida.text.count("84 512"), 6)
+        self.assertFalse(sida.obekraftade)
+
+
+class TestITabell(unittest.TestCase):
+    TABELL = [(40, 90, 70, 120)]
+
+    def test_snett_tecken_i_tabellen(self):
+        sida = SimpleNamespace(chars=[tecken("A", 0), tecken("7", 50, 180)])
+        self.assertTrue(snett.i_tabell(sida, self.TABELL))
+
+    def test_tecken_pa_hogkant_i_tabellen(self):
+        sida = SimpleNamespace(chars=[tecken("B", 50, 90, upright=False)])
+        self.assertTrue(snett.i_tabell(sida, self.TABELL))
+
+    def test_utanfor_tabellen(self):
+        sida = SimpleNamespace(chars=[tecken("7", 0, 180)])
+        self.assertFalse(snett.i_tabell(sida, self.TABELL))
+
+    def test_rakt_och_blanktecken_i_tabellen(self):
+        sida = SimpleNamespace(chars=[tecken("A", 50), tecken(" ", 50, 180)])
+        self.assertFalse(snett.i_tabell(sida, self.TABELL))
+
+
+class TestTabellen(unittest.TestCase):
+    """#479: tabellen lagrades med `37` och märktes `ok`."""
+
+    def test_tal_upp_och_ned_marker_sidan_osaker(self):
+        sida = las("tabell-upp-och-ned.pdf")
+        self.assertEqual(sida.kvalitet, kvalitet.TABELL_OSAKER)
+        self.assertTrue(sida.obekraftade)
+
+    def test_kolumnrubrik_moturs_marker_sidan_osaker(self):
+        sida = las("tabell-rubrik-moturs.pdf")
+        self.assertEqual(sida.kvalitet, kvalitet.TABELL_OSAKER)
+        self.assertTrue(sida.obekraftade)
+
+    def test_rak_tabell_ar_ok(self):
+        sida = las("tabell-rak.pdf")
+        self.assertEqual(sida.kvalitet, kvalitet.OK)
+        tabell = [["Post", "Belopp"], ["Hyra", "12"], ["El", "73"]]
+        self.assertEqual(sida.tabeller, [tabell])
         self.assertFalse(sida.obekraftade)

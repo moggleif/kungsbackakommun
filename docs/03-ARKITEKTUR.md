@@ -971,7 +971,7 @@ Varje sida får en kvalitet:
 | `bild`           | Sidan skulle läsas med OCR, nådde inte tröskeln, gav för få säkra rader och är till största delen ett foto, en karta eller en ritning (K72). Ingen text från sidan skrivs. |
 | `ointressant`    | Sidan skulle läsas med OCR, nådde inte tröskeln och gav för få säkra rader, och är inte en bild eller tom: en ritning, en ljus karta, handskrift, ett omslag eller för liten text (K73). Granskaren kan också sätta den för hand. Ingen text från sidan skrivs. |
 | `ocr`            | Sidan lästes med OCR. Den får inga CSV:er.                       |
-| `tabell-osaker`  | Textlagret är läst, men sidan har en osäker tabell, siffror ur en tabell med linjer som inte gick att läsa säkert, eller text ur ett rutnät som inte gick ihop till en tabell. |
+| `tabell-osaker`  | Textlagret är läst, men sidan har en osäker tabell, siffror ur en tabell med linjer som inte gick att läsa säkert, text ur ett rutnät som inte gick ihop till en tabell, eller ett tecken som inte står rakt i en tabell. |
 | `ok`             | Textlagret är läst, och sidans tabeller är säkra.                |
 | `tom`            | Sidan har inga tecken och är, renderad, nästan helt vit, eller skulle läsas med OCR, nådde inte tröskeln, nästan inget på den är mörkt och Tesseract hittade inga ord (K72). |
 
@@ -1129,6 +1129,13 @@ nattkörningen checkar inte in något
   tabeller som lästs, också de utan lodräta linjer, blir sidan
   `tabell-osaker` (K89,
   [ADR-0111](decisions/0111-rutnat-som-inte-gar-ihop-marker-sidan-osaker.md)).
+- **Ett tecken som inte står rakt i en läst tabell**, på högkant, snett
+  eller upp och ned, läses med cellens raka text: `73` upp och ned blir
+  `37`, och en kolumnrubrik vriden moturs står baklänges, `ppoleB`. Har
+  ett sådant tecken, inte ett blanktecken, sin mittpunkt i en tabell med
+  eller utan linjer blir sidan `tabell-osaker`, och tabellen skrivs som
+  CSV som förut (K113,
+  [ADR-0136](decisions/0136-tecken-som-inte-star-rakt-i-en-tabell.md)).
 - **En säker tabell utan lodräta linjer** läses ur de ord som står
   utanför tabellerna med linjer, enligt
   [Tabeller utan lodräta linjer](#tabeller-utan-lodräta-linjer).
@@ -1673,9 +1680,9 @@ rad på högkant per stycke (`konvertering/hogkant.py`).
   längs raden, mellan två tecknens rutor, på mer än en femtedel av
   teckenstorleken blir ett mellanslag, och mer än två teckenstorlekar
   skiljer två stämplar åt.
-  Tecken på högkant inne i en tabell står kvar i tabellen, och sidans tal
-  är då obekräftade (ADR-0038). Text på högkant bara utanför tabellerna
-  gör inte talen obekräftade när den saknar siffror och resten av sidan
+  Tecken på högkant inne i en tabell står kvar i tabellen, sidans tal
+  är då obekräftade (ADR-0038), och sidan är `tabell-osaker`
+  (ADR-0136). Text på högkant bara utanför tabellerna gör inte talen obekräftade när den saknar siffror och resten av sidan
   läses likadant utan den
   ([Konvertering och kvalitet](#konvertering-och-kvalitet), ADR-0103).
 - **Snett och upp och ned i textlagret:** ett tecken som pdfminer räknar

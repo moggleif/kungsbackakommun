@@ -90,7 +90,7 @@ En ny ADR här tar numret efter det högsta i indexet och i tabellen.
 | 0035 | [Avsnittsrubriker och årtal håller ihop en tabell utan lodräta linjer](0035-avsnittsrubriker-och-artal-i-tabeller-utan-linjer.md) | accepted |
 | 0036 | [Ett mellanslag som börjar inne i en siffra tas bort innan texten läses](0036-mellanslag-inne-i-en-siffra-tas-bort.md) | accepted |
 | 0037 | [Rubrikrader, radavstånd och sidfot i tabeller utan lodräta linjer](0037-rubrikrader-och-sidfot-i-tabeller-utan-linjer.md) | accepted |
-| 0038 | [Text som inte går att läsa i ordning ger obekräftade tal](0038-text-i-oordning-ger-obekraftade-tal.md) | accepted (0103 räknar inte text på högkant utan siffror utanför tabellerna) |
+| 0038 | [Text som inte går att läsa i ordning ger obekräftade tal](0038-text-i-oordning-ger-obekraftade-tal.md) | accepted (0103 räknar inte text på högkant utan siffror utanför tabellerna, 0136 märker en tabell med text på högkant osäker) |
 | 0039 | [Episerver-generationerna läses ur arkivet med organens mappar och mönster för sökvägen, och ett sammanträde får inte samma typ från två plattformar](0039-episerver-ur-arkivet-med-mappar-och-monster.md) | accepted (0048 låter högst kvalitet avgöra mellan plattformarna, 0049 slår ihop ett mötes filer) |
 | 0040 | [Rubriker över flera kolumner och på flera textrader i tabeller utan lodräta linjer](0040-rubriker-over-flera-kolumner-och-textrader.md) | accepted |
 | 0041 | [Varje avvikelse i källan blir ett eget issue efter en mall](0041-avvikelser-ett-issue-per-avvikelse.md) | accepted |
@@ -154,7 +154,7 @@ En ny ADR här tar numret efter det högsta i indexet och i tabellen.
 | 0109 | [Varje källa upptäcker sitt levande och sitt arkiv bakom samma gränssnitt](0109-kallorna-bakom-ett-gransnitt.md) | accepted |
 | 0110 | [Diarienumret efter etiketten läses också med förledet två gånger](0110-diarienumret-med-dubblerat-forled.md) | accepted |
 | 0111 | [Ett rutnät som inte går ihop till en tabell märker sidan osäker](0111-rutnat-som-inte-gar-ihop-marker-sidan-osaker.md) | accepted |
-| 0112 | [Text snett och upp och ned räknas som text på högkant](0112-snett-och-upp-och-ned-som-hogkant.md) | accepted |
+| 0112 | [Text snett och upp och ned räknas som text på högkant](0112-snett-och-upp-och-ned-som-hogkant.md) | accepted (0136 märker sidan osäker när ett sådant tecken står i en tabell) |
 | 0113 | [Varje sammanträde med kallelse får sin sida, i alla organ och alla år](0113-varje-sammantrade-med-kallelse-far-sin-sida.md) | accepted |
 | 0114 | [Fokusområden står under kommunmålets spår också när budgeten skrev målet på ett annat sätt](0114-fokusomraden-under-ett-omdopt-kommunmal.md) | proposed |
 | 0115 | [Hämtningen tar bara https och har tak, stora sidor renderas inte, och nattkörningens gren mergas bara när den ändrar data](0115-sakerhetsgranser-for-hamtning-och-nattkorning.md) | accepted (0117 låser de transitiva beroendena, 0118 tar bort skrivrätten från jobben som läser det hämtade) |
@@ -163,3 +163,4 @@ En ny ADR här tar numret efter det högsta i indexet och i tabellen.
 | 0116 | [Väg H bekräftar inte en rad med ett o som kan vara en nolla, och facit räknar inte utfyllnad under ett tecken](0116-vag-h-och-ett-o-som-kan-vara-en-nolla.md) | accepted |
 | 0119 | [Dokumenten i sökindexet, och hela texten söks på GitHub](0119-dokumenten-i-sokindexet-och-texten-pa-github.md) | accepted |
 | 0133 | [Kommunfilen prövas med kommandot `python -m kommunhandlingar.konfiguration`](0133-kommunfilen-provas-med-ett-kommando.md) | accepted |
+| 0136 | [Ett tecken som inte står rakt i en tabell märker sidan osäker](0136-tecken-som-inte-star-rakt-i-en-tabell.md) | accepted |

@@ -1,6 +1,6 @@
-"""Krav: K5, K6, K15, K19, K41 och K89 i docs/02-KRAV.md, ADR-0016, ADR-0017,
+"""Krav: K5, K6, K15, K19, K41, K89 och K113 i docs/02-KRAV.md, ADR-0016, ADR-0017,
 ADR-0024, ADR-0028, ADR-0033, ADR-0034, ADR-0036, ADR-0038, ADR-0063,
-ADR-0064, ADR-0103, ADR-0111 och ADR-0112.
+ADR-0064, ADR-0103, ADR-0111, ADR-0112 och ADR-0136.
 Test: tests/test_konvertering.py, tests/test_skarvar.py, tests/test_delade.py,
 tests/test_kvarvarande.py, tests/test_avskurna.py, tests/test_mellanslag.py,
 tests/test_ordning.py, tests/test_spalter.py, tests/test_hogkant.py,
@@ -59,6 +59,7 @@ def lasning(sida: Page) -> Sida:
     utanfor = sida.filter(lambda o: not tabeller.i_tabell(o, rutor))
     text, i_texten = sidans_text(utanfor)
     osaker = i_texten or osakra_tal(sida, fallda, rutor) or olast(sida, brutna, rutor)
+    osaker = osaker or snett.i_tabell(sida, rutor)
     return Sida(
         kvalitet.TABELL_OSAKER if osaker else kvalitet.OK,
         olasliga(sida) > 0 or i_oordning(sida, rutor),

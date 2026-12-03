@@ -2917,3 +2917,24 @@ att skriva Python i arbetsflödet.
 - **Givet** inga kommunfiler
 - **När** kommandot körs
 - **Så** stoppar det med användningstexten.
+
+## K113 — En tabell med tecken som inte står rakt märker sidan osäker
+
+Hur och varför står i
+[ADR-0136](decisions/0136-tecken-som-inte-star-rakt-i-en-tabell.md) och
+[Konvertering och kvalitet](03-ARKITEKTUR.md#konvertering-och-kvalitet).
+Issue [#479](https://github.com/moggleif/kungsbackakommun/issues/479).
+En cell läses som rak text, så ett tecken på högkant, snett eller upp och
+ned i den kan stå i fel ordning i CSV:n.
+
+- **Givet** en tabell med linjer där `73` står upp och ned i en cell
+- **När** dokumentet konverteras
+- **Så** märks sidan `tabell-osaker`, och sidans tal är obekräftade, så
+  att cellens `37` aldrig står i en tabell märkt `ok`.
+- **Givet** en tabell där en kolumnrubrik står på högkant
+- **När** dokumentet konverteras
+- **Så** märks sidan `tabell-osaker`, också när rubriken saknar siffror.
+- **Givet** samma tabell där allt står rakt, eller där texten på högkant
+  står utanför tabellen
+- **När** dokumentet konverteras
+- **Så** märker tabellen inte sidan, och sidan kan vara `ok`, som förut.

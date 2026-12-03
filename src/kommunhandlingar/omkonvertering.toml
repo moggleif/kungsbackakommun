@@ -55,3 +55,6 @@
 # Väg H bekräftar inte en rad med ett o som kan vara en nolla (ADR-0116):
 # bara sidor som läses med OCR.
 "0.20.0" = ["ocr"]
+# Ett tecken som inte står rakt i en läst tabell märker sidan
+# `tabell-osaker` (ADR-0136): bara sidor som var `ok`.
+"0.21.0" = ["ok"]
