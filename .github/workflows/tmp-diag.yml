@@ -14,8 +14,8 @@ jobs:
       - uses: ./.github/actions/installera
       - run: |
           mkdir -p ut pdf
-          for i in 1 2 3 4 5; do python tmp-diag/hamta.py pdf kungsbacka/kultur/2021/2021-08-26/protokoll.md kungsbacka/ga/2018/2018-03-14/handlingar.md kungsbacka/vo/2014/2014-10-22/kallelse.md; sleep 10; done
-          cd pdf && python ../tmp-diag/mat.py kungsbacka__kultur__2021__2021-08-26__protokoll.pdf:12 kungsbacka__ga__2018__2018-03-14__handlingar.pdf:119 kungsbacka__vo__2014__2014-10-22__kallelse.pdf:21 2>&1 | tee ../ut/mat.txt
+          for i in 1 2 3 4 5; do python tmp-diag/hamta.py pdf kungsbacka/bygg-au/2023/2023-06-22/protokoll.md kungsbacka/bygg-au/2017/2017-04-28/kallelse.md; sleep 10; done
+          cd pdf && python ../tmp-diag/mat.py kungsbacka__bygg-au__2023__2023-06-22__protokoll.pdf:7 kungsbacka__bygg-au__2023__2023-06-22__protokoll.pdf:33 kungsbacka__bygg-au__2017__2017-04-28__kallelse.pdf:3 2>&1 | tee ../ut/mat.txt
           cp *.pdf ../ut/ || true
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
