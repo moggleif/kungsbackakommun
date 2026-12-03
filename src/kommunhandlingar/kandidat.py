@@ -7,6 +7,8 @@ from dataclasses import asdict, dataclass, field
 from datetime import date
 from pathlib import Path
 
+# Hindret för en fil i ett samlingsmöte som filnamnet inte daterar (ADR-0137).
+UTAN_DATUM = "utan-datum"
 # Ordningen inom ett organ (ADR-0010); också de typer som finns (K2).
 TYPORDNING = ("protokoll", "kallelse", "bilaga", "handlingar")
 
@@ -24,6 +26,9 @@ class Kandidat:
     delar: tuple[str, ...] = ()
     # Platsens namn, när adaptern ger ett (ADR-0068).
     namn: str = ""
+    # Orsakskoden när originalet inte ska hämtas, bara registreras som
+    # saknat (ADR-0137).
+    hinder: str = ""
 
     def kalla_url(self) -> str | list[str]:
         return list(self.delar) if self.delar else self.url

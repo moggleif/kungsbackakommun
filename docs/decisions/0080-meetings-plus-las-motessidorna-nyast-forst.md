@@ -76,7 +76,9 @@ att alla 17 organ och bilagorna tas med från början.
   typ och datum ur filnamnet där. Ett möte daterat 1 januari är inte
   samlingsmöte av sig självt: listan gör det synligt vilka sidor som
   tolkas annorlunda. En fil i ett samlingsmöte utan datum i filnamnet, som
-  plattformens manual eller revisionsrapporterna 2022, blir ingen kandidat.
+  plattformens manual eller revisionsrapporterna 2022, blir ingen kandidat
+  ([ADR-0137](0137-odaterade-filer-i-samlingsmoten-registreras-som-saknade.md)
+  ändrar det: filen står i poolen som saknad).
 * **Källnyckeln** är filens sökväg. Den är stabil, unik per fil och utan
   frågesträng.
 * **Ordningen** D: plattformens hela historik är levande, så som i arkivet

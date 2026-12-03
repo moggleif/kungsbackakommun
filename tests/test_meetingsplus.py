@@ -118,12 +118,18 @@ class TestSamlingsmoten(unittest.TestCase):
             [date(2014, 4, 16), date(2014, 6, 18), date(2014, 10, 8),
              date(2014, 11, 5), date(2014, 12, 10)],
         )  # fmt: skip
+        self.assertEqual({k.hinder for k in fynd.kandidater}, {""})
         self.assertEqual(fynd.avvisade, [])
 
-    def test_en_fil_utan_datum_blir_ingen_kandidat(self):
-        sida = f'<a href="{SAMLING}x/agenda/manualpdf?downloadMode=open">Manual.pdf</a>'
-        avvisade = las_mote(kalla(), Kallsida("rf", SAMLING), sida).avvisade
-        self.assertEqual([a.filnamn for a in avvisade], ["Manual.pdf"])
+    def test_en_fil_utan_datum_blir_en_bilaga_som_inte_hamtas(self):  # K114
+        sida = f'<a href="{SAMLING}/agenda/manualpdf?downloadMode=open">Manual.pdf</a>'
+        fynd = las_mote(kalla(), Kallsida("rf", SAMLING), sida)
+        self.assertEqual(fynd.avvisade, [])
+        [fil] = fynd.kandidater
+        self.assertEqual(
+            (fil.typ, fil.datum, fil.hinder, fil.filnamn),
+            ("bilaga", date(2014, 1, 1), "utan-datum", "Manual.pdf"),
+        )
 
 
 class TestUpptack(unittest.TestCase):

@@ -726,8 +726,10 @@ kf = "https://exempelby.se/committees/fullmaktige"
   adressens sista del, avkodad. En fil vars filnamn inte slutar på `pdf`,
   eventuellt följt av `-` och ett löpnummer, blir ingen kandidat.
 - **Typen och datumet** är avsnittets och mötets. I ett samlingsmöte
-  prövas mönstren mot filnamnet i stället; en fil som inget mönster ger
-  ett datum blir ingen kandidat.
+  prövas mönstren mot filnamnet i stället. En fil där som inget mönster
+  ger ett datum blir en `bilaga` med samlingsmötets datum och hindret
+  `utan-datum`, som steg 2 registrerar som saknad utan att hämta den
+  (K114, [ADR-0137](decisions/0137-odaterade-filer-i-samlingsmoten-registreras-som-saknade.md)).
 - **Källnyckeln** är `meetingsplus:` och filens sökväg, utan värd och
   frågesträng. Kandidatens `url` är länkens adress, gjord absolut, och
   `kalla` mötessidan.
@@ -1820,6 +1822,9 @@ utfallen och nämner varje dokument som inte gick att hämta, med orsak.
 - **Ett dokument med samma källnyckel och sha256** under en ny adress får
   bara ny `kalla_url`; texten och tabellerna rörs inte. Kan en senare
   version av poolen ändra det (K86) konverteras det om i stället.
+- **En kandidat med ett hinder**, som `utan-datum` (ADR-0137), hämtas
+  inte. Den skrivs som ett misslyckat försök, `ej-hamtad` med hindret i
+  `fel`, på sin plats som andra kandidater.
 
 ## Tabeller
 

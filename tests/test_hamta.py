@@ -4,6 +4,7 @@ Kod: src/kommunhandlingar/behandla.py, hamta.py, pool.py och skrivning.py."""
 import shutil
 import tempfile
 import unittest
+from dataclasses import replace
 from datetime import UTC, date, datetime
 from pathlib import Path
 
@@ -198,10 +199,28 @@ class TestSteg2(Steg2Fall):
         self.kor(kandidat("s:1", "u1", "bilaga", "Bilaga 1 Karta.pdf"))
         self.assertEqual(self.falt("bilaga-bilaga-1-karta")["namn"], "bilaga-1-karta")
 
+    def test_en_fil_med_hinder_registreras_utan_att_hamtas(self):  # K114
+        fil = replace(
+            kandidat("s:1", "u1", "bilaga", "Rapport.pdf"), hinder="utan-datum"
+        )
+        self.assertEqual(self.kor(fil), ["ej hämtad (utan-datum)"])
+        self.assertEqual(self.klient.anrop, [])
+        falt = self.falt("bilaga-rapport")
+        self.assertEqual(
+            (falt["kvalitet"], falt["fel"], falt["kalla_url"], falt["sha256"]),
+            ("ej-hamtad", "utan-datum", "u1", "null"),
+        )
+        fore = self.md("bilaga-rapport").read_text()
+        self.assertEqual(self.kor(fil), ["ej hämtad (utan-datum), oförändrad"])
+        self.assertEqual(self.md("bilaga-rapport").read_text(), fore)
+
 
 class TestKandidatlistan(unittest.TestCase):
     def test_lases_tillbaka(self):
-        kandidater = [kandidat("s:1", "u1"), kandidat("s:2", "u2", "kallelse")]
+        kandidater = [
+            kandidat("s:1", "u1"),
+            replace(kandidat("s:2", "u2", "kallelse"), hinder="utan-datum"),
+        ]
         with tempfile.TemporaryDirectory() as katalog:
             fil = Path(katalog) / "k.json"
             skriv(kandidater, fil)

@@ -9,8 +9,10 @@ och bara den första läses.
 
 import re
 from dataclasses import dataclass
+from datetime import date
 from urllib.parse import unquote, urlsplit
 
+from kommunhandlingar import monster
 from kommunhandlingar.adaptrar.gemensamt import lankar
 
 OPPNA = "downloadMode=open"
@@ -66,3 +68,9 @@ def del_(sokvag: str, mote: str, flik: str) -> str:
     if sokvag.startswith(f"{mote}/"):
         return "kallelse" if flik == "agenda" else "protokoll"
     return "bilaga" if flik == "agenda" else "protokollets bilaga"
+
+
+def motesdatum(motessida: str) -> date:
+    sista = urlsplit(motessida).path.rstrip("/").rpartition("/")[2]
+    traff = MOTESDATUM.search(sista)
+    return monster.datum_av(traff.groupdict(), ())
