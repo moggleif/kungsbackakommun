@@ -58,3 +58,6 @@
 # Text som inte står rakt och ändrar tabellerna märker sidan
 # `tabell-osaker` (ADR-0136): bara sidor som var `ok`.
 "0.21.0" = ["ok"]
+# Väg H bekräftar inte en rad med en siffra före ett snedstreck och en
+# bokstav (ADR-0138): bara sidor som läses med OCR.
+"0.22.0" = ["ocr"]

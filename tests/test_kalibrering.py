@@ -7,7 +7,6 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
-from types import SimpleNamespace
 from unittest.mock import patch
 
 import pdfplumber
@@ -16,7 +15,7 @@ import pypdfium2 as pdfium
 from kommunhandlingar.kalibrering import facit, facitsida, matning, urval
 from kommunhandlingar.kalibrering.matning import Utfall
 from kommunhandlingar.konvertering import radlasning
-from tests.kalibreringsfall import TALSIDA, VAG_H, dokument
+from tests.kalibreringsfall import TALSIDA, VAG_H, dokument, fixturens_bild, tecken
 
 
 class Urval(unittest.TestCase):
@@ -57,18 +56,6 @@ class Urval(unittest.TestCase):
         self.skriv("okand.md", dokument("[ok]", "[]", sida, bytes="null"))
         self.skriv("ocr.md", dokument("[ocr]", "[1]", sida))
         self.assertEqual(self.kandidater(), [])
-
-
-def tecken(text: str, x0: float, storlek: float = 10, botten: float = 110) -> dict:
-    return {
-        "text": text,
-        "x0": x0,
-        "x1": x0 + storlek / 2,
-        "top": botten - storlek,
-        "bottom": botten,
-        "size": storlek,
-        "matrix": (1, 0, 0, 1, x0, 0),
-    }
 
 
 class Facit(unittest.TestCase):
@@ -158,21 +145,10 @@ class Facit(unittest.TestCase):
         self.assertEqual(facit.radens_tal(sida, self.RUTA), ["400"])
         self.assertEqual(facit.radens_tal(sida, under), ["800"])
 
-    def test_tecken_utanfor_sidan_raknas_inte(self):
-        utanfor = {**tecken("7", -400), "text": "7"}
-        ord_ = [
-            *self.ORD,
-            {"text": "7", "x0": -400, "x1": -395, "top": 100, "bottom": 110},
-        ]
-        pdfsida = SimpleNamespace(
-            images=[],
-            chars=[*self.text("2027"), utanfor],
-            bbox=(0, 0, 595, 842),
-            extract_words=lambda: ord_,
-        )
-        sida = facitsida.las(pdfsida, [self.RUTA])
-        self.assertEqual(facit.radens_tal(sida, self.RUTA), ["2027"])
-        self.assertEqual(facitsida.tal_utanfor(sida, [self.RUTA]), ["42"])
+    def test_tecken_tryckta_ovanpa_varandra_saknar_facit(self):
+        tecknen = [*self.text("mot"), tecken("3", 61)]
+        sida = self.sida(tecken_=tecknen)
+        self.assertIsNone(facit.radens_tal(sida, self.RUTA))
 
     def test_en_rad_som_ror_en_bild_saknar_facit(self):
         bild = (250, 90, 350, 220)
@@ -200,7 +176,7 @@ class Facit(unittest.TestCase):
 
     def test_fotnotssiffran_i_fixturen(self):
         with pdfplumber.open(VAG_H) as plumber:
-            sida = facitsida.las(plumber.pages[0], [])
+            sida = facitsida.las(plumber.pages[0], [], fixturens_bild())
         fotnot = tuple(v / facitsida.SKALA for v in (55, 190, 400, 205))
         forsta = tuple(v / facitsida.SKALA for v in (55, 70, 400, 90))
         self.assertTrue(facit.har_upphojt(sida, fotnot))

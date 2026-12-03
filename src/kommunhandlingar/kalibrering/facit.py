@@ -14,7 +14,8 @@ tecken är inget mellanrum, eftersom en PDF ur ett kalkylark kan lägga
 cellens utfyllnad ovanpå talet, så att `730` blir `7`, blanksteg, `30`
 från vänster. En rad som rör en bild på sidan har inget facit,
 eftersom ett tal i bilden saknas i textlagret. Inte heller en rad med en
-siffra som är vriden eller spegelvänd, eftersom tecknens ordning från
+siffra som är vriden eller spegelvänd, eller med två tecken tryckta
+ovanpå varandra (`facitsida.overlagrad`), eftersom tecknens ordning från
 vänster då inte är textens (`001 6002` för `100 2006`). Andra vridna
 tecken, som en stående marginaltext, hoppas över. Kursiv räknas som rak.
 
@@ -37,6 +38,7 @@ from statistics import median
 
 from kommunhandlingar.kalibrering.facitsida import (
     Facitsida,
+    overlagrad,
     radens_tecken,
     ror,
     skalad,
@@ -57,7 +59,9 @@ def radens_tal(sida: Facitsida, ruta: Ruta) -> list[str] | None:
     if any(ror(b, skalad(ruta)) for b in sida.bilder):
         return None
     tecken = radens_tecken(sida, ruta)
-    if any(t["text"].isdigit() and not rak(t) for t in tecken):
+    if overlagrad(sida, ruta) or any(
+        t["text"].isdigit() and not rak(t) for t in tecken
+    ):
         return None
     return vag_h.tal(med_mellanrum([t for t in tecken if rak(t)]))
 

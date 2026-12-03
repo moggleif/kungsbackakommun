@@ -2543,7 +2543,9 @@ Issue [#411](https://github.com/moggleif/kungsbackakommun/issues/411).
   grannens tal.
 
 - **Givet** en rad där en siffra står direkt intill en bokstav i någon av
-  de två läsningarna, som `K1.` för `Kl.`
+  de två läsningarna, som `K1.` för `Kl.`, eller före ett snedstreck och
+  en bokstav, som `1/s` för `l/s`
+  ([ADR-0138](decisions/0138-kalibreringen-mater-ett-fryst-urval.md))
 - **När** väg H avgör raden
 - **Så** är raden aldrig bekräftad.
 
@@ -2580,6 +2582,18 @@ Issue [#411](https://github.com/moggleif/kungsbackakommun/issues/411).
   tecken, som kalkylarkets utfyllnad ovanpå `730`
 - **När** kalibreringen läser radens facit
 - **Så** är det inget mellanrum, och facit är `730`.
+
+- **Givet** ett tecken i textlagret utanför sidan, som grannsidans
+  sidnummer i en PDF ur ett uppslag, eller ett tecken vars mittpunkt
+  ligger i två raders rutor
+  ([ADR-0138](decisions/0138-kalibreringen-mater-ett-fryst-urval.md))
+- **När** kalibreringen läser facit
+- **Så** räknas tecknet utanför sidan inte, och tecknet i två rutor hör
+  bara till den rad vars mitt är närmast i höjdled.
+
+- **Givet** en bekräftad rad som läst `1193` där textlagret har `1 193`
+- **När** kalibreringen jämför den med facit
+- **Så** är raden `ratt`, eftersom tusentalens mellanslag är form.
 
 - **Givet** en rad som rör en bild på sidan, eller som har en vriden
   eller spegelvänd siffra i textlagret
@@ -2975,3 +2989,30 @@ filnamn inget datum ger nämndes förut bara i körningens sammanfattning.
 - **När** webbplatsen byggs
 - **Så** räknas dess datum inte som ett sammanträde och ger ingen lucka
   (K7), men dokumentet står på organets sida med orsaken och källänken.
+
+## K115 — Kalibreringen i en PR mäter ett fryst urval
+
+Hur och varför står i
+[ADR-0138](decisions/0138-kalibreringen-mater-ett-fryst-urval.md)
+och [Väg H och kalibreringen](03-ARKITEKTUR.md#väg-h-och-kalibreringen).
+Issue [#543](https://github.com/moggleif/kungsbackakommun/issues/543).
+Kalibreringen (K84) valde förut sidorna ur poolen i varje körning, så att
+den föll i en PR utan kodändring när nattkörningen lagt till dokument.
+
+- **Givet** en kalibrering
+- **När** den är klar
+- **Så** står de prövade dokumenten, med de sidor som mättes, och de 40
+  som stod närmast i tur i `urval.csv` i utkatalogen.
+- **Givet** ett sådant urval och `--urval <fil>`
+- **När** kalibreringen körs
+- **Så** mäts dokumenten i urvalet i tur och ordning, oavsett vad poolen
+  innehåller, tills det begärda antalet sidor är mätt.
+- **Givet** en PR som ändrar väg H, mätningen, OCR-läsningen, urvalet
+  eller beroendena
+- **När** arbetsflödet körs
+- **Så** mäts det frysta urvalet i `src/kommunhandlingar/kalibrering/urval.csv`.
+- **Givet** den första dagen i månaden, eller en körning för hand med
+  "poolen" vald
+- **När** arbetsflödet körs
+- **Så** mäts ett nytt urval ur poolen med det fasta fröet, så att nya
+  sorters sidor prövas för sig.

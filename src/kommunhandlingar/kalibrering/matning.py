@@ -42,7 +42,7 @@ class Sidutfall:
 def mat(pdf: pdfium.PdfDocument, plumber: pdfplumber.PDF, nummer: int) -> Sidutfall:
     bild = ocr.rendera(pdf[nummer - 1])
     lasning = radlasning.las(bild, radlasning.tesseracts_tsv(bild))
-    sida = facitsida.las(plumber.pages[nummer - 1], lasning.rutor)
+    sida = facitsida.las(plumber.pages[nummer - 1], lasning.rutor, bild)
     rader = [utfall(rad, sida) for rad in lasning.rader] + missade(lasning, sida)
     alla = all(r.avgorande.tal is not None for r in lasning.rader)
     return Sidutfall(rader, alla and lasning.tal_utanfor == 0)
