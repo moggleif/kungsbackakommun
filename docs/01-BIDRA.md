@@ -173,9 +173,14 @@ Den hämtar PDF:erna, så den behöver nät:
 python3 -m kommunhandlingar.kalibrering data /tmp/kalibrering --antal 300
 ```
 
-Resultatet står i `rapport.md` och `rader.csv` i utkatalogen. Samma
-körning går i Actions under "Kalibrering av väg H", för hand och i varje
-PR som ändrar regeln, OCR-läsningen eller beroendena. RapidOCR hämtar
+Resultatet står i `rapport.md` och `rader.csv` i utkatalogen, och de
+mätta dokumenten med en reserv i `urval.csv`. Med
+`--urval src/kommunhandlingar/kalibrering/urval.csv` mäts det frysta
+urvalet, som i varje PR som ändrar regeln, OCR-läsningen eller
+beroendena (K115). Ett nytt urval ur poolen mäts i Actions under
+"Kalibrering av väg H" den första i varje månad, och för hand med
+"poolen" vald. Urvalet frysts på nytt genom att en grön mätning ur
+poolens `urval.csv` checkas in i stället för det gamla. RapidOCR hämtar
 den latinska modellen vid första körningen. `hamtning.toml` läses i
 katalogen ovanför datakatalogen, alltså repots rot. Kommandot avslutas
 med kod 1 när kravet inte är uppfyllt eller för få sidor gick att mäta.

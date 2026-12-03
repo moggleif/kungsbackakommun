@@ -1285,8 +1285,10 @@ tankstreck eller kolon mellan två siffror tagits bort, eftersom båda
 motorerna läser `09: 35` som `09:35`. Ett bindestreck med mellanslag på
 båda sidor räknas som ett tankstreck. En rad där en siffra står direkt
 intill en bokstav i någon av läsningarna bekräftas inte, eftersom båda
-motorerna läser `Kl.` som `K1.`. Inte heller en rad där `o` eller `O` står
-utan en bokstav intill i någon av läsningarna (`Årskurs o`, `o-5`),
+motorerna läser `Kl.` som `K1.`, och inte heller en rad där en siffra står
+före ett snedstreck och en bokstav, eftersom båda läser `l/s` som `1/s`
+([ADR-0138](decisions/0138-kalibreringen-mater-ett-fryst-urval.md)).
+Inte heller en rad där `o` eller `O` står utan en bokstav intill i någon av läsningarna (`Årskurs o`, `o-5`),
 eftersom en nolla i ett typsnitt med gemena siffror läses så; en sådan
 rad räknas som en rad som kan ha tal, så att sidan inte blir bekräftad.
 `t.o.m.` och en punktlistas `o` först på raden räknas inte
@@ -1316,10 +1318,25 @@ obekräftade tal och med minst 15 tal i poolens text, ur dokument som är
 en enda PDF på högst 20 MB. Dokumenten blandas med fröet, högst tre sidor
 tas ur varje och en PDF som flera dokument pekar på tas en gång.
 Dokumenten mäts i tur och ordning tills det begärda antalet sidor är
-mätt, så att en PDF som inte går att hämta ersätts av nästa. PDF:en
-hämtas med poolens hämtning (K10), och en PDF med annan sha256 än i
+mätt, så att en PDF som inte går att hämta ersätts av nästa. Kommandot
+skriver dokumenten som gav mätta sidor, och en reserv av dem som står
+närmast i tur, i `urval.csv`, och med `--urval` mäts ett sådant urval i
+stället för poolens. Det frysta urvalet i
+`src/kommunhandlingar/kalibrering/urval.csv` är det som mäts i en PR, så
+att bara en kodändring fäller kontrollen, medan ett nytt urval ur poolen
+mäts en gång i månaden och för hand (K115, ADR-0138). PDF:en hämtas med
+poolens hämtning (K10), och en PDF med annan sha256 än i
 front matter mäts inte. `facit.py` och `matning.py` jämför varje rad med
-talen i textlagrets tecken vars mittpunkt ligger i radens ruta. Mellan två
+talen i textlagrets tecken på raden (`facitsida.py`): tecken vars mitt i
+sidled ligger i radens ruta och vars höjd till minst en tredjedel ligger
+i den, eftersom en del typsnitt ritar tecknet ovanför den ruta pdfplumber
+räknar fram. Hör ett tecken till flera rutor hör det till den vars mitt
+är närmast i höjdled. Bara tecken som syns räknas: inte ett
+tecken utanför sidan, som ett uppslags grannsida, och inte ett tecken
+under en överstrykning eller en svart ruta, där minst hälften av
+pixelraderna mitt i tecknet är enfärgat mörka. En rad med två tecken tryckta ovanpå varandra har
+inget facit. En läsning utan tusentalens mellanslag (`1193` för
+`1 193`) är rätt (ADR-0138). Mellan två
 tecken räknas ett mellanslag när textlagret har ett eller när avståndet
 syns, eftersom pdfplumbers ord ibland läser ihop det som står åtskilt.
 Ett blanksteg som börjar inne i ett synligt tecken, som ett
@@ -1333,7 +1350,7 @@ vridna tecken hoppas över:
 | `ratt`       | bekräftad, med textlagrets tal                                 |
 | `fel`        | bekräftad, med andra tal                                       |
 | `upphojt`    | bekräftad, men textlagret har ett upphöjt tecken på raden      |
-| `utan-facit` | bekräftad, men rör en bild eller har en vriden siffra          |
+| `utan-facit` | bekräftad, men rör en bild, har en vriden siffra eller text på text |
 | `obekraftad` | inte bekräftad; orsaken står i `hur`                           |
 | `missad`     | ingen läsning har ett tal, men textlagret har det              |
 | `utanfor`    | textlagrets tal utanför alla rader och bilder, en rad per sida |
@@ -1347,8 +1364,9 @@ räknar utfallen och sidorna, också de bekräftade sidorna med rader utan
 facit, och listar varje falsk bekräftelse. Kommandot avslutas med kod 1
 när det finns en, eller när färre sidor än det begärda antalet gick att
 mäta. `rader.csv` har varje rad med sina läsningar. Arbetsflödet
-`kalibrering.yml` körs för hand och i varje PR som ändrar regeln,
-mätningen, OCR-läsningen eller beroendena, och sparar båda filerna.
+`kalibrering.yml` mäter det frysta urvalet i varje PR som ändrar regeln,
+mätningen, OCR-läsningen, urvalet eller beroendena, och ett nytt urval ur
+poolen den första i varje månad och för hand, och sparar filerna.
 
 **I konverteringen** (`konvertering/bekraftade.py`). Väg H prövas på en
 skannad sida vars första läsning med Tesseract når tröskeln utan att

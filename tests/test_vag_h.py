@@ -51,6 +51,12 @@ class Avgor(unittest.TestCase):
         svar = avgor("Kl. 16:05", "K1. 16:05", inte_anropad)
         self.assertEqual(svar, Avgorande(None, "bokstav-vid-siffra"))
 
+    def test_siffra_fore_snedstreck_och_bokstav(self):
+        svar = avgor("Brandpostuttag 1/s", "Brandpostuttag 1/s", inte_anropad)
+        self.assertEqual(svar, Avgorande(None, "bokstav-vid-siffra"))
+        diarienummer = avgor("Dnr KS/2018:235", "Dnr KS/2018:235", inte_anropad)
+        self.assertEqual(diarienummer, Avgorande(["2018:235"], "eniga"))
+
     def test_ett_o_som_kan_vara_en_nolla(self):
         svar = avgor("Årskurs o", "Årskurs Oo", inte_anropad)
         self.assertEqual(svar, Avgorande(None, "o-som-nolla"))

@@ -1,4 +1,4 @@
-"""Krav: K84 i docs/02-KRAV.md och ADR-0105. Test: tests/test_kalibrering.py.
+"""Krav: K84 i docs/02-KRAV.md, ADR-0105 och ADR-0138. Test: tests/test_kalibrering.py.
 
 Urvalet av textlagersidor att kalibrera väg H på. En sida kan väljas när
 den har textlager (`ok`), inte har obekräftade tal och har minst 15 tal i
@@ -8,8 +8,14 @@ sidor tas ur varje dokument, slumpade bland de som kan väljas. En PDF som
 flera dokument pekar på tas en gång. Kalibreringen tar dokumenten i tur
 och ordning tills tillräckligt många sidor är mätta, så att en PDF som
 inte går att hämta ersätts av nästa.
+
+Urvalet kan också läsas ur en CSV med en rad per dokument (`las`), som
+kalibreringen skriver (`skriv`). Så frysts ett urval: dess sidor ändras
+inte när poolen ändras, så att kalibreringen i en PR bara mäter det som
+koden ändrat.
 """
 
+import csv
 import random
 import re
 from collections.abc import Iterator
@@ -68,3 +74,20 @@ def mojliga(falt: dict[str, str], brodtext: str) -> list[int]:
         and n not in obekraftade
         and len(vag_h.tal(texter.get(n, ""))) >= MINST_TAL
     ]
+
+
+def las(fil: Path) -> list[Prov]:
+    with fil.open(encoding="utf-8", newline="") as f:
+        return [
+            Prov(r["fil"], r["url"], r["sha256"], [int(n) for n in r["sidor"].split()])
+            for r in csv.DictReader(f)
+        ]
+
+
+def skriv(prover: list[Prov], fil: Path) -> None:
+    with fil.open("w", encoding="utf-8", newline="") as f:
+        skrivare = csv.writer(f)
+        skrivare.writerow(["fil", "url", "sha256", "sidor"])
+        skrivare.writerows(
+            [p.fil, p.url, p.sha256, " ".join(map(str, p.sidor))] for p in prover
+        )
