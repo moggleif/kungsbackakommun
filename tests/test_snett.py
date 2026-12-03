@@ -126,25 +126,18 @@ class TestSidan(unittest.TestCase):
         self.assertEqual(sida.text.count("84 512"), 6)
         self.assertFalse(sida.obekraftade)
 
+    def test_stampel_utanfor_tabellen_marker_inte_sidan(self):
+        sida = las("tabell-stampel.pdf")
+        self.assertEqual(sida.kvalitet, kvalitet.OK)
+        self.assertTrue(sida.text.endswith("Bilaga till protokollet"))
+        self.assertFalse(sida.obekraftade)
 
-class TestITabell(unittest.TestCase):
-    TABELL = [(40, 90, 70, 120)]
-
-    def test_snett_tecken_i_tabellen(self):
-        sida = SimpleNamespace(chars=[tecken("A", 0), tecken("7", 50, 180)])
-        self.assertTrue(snett.i_tabell(sida, self.TABELL))
-
-    def test_tecken_pa_hogkant_i_tabellen(self):
-        sida = SimpleNamespace(chars=[tecken("B", 50, 90, upright=False)])
-        self.assertTrue(snett.i_tabell(sida, self.TABELL))
-
-    def test_utanfor_tabellen(self):
-        sida = SimpleNamespace(chars=[tecken("7", 0, 180)])
-        self.assertFalse(snett.i_tabell(sida, self.TABELL))
-
-    def test_rakt_och_blanktecken_i_tabellen(self):
-        sida = SimpleNamespace(chars=[tecken("A", 50), tecken(" ", 50, 180)])
-        self.assertFalse(snett.i_tabell(sida, self.TABELL))
+    def test_hogkant_som_flyttar_en_tabell_marker_sidan(self):
+        """`Not` på högkant intill en tabell utan linjer får tabellen att
+        tappa en rad (ADR-0103)."""
+        sida = las("tabell-hogkant.pdf")
+        self.assertEqual(sida.kvalitet, kvalitet.TABELL_OSAKER)
+        self.assertTrue(sida.obekraftade)
 
 
 class TestTabellen(unittest.TestCase):
@@ -166,3 +159,16 @@ class TestTabellen(unittest.TestCase):
         tabell = [["Post", "Belopp"], ["Hyra", "12"], ["El", "73"]]
         self.assertEqual(sida.tabeller, [tabell])
         self.assertFalse(sida.obekraftade)
+
+    def test_stampel_utanfor_tabellen_marker_inte_sidan(self):
+        sida = las("tabell-stampel.pdf")
+        self.assertEqual(sida.kvalitet, kvalitet.OK)
+        self.assertTrue(sida.text.endswith("Bilaga till protokollet"))
+        self.assertFalse(sida.obekraftade)
+
+    def test_hogkant_som_flyttar_en_tabell_marker_sidan(self):
+        """`Not` på högkant intill en tabell utan linjer får tabellen att
+        tappa en rad (ADR-0103)."""
+        sida = las("tabell-hogkant.pdf")
+        self.assertEqual(sida.kvalitet, kvalitet.TABELL_OSAKER)
+        self.assertTrue(sida.obekraftade)

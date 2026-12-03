@@ -23,6 +23,8 @@ Körs för hand, bara med standardbiblioteket:
 - `tabell-rubrik-moturs.pdf`: samma tabell med `73` rakt och
   kolumnrubriken `Belopp` på högkant, vriden moturs, i en hög rubrikrad.
 - `tabell-rak.pdf`: samma tabell med allt rakt.
+- `tabell-stampel.pdf`: samma raka tabell och en stämpel utan siffror
+  på högkant, vriden medurs, i högra marginalen.
 """
 
 from pathlib import Path
@@ -124,7 +126,7 @@ def rutnat(overst: float) -> list[str]:
     return ritning + [f"{x} 640 m {x} {overst} l S" for x in (100, 200, 300)]
 
 
-def belopp(rubrik: str, sjuttiotre: str) -> list[str]:
+def kostnader(rubrik: str, sjuttiotre: str) -> list[str]:
     poster = [text(105, 685, "Post"), text(105, 665, "Hyra"), text(205, 665, "12")]
     return [*poster, text(105, 645, "El"), rubrik, sjuttiotre]
 
@@ -132,11 +134,13 @@ def belopp(rubrik: str, sjuttiotre: str) -> list[str]:
 RAK_RUBRIK = text(205, 685, "Belopp")
 pdf(
     "tabell-upp-och-ned.pdf",
-    rutnat(700) + belopp(RAK_RUBRIK, text(222, 652, "73", UPP_OCH_NED)),
+    rutnat(700) + kostnader(RAK_RUBRIK, text(222, 652, "73", UPP_OCH_NED)),
 )
 MOTURS = "0 1 -1 0"
 pdf(
     "tabell-rubrik-moturs.pdf",
-    rutnat(760) + belopp(text(255, 690, "Belopp", MOTURS), text(205, 645, "73")),
+    rutnat(760) + kostnader(text(255, 690, "Belopp", MOTURS), text(205, 645, "73")),
 )
-pdf("tabell-rak.pdf", rutnat(700) + belopp(RAK_RUBRIK, text(205, 645, "73")))
+rak = rutnat(700) + kostnader(RAK_RUBRIK, text(205, 645, "73"))
+pdf("tabell-rak.pdf", rak)
+pdf("tabell-stampel.pdf", [*rak, medurs(560, 780, "Bilaga till protokollet")])

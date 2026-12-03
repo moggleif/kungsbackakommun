@@ -39,14 +39,23 @@ from kommunhandlingar.konvertering.vag import olasliga
 
 
 def textsida(sida: Page) -> Sida:
-    """Text på högkant, snett eller upp och ned, utan siffror ger
-    obekräftade tal bara när sidan läses annorlunda utan den: tabellerna,
-    talraderna eller texten (ADR-0103, ADR-0112). Prövas bara på sidor
-    med sådan text."""
+    """Sidan läses en gång till utan text på högkant, snett eller upp och
+    ned, och läsningarna jämförs. Prövas bara på sidor med sådan text."""
     last = lasning(sida)
-    if last.tal_obekraftade or all(snett.rakt(c) for c in sida.chars):
+    if all(snett.rakt(c) for c in sida.chars):
         return last
-    utan = lasning(hogkant.staende(sida))
+    return jamford(last, lasning(hogkant.staende(sida)))
+
+
+def jamford(last: Sida, utan: Sida) -> Sida:
+    """Ändrar texten som inte står rakt tabellerna är sidan `tabell-osaker`
+    (ADR-0136). Utan siffror ger den obekräftade tal bara när sidan läses
+    annorlunda utan den: tabellerna, talraderna eller texten (ADR-0103,
+    ADR-0112)."""
+    if utan.tabeller != last.tabeller:
+        return replace(last, kvalitet=kvalitet.TABELL_OSAKER, tal_obekraftade=True)
+    if last.tal_obekraftade:
+        return last
     andrar = replace(utan, text="") != replace(last, text="")
     tillagt = last.text.removeprefix(utan.text)
     lika = last.text.startswith(utan.text) and not any(t.isnumeric() for t in tillagt)
@@ -59,7 +68,6 @@ def lasning(sida: Page) -> Sida:
     utanfor = sida.filter(lambda o: not tabeller.i_tabell(o, rutor))
     text, i_texten = sidans_text(utanfor)
     osaker = i_texten or osakra_tal(sida, fallda, rutor) or olast(sida, brutna, rutor)
-    osaker = osaker or snett.i_tabell(sida, rutor)
     return Sida(
         kvalitet.TABELL_OSAKER if osaker else kvalitet.OK,
         olasliga(sida) > 0 or i_oordning(sida, rutor),
