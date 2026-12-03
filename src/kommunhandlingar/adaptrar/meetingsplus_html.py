@@ -4,7 +4,7 @@ Läser Meetings Plus sidor: organets sida med alla dess möten, och mötets
 sida med dess filer. Mötets egna filer, kallelsen och protokollet, ligger
 under mötessidans adress; bilagorna under ärendepunkterna ligger under en
 annan. Varje fil har en länk som öppnar den och en som laddar ner den,
-och bara den första läses.
+och bara den första läses. Mötets datum står i sista delen av dess adress.
 """
 
 import re

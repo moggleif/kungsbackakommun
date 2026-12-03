@@ -137,12 +137,11 @@ def typ_och_datum(kalla: Kalla, motessida: str, fil: Fil) -> tuple[str, date, st
 
 
 def ur_filnamnet(kalla: Kalla, motessida: str, filnamn: str) -> tuple[str, date, str]:
-    """En fil som filnamnet inte daterar blir en bilaga med mötets datum,
-    som steg 2 registrerar som saknad utan att hämta (ADR-0137)."""
-    try:
-        tolkning = monster.tolka(kalla.monster, filnamn, ())
-    except IngenKandidat:
-        tolkning = monster.Tolkning("bilaga", None)
-    if tolkning.datum is None:
+    """En fil som inget mönster daterar blir en bilaga med mötets datum,
+    som steg 2 registrerar som saknad utan att hämta (ADR-0137). Ett
+    mönster som matchar men inte ger ett giltigt datum avvisar filen."""
+    matchar = any(m.uttryck.search(filnamn) for m in kalla.monster)
+    tolkning = monster.tolka(kalla.monster, filnamn, ()) if matchar else None
+    if tolkning is None or tolkning.datum is None:
         return "bilaga", motesdatum(motessida), UTAN_DATUM
     return tolkning.typ, tolkning.datum, ""

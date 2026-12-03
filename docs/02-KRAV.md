@@ -58,7 +58,8 @@ tabellen.
 - **Givet** en rubrik, ett filnamn eller en sökväg som konfigurationen inte
   översätter till organ, datum och typ
 - **När** upptäckten körs
-- **Så** blir det ingen kandidat, och det nämns i körningens sammanfattning.
+- **Så** blir det ingen kandidat, och det nämns i körningens sammanfattning,
+  utom en fil i ett samlingsmöte som inget mönster daterar (K114).
 - **Givet** en fil som står på flera ställen i källan, till exempel under
   två sammanträden
 - **När** upptäckten körs
@@ -2965,3 +2966,12 @@ filnamn inget datum ger nämndes förut bara i körningens sammanfattning.
 - **När** upptäckten körs
 - **Så** blir den en kandidat med filnamnets typ och datum och hämtas, som
   förut.
+- **Givet** ett filnamn i ett samlingsmöte som ett mönster matchar men
+  som inte ger ett giltigt datum, som `Protokoll 2018-31-08.pdf`
+- **När** upptäckten körs
+- **Så** blir det ingen kandidat, och orsaken nämns i sammanfattningen,
+  som förut.
+- **Givet** ett dokument med `fel: utan-datum`
+- **När** webbplatsen byggs
+- **Så** räknas dess datum inte som ett sammanträde och ger ingen lucka
+  (K7), men dokumentet står på organets sida med orsaken och källänken.

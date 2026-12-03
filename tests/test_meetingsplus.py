@@ -131,6 +131,12 @@ class TestSamlingsmoten(unittest.TestCase):
             ("bilaga", date(2014, 1, 1), "utan-datum", "Manual.pdf"),
         )
 
+    def test_ett_datum_som_inte_finns_blir_ingen_kandidat(self):
+        sida = f'<a href="{SAMLING}/agenda/ppdf?downloadMode=open">P 2014-31-08.pdf</a>'
+        fynd = las_mote(kalla(), Kallsida("rf", SAMLING), sida)
+        self.assertEqual(fynd.kandidater, [])
+        self.assertIn("datumet finns inte", fynd.avvisade[0].orsak)
+
 
 class TestUpptack(unittest.TestCase):
     def test_organsidan_och_varje_mote_hamtas(self):

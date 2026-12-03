@@ -726,8 +726,9 @@ kf = "https://exempelby.se/committees/fullmaktige"
   adressens sista del, avkodad. En fil vars filnamn inte slutar på `pdf`,
   eventuellt följt av `-` och ett löpnummer, blir ingen kandidat.
 - **Typen och datumet** är avsnittets och mötets. I ett samlingsmöte
-  prövas mönstren mot filnamnet i stället. En fil där som inget mönster
-  ger ett datum blir en `bilaga` med samlingsmötets datum och hindret
+  prövas mönstren mot filnamnet i stället, och ett mönster som matchar
+  utan att ge ett giltigt datum avvisar filen. En fil där som inget
+  mönster matchar, eller vars mönster saknar datum, blir en `bilaga` med samlingsmötets datum och hindret
   `utan-datum`, som steg 2 registrerar som saknad utan att hämta den
   (K114, [ADR-0137](decisions/0137-odaterade-filer-i-samlingsmoten-registreras-som-saknade.md)).
 - **Källnyckeln** är `meetingsplus:` och filens sökväg, utan värd och
@@ -916,7 +917,7 @@ inom hakparenteser på samma rad, som i exemplet.
 | ---------------------- | ------------------------------------------------------------ | ---------- |
 | `kommun`               | Kommunens id, kommunfilens namn utan `.toml`.                | aldrig |
 | `organ`                | Organets id i kommunfilen.                                   | aldrig |
-| `datum`                | Sammanträdets datum, `ÅÅÅÅ-MM-DD`.                           | aldrig |
+| `datum`                | Sammanträdets datum, `ÅÅÅÅ-MM-DD`; för `fel: utan-datum` samlingsmötets datum i källan, inte dokumentets (ADR-0137). | aldrig |
 | `lopnr`                | Sammanträdets löpnummer samma dag (ADR-0003).                | sökvägen saknar löpnummer |
 | `typ`                  | `kallelse`, `handlingar`, `protokoll` eller `bilaga`.        | aldrig |
 | `namn`                 | `<namn>` i sökvägen (ADR-0003).                              | sökvägen saknar namn |
@@ -927,7 +928,7 @@ inom hakparenteser på samma rad, som i exemplet.
 | `sha256`               | Originalets sha256; för ett dokument i delar en lista, en per del. | `ej-hamtad` |
 | `bytes`                | Originalets storlek i byte; för ett dokument i delar en lista, en per del. | `ej-hamtad` |
 | `sidor`                | Originalets antal sidor.                                     | `ej-hamtad`, filen gick inte att öppna, eller `fel: tidsgrans` |
-| `hamtad`               | Tiden för hämtningen; för `ej-hamtad` det första misslyckade försöket. | aldrig |
+| `hamtad`               | Tiden för hämtningen; för `ej-hamtad` det första misslyckade försöket, och för `fel: utan-datum` när dokumentet först registrerades. | aldrig |
 | `konverterad`          | Tiden för konverteringen.                                    | `ej-hamtad` |
 | `pipeline`             | Poolens version och verktygen som läste dokumentet (nedan).  | aldrig |
 | `kvalitet`             | Dokumentets kvalitet (nedan).                                | aldrig |

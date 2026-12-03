@@ -63,7 +63,14 @@ som inte är dess.
   `kalla_url`. Som för andra försök skrivs filen inte om när `fel` och
   `kalla_url` är desamma.
 * `datum` är mötets i källan, och `fel: utan-datum` säger att det inte är
-  dokumentets. Webbplatsen visar dokumentet som saknat, med orsaken.
+  dokumentets. Webbplatsen visar dokumentet på organets sida som saknat,
+  med orsaken och källänken. Datumet räknas inte som ett sammanträde på
+  statussidan och ger inga luckor (K7), så att 1 januari inte ser ut som
+  ett möte där kallelsen eller protokollet saknas.
+* Bara en fil som inget mönster matchar, eller vars mönster saknar
+  datum, registreras så. Ett filnamn som ett mönster matchar men som ger
+  ett datum som inte finns, som `2018-31-08`, avvisas som förut, med
+  orsaken i sammanfattningen: där står ett datum, bara fel skrivet.
 * En fil som inte är en PDF blir fortfarande ingen kandidat.
 
 ### Consequences
@@ -87,7 +94,8 @@ samlingsmöte blir en bilaga med mötets datum och hindret, och att filerna
 med datum inte får något hinder. `tests/test_hamta.py` prövar att en
 kandidat med ett hinder skrivs som `ej-hamtad` med hindret i `fel` utan
 att hämtas, att nästa körning lämnar filen orörd, och att hindret följer
-med genom kandidatlistan.
+med genom kandidatlistan. `tests/test_webbplats.py` prövar att dokumentet
+inte räknas som ett sammanträde och inte ger någon lucka.
 
 ## Pros and Cons of the Options
 

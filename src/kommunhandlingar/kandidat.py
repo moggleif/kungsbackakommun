@@ -26,8 +26,7 @@ class Kandidat:
     delar: tuple[str, ...] = ()
     # Platsens namn, när adaptern ger ett (ADR-0068).
     namn: str = ""
-    # Orsakskoden när originalet inte ska hämtas, bara registreras som
-    # saknat (ADR-0137).
+    # Orsakskoden när originalet bara registreras som saknat (ADR-0137).
     hinder: str = ""
 
     def kalla_url(self) -> str | list[str]:

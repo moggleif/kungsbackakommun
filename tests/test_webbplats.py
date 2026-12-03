@@ -103,6 +103,17 @@ class TestRakning(unittest.TestCase):
         self.assertEqual(rader["fsn"].typer["kallelse"], 1)
         self.assertEqual(rader["bun"].dokument, 0)
 
+    def test_en_fil_utan_datum_ar_inget_sammantrade(self):  # K114
+        rader = self.rader(
+            dokument(typ="kallelse"),
+            dokument(typ="protokoll"),
+            dokument(datum="2024-01-01", typ="bilaga", namn="rapport",
+                     kvalitet="ej-hamtad", fel="utan-datum"),
+        )  # fmt: skip
+        self.assertEqual(rader["fsn"].sammantraden, 1)
+        self.assertEqual(rader["fsn"].luckor, [])
+        self.assertEqual(rader["fsn"].typer["bilaga"], 1)
+
     def test_kvalitet_och_obekraftade_sidor(self):
         rader = self.rader(
             dokument(kvalitet="ocr", tal="[1, 2]"),
