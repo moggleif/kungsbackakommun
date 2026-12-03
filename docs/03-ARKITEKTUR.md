@@ -789,8 +789,9 @@ läser `hamtning.toml` i samma repo som kommunfilen och stoppas om
 arbetskatalogen ligger i repot. Det hämtar varje källsida, kör adaptern och skriver
 `<arbetskatalog>/<kommun>.kandidater.json`: en lista i ordningen från
 K13, en post per kandidat med fälten `organ`, `datum` (`ÅÅÅÅ-MM-DD`),
-`typ`, `url`, `kalla`, `kallnyckel`, `filnamn`, `delar` och `namn` (tomt
-utom för projektsidornas filer). Sammanfattningen
+`typ`, `url`, `kalla`, `kallnyckel`, `filnamn`, `delar`, `namn` (tomt
+utom för projektsidornas filer) och `hinder` (tomt utom för ett
+samlingsmötes filer utan datum, ADR-0137). Sammanfattningen
 skrivs ut: antal kandidater per organ och varje fil som inte blev
 kandidat, med orsak och källsida. En källsida som inte går att hämta
 stoppar upptäckten innan listan skrivs, med kod 3, utom i arkivet
