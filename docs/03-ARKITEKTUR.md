@@ -1287,8 +1287,8 @@ båda sidor räknas som ett tankstreck. En rad där en siffra står direkt
 intill en bokstav i någon av läsningarna bekräftas inte, eftersom båda
 motorerna läser `Kl.` som `K1.`, och inte heller en rad där en siffra står
 före ett snedstreck och en bokstav, eftersom båda läser `l/s` som `1/s`
-([ADR-0138](decisions/0138-kalibreringen-mater-ett-fryst-urval.md)). Inte heller en rad där `o` eller `O` står
-utan en bokstav intill i någon av läsningarna (`Årskurs o`, `o-5`),
+([ADR-0138](decisions/0138-kalibreringen-mater-ett-fryst-urval.md)).
+Inte heller en rad där `o` eller `O` står utan en bokstav intill i någon av läsningarna (`Årskurs o`, `o-5`),
 eftersom en nolla i ett typsnitt med gemena siffror läses så; en sådan
 rad räknas som en rad som kan ha tal, så att sidan inte blir bekräftad.
 `t.o.m.` och en punktlistas `o` först på raden räknas inte
@@ -1319,13 +1319,13 @@ en enda PDF på högst 20 MB. Dokumenten blandas med fröet, högst tre sidor
 tas ur varje och en PDF som flera dokument pekar på tas en gång.
 Dokumenten mäts i tur och ordning tills det begärda antalet sidor är
 mätt, så att en PDF som inte går att hämta ersätts av nästa. Kommandot
-skriver de prövade dokumenten och 40 till i tur som reserv i `urval.csv`,
-och med `--urval` mäts ett sådant urval i stället för poolens. Det
-frysta urvalet i `src/kommunhandlingar/kalibrering/urval.csv` är det som
-mäts i en PR, så att bara en kodändring fäller kontrollen, medan ett nytt
-urval ur poolen mäts en gång i månaden och för hand (K115, ADR-0138).
-PDF:en
-hämtas med poolens hämtning (K10), och en PDF med annan sha256 än i
+skriver dokumenten som gav mätta sidor, och en reserv av dem som står
+närmast i tur, i `urval.csv`, och med `--urval` mäts ett sådant urval i
+stället för poolens. Det frysta urvalet i
+`src/kommunhandlingar/kalibrering/urval.csv` är det som mäts i en PR, så
+att bara en kodändring fäller kontrollen, medan ett nytt urval ur poolen
+mäts en gång i månaden och för hand (K115, ADR-0138). PDF:en hämtas med
+poolens hämtning (K10), och en PDF med annan sha256 än i
 front matter mäts inte. `facit.py` och `matning.py` jämför varje rad med
 talen i textlagrets tecken vars mittpunkt ligger i radens ruta
 (`facitsida.py`). Ligger mittpunkten i flera rutor hör tecknet till den

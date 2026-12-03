@@ -174,7 +174,7 @@ python3 -m kommunhandlingar.kalibrering data /tmp/kalibrering --antal 300
 ```
 
 Resultatet står i `rapport.md` och `rader.csv` i utkatalogen, och de
-prövade dokumenten med reserver i `urval.csv`. Med
+mätta dokumenten med en reserv i `urval.csv`. Med
 `--urval src/kommunhandlingar/kalibrering/urval.csv` mäts det frysta
 urvalet, som i varje PR som ändrar regeln, OCR-läsningen eller
 beroendena (K115). Ett nytt urval ur poolen mäts i Actions under

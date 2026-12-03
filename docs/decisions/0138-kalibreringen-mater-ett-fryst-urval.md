@@ -131,9 +131,11 @@ som hör till en rad:
   [ADR-0038](0038-text-i-oordning-ger-obekraftade-tal.md)) har inget
   facit och räknas som `utan-facit`.
 
-**G.** Kalibreringen skriver de prövade dokumenten, med de sidor som
-mättes, och 40 till i tur som reserv i `urval.csv`, och `--urval` mäter
-ett sådant urval i stället för poolens. Ett grönt urval ur poolen
+**G.** Kalibreringen skriver dokumenten som gav mätta sidor, med de
+sidor som prövades, och de 40 som står närmast i tur som reserv i
+`urval.csv`. Ett dokument som inte gick att hämta, eller vars sha256
+ändrats, tas inte med, eftersom det bara skulle äta reserven. `--urval`
+mäter ett sådant urval i stället för poolens. Ett grönt urval ur poolen
 checkas in som `src/kommunhandlingar/kalibrering/urval.csv`, och
 arbetsflödet mäter det i varje PR. Den första i varje månad, och för
 hand med "poolen" vald, mäts ett nytt urval ur poolen med det fasta
@@ -154,8 +156,8 @@ stunden ersätts av nästa, som förut. Ett nytt fryst urval tas genom att
 * Dåligt, eftersom C gör att kalibreringen inte ser om två skilda tal,
   som `4` och `193` med ett mellanslag emellan, läses ihop till `4193`.
   Det strängare alternativet D skulle kosta en tredjedel av de
-  bekräftade sidorna (40 av 115 i #537:s körning). Valet är
-  projektägarens; det står i PR:en.
+  bekräftade sidorna (40 av 115 i #537:s körning). C valdes enligt
+  rekommendationen; projektägaren kan ändra till D i en egen ändring.
 * Dåligt, eftersom väg H missar ett tal som är tryckt ovanpå annan text,
   och kalibreringen inte mäter det. På en skannad sida skulle sidnumret
   `3 (4)` försvinna lika tyst. Det har setts en gång på 600 sidor.
@@ -166,11 +168,15 @@ stunden ersätts av nästa, som förut. Ett nytt fryst urval tas genom att
   i stället för en PR, och den som läser den röda körningen får rätta
   eller frysa om.
 * Neutralt, eftersom E bara ändrar kalibreringen, inte poolen.
+* Neutralt, eftersom facit nu mäter mot sidans CropBox, den del som
+  renderas, i stället för MediaBox. Radernas rutor antar som förut att
+  bilden börjar i sidans hörn; en PDF med förskjuten CropBox har inte
+  setts i kalibreringen.
 
 ### Confirmation
 
 `tests/test_vag_h.py` prövar att `Brandpostuttag 1/s` inte bekräftas och
-att `Dnr KS/2018:235` gör det. `tests/test_facitsida.py` prövar att ett
+att `Dnr KS/2018:235` gör det. `tests/test_synligt.py` prövar att ett
 tecken under en tjock penna, också med nedre halvan synlig, och ett
 utanför sidan inte räknas, och att ett tecken med bläck, ett genomstruket,
 ett i ljus ruta och ett på en mörk stapel gör det.

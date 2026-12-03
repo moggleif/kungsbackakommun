@@ -29,6 +29,7 @@ on:
       - src/kommunhandlingar/konvertering/ocr.py
       - src/kommunhandlingar/konvertering/tesseract.py
       - src/kommunhandlingar/konvertering/tsv.py
+      - src/kommunhandlingar/konvertering/ordning.py
       - pyproject.toml
       - uv.lock
       - src/kommunhandlingar/kalibrering/**

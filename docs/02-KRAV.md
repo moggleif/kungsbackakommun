@@ -3008,8 +3008,10 @@ den föll i en PR utan kodändring när nattkörningen lagt till dokument.
 
 - **Givet** en kalibrering
 - **När** den är klar
-- **Så** står de prövade dokumenten, med de sidor som mättes, och de 40
-  som stod närmast i tur i `urval.csv` i utkatalogen.
+- **Så** står dokumenten som gav mätta sidor, med de sidor som prövades,
+  och en reserv av dem som stod närmast i tur i `urval.csv` i
+  utkatalogen. Ett dokument som inte gick att hämta, eller vars sha256
+  ändrats, står inte där.
 - **Givet** ett sådant urval och `--urval <fil>`
 - **När** kalibreringen körs
 - **Så** mäts dokumenten i urvalet i tur och ordning, oavsett vad poolen

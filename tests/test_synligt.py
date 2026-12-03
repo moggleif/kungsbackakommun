@@ -1,11 +1,13 @@
-"""Krav: K84, ADR-0138. Kod: src/kommunhandlingar/kalibrering/facitsida.py."""
+"""Krav: K84, ADR-0138. Kod: src/kommunhandlingar/kalibrering/synligt.py
+och facitsida.las."""
 
 import unittest
+from types import SimpleNamespace
 
 import pdfplumber
 from PIL import Image, ImageDraw
 
-from kommunhandlingar.kalibrering import facitsida
+from kommunhandlingar.kalibrering import facitsida, synligt
 from tests.kalibreringsfall import VAG_H, fixturens_bild, tecken
 
 
@@ -26,14 +28,14 @@ class Synligt(unittest.TestCase):
         ritning.line((265, 175, 265, 200), fill=88, width=3)
         sidan = (0, 0, 96, 96)
         synlig, overstruken = tecken("1", 10, 10, 50), tecken("7", 20, 10, 50)
-        self.assertTrue(facitsida.syns(synlig, sidan, bild))
-        self.assertFalse(facitsida.syns(overstruken, sidan, bild))
-        self.assertTrue(facitsida.syns(tecken("2", 50, 10, 50), sidan, bild))
-        self.assertTrue(facitsida.syns(tecken("3", 62, 10, 50), sidan, bild))
-        self.assertFalse(facitsida.syns(tecken("4", 70, 10, 50), sidan, bild))
-        self.assertTrue(facitsida.syns(tecken("5", 80, 10, 50), sidan, bild))
-        self.assertFalse(facitsida.syns(tecken("8", -40, 10, 50), sidan, bild))
-        self.assertTrue(facitsida.syns(tecken(" ", 20, 10, 50), sidan, bild))
+        self.assertTrue(synligt.syns(synlig, sidan, bild))
+        self.assertFalse(synligt.syns(overstruken, sidan, bild))
+        self.assertTrue(synligt.syns(tecken("2", 50, 10, 50), sidan, bild))
+        self.assertTrue(synligt.syns(tecken("3", 62, 10, 50), sidan, bild))
+        self.assertFalse(synligt.syns(tecken("4", 70, 10, 50), sidan, bild))
+        self.assertTrue(synligt.syns(tecken("5", 80, 10, 50), sidan, bild))
+        self.assertFalse(synligt.syns(tecken("8", -40, 10, 50), sidan, bild))
+        self.assertTrue(synligt.syns(tecken(" ", 20, 10, 50), sidan, bild))
 
     def test_las_tar_bara_med_det_som_syns(self):
         with pdfplumber.open(VAG_H) as plumber:
@@ -45,6 +47,10 @@ class Synligt(unittest.TestCase):
         self.assertTrue(all(t["text"].isspace() for t in overstruket.tecken))
         self.assertEqual(overstruket.ord, [])
         self.assertEqual(len(sida.tecken), len(alla))
+
+    def test_sidan_ar_cropbox_i_tecknens_koordinater(self):
+        sida = SimpleNamespace(cropbox=(50, 40, 550, 750), mediabox=(0, 0, 600, 800))
+        self.assertEqual(synligt.yta(sida), (50, 50, 550, 760))
 
 
 if __name__ == "__main__":

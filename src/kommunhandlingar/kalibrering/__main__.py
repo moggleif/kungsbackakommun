@@ -6,8 +6,8 @@ läser dem ur ett fryst urval, hämtar varje PDF med poolens hämtning och
 kontrollerar dess sha256, mäter väg H på sidorna (`matning`) och skriver
 `rader.csv` och `rapport.md` i utkatalogen. Dokumenten tas i urvalets
 ordning tills `--antal` sidor är mätta. `urval.csv` i utkatalogen är de
-dokument som prövades och de 40 som står närmast i tur, som reserv för
-en PDF som inte går att hämta när urvalet frysts. Är
+dokument som gav mätta sidor och `RESERV` som står närmast i tur, för en
+PDF som inte går att hämta när urvalet frysts (K115). Är
 kravet inte uppfyllt, eller är för få sidor mätta, avslutas kommandot
 med kod 1. `hamtning.toml` läses i katalogen ovanför datakatalogen, som
 i ett datarepo. En PDF
@@ -48,10 +48,10 @@ def main(argv: list[str] | None = None) -> None:
     klient = Klient(installningar.las(a.data.parent / installningar.VAR))
     resultat = rapport.Resultat(a.antal)
     prover = iter(urval.las(a.urval) if a.urval else urval.kandidater(a.data, a.fro))
-    provade = mat_tills_klart(klient, prover, resultat)
+    matta = mat_tills_klart(klient, prover, resultat)
     a.ut.mkdir(parents=True, exist_ok=True)
     rapport.skriv(resultat, a.ut)
-    urval.skriv([*provade, *islice(prover, RESERV)], a.ut / "urval.csv")
+    urval.skriv([*matta, *islice(prover, RESERV)], a.ut / "urval.csv")
     if not rapport.uppfyllt(resultat):
         sys.exit(1)
 
@@ -59,15 +59,18 @@ def main(argv: list[str] | None = None) -> None:
 def mat_tills_klart(
     klient: Klient, prover: Iterator[urval.Prov], resultat: rapport.Resultat
 ) -> list[urval.Prov]:
-    """Dokumenten som prövades, med de sidor som mättes, i tur och ordning."""
-    provade = []
+    """Dokumenten som gav mätta sidor, med de sidor som prövades, i tur och
+    ordning."""
+    matta = []
     for prov in prover:
         kvar = resultat.antal - len(resultat.sidor)
-        provade.append(replace(prov, sidor=prov.sidor[:kvar]))
-        mat_dokument(klient, provade[-1], resultat)
+        fore, provat = len(resultat.sidor), replace(prov, sidor=prov.sidor[:kvar])
+        mat_dokument(klient, provat, resultat)
+        if len(resultat.sidor) > fore:
+            matta.append(provat)
         if len(resultat.sidor) >= resultat.antal:
             break
-    return provade
+    return matta
 
 
 def argumenten(argv: list[str] | None) -> argparse.Namespace:

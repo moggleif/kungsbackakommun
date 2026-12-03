@@ -122,10 +122,12 @@ class Kommando(unittest.TestCase):
         self.assertEqual(kod, 0)
         self.assertIn("Mätta sidor: 1 av 1. Ej mätta: 0.", text)
 
-    def test_urvalet_skrivs_med_reserv_och_kan_frysas(self):
+    def test_urvalet_ar_de_matta_med_reserv_och_kan_frysas(self):
         prov = urval.Prov("k/a.md", "https://exempel.se/a.pdf", SHA, [1, 2])
         reserv = urval.Prov("k/b.md", "https://exempel.se/b.pdf", "b", [3])
-        with patch.object(urval, "kandidater", return_value=iter([prov, reserv])):
+        andrad = urval.Prov("k/c.md", "https://exempel.se/c.pdf", "c", [1])
+        prover = iter([andrad, prov, reserv])
+        with patch.object(urval, "kandidater", return_value=prover):
             self.kor(kopiera)
         fryst = self.rot / "fryst.csv"
         shutil.copy(self.rot / "ut" / "urval.csv", fryst)
