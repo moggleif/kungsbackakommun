@@ -52,6 +52,18 @@ fråga om vad som är rätt, och fyra är fel i kalibreringens facit:
    `mottagande` i en tabellcell. Båda motorerna läser cellens text och
    inte sidnumret, och facit räknade `3 4` som missat.
 
+Mätningen ur poolen som gav det frysta urvalet hittade två orsaker till
+i facit, på sidor som inte fanns i de tidigare körningarna:
+
+* **Tecken som ritas ovanför sin ruta.** I byggnadsnämndens
+  arbetsutskotts protokoll 2023-06-22, sidorna 7 och 33, räknar
+  pdfplumber datumets ruta ur typsnittets mått till 73–83 punkter ned,
+  medan siffrorna syns 67–77 punkter ned. Mittpunkten låg under
+  RapidOCR:s ruta, och facit fick en tom rad och ett tal utanför raderna.
+* **Svarta rutor över text.** I byggnadsnämndens arbetsutskotts
+  kallelse 2017-04-28, sida 3, är fastighetsbeteckningarna dolda under
+  svarta rutor, men står kvar i textlagret, som överstrykningen i 5.
+
 Hur ska väg H och kalibreringen ändras så att de falska bekräftelserna
 försvinner av rätt skäl, och så att kontrollen i en PR bara faller när
 koden ändras?
@@ -124,15 +136,16 @@ som hör till en rad:
   En ljus ruta räknas, eftersom en upphöjd siffra kan stå ovanför sin
   ruta, och mörk text på en nästan lika mörk diagramstapel räknas,
   eftersom den syns i färg.
-* Ett tecken vars mittpunkt ligger i flera rutor hör till den vars mitt
-  är närmast i höjdled.
+* Ett tecken eller ord hör till en rad när dess mitt i sidled ligger i
+  radens ruta och minst en tredjedel av dess höjd ligger i rutan. Hör
+  det till flera rutor hör det till den vars mitt är närmast i höjdled.
 * En rad där två tecken är tryckta ovanpå varandra
   (`ordning.tacker`, samma prov som i
   [ADR-0038](0038-text-i-oordning-ger-obekraftade-tal.md)) har inget
   facit och räknas som `utan-facit`.
 
 **G.** Kalibreringen skriver dokumenten som gav mätta sidor, med de
-sidor som prövades, och de 40 som står närmast i tur som reserv i
+sidor som prövades, och de 80 som står närmast i tur som reserv i
 `urval.csv`. Ett dokument som inte gick att hämta, eller vars sha256
 ändrats, tas inte med, eftersom det bara skulle äta reserven. `--urval`
 mäter ett sådant urval i stället för poolens. Ett grönt urval ur poolen
@@ -140,8 +153,13 @@ checkas in som `src/kommunhandlingar/kalibrering/urval.csv`, och
 arbetsflödet mäter det i varje PR. Den första i varje månad, och för
 hand med "poolen" vald, mäts ett nytt urval ur poolen med det fasta
 fröet. Reserven gör att en PDF som Wayback Machine inte lämnar ut för
-stunden ersätts av nästa, som förut. Ett nytt fryst urval tas genom att
-`urval.csv` ur en grön månadskörning checkas in (K115).
+stunden ersätts av nästa, som förut. I mätningen som gav det första
+frysta urvalet gick 137 av 256 dokument inte att hämta: 136 för att
+Wayback Machines `robots.txt` svarade med en omdirigering (307). Det
+frysta urvalet har därför bara dokument från kommunens webbplats bland
+de mätta, och reserven är 80 dokument, nästan 200 sidor.
+Ett nytt fryst urval tas genom att `urval.csv` ur en grön månadskörning
+checkas in (K115).
 
 ### Consequences
 

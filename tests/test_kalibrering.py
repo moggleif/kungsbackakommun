@@ -145,6 +145,15 @@ class Facit(unittest.TestCase):
         self.assertEqual(facit.radens_tal(sida, self.RUTA), ["400"])
         self.assertEqual(facit.radens_tal(sida, under), ["800"])
 
+    def test_tecken_som_ritas_ovanfor_sin_ruta_hor_till_raden(self):
+        """En tredjedel av tecknets ruta i radens ruta räcker, inte mindre."""
+        lagt = [tecken(t, 60 + 5 * i, 10, 121) for i, t in enumerate("27")]
+        sida = self.sida(tecken_=[*lagt, tecken("9", 80, 10, 123)])
+        self.assertEqual(facit.radens_tal(sida, self.RUTA), ["27"])
+        ord_ = [{"text": "27", "x0": 60, "x1": 70, "top": 111, "bottom": 121}]
+        sida = facitsida.Facitsida(ord_, [], [], ())
+        self.assertEqual(facitsida.tal_utanfor(sida, [self.RUTA]), [])
+
     def test_tecken_tryckta_ovanpa_varandra_saknar_facit(self):
         tecknen = [*self.text("mot"), tecken("3", 61)]
         sida = self.sida(tecken_=tecknen)

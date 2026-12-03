@@ -1327,12 +1327,14 @@ att bara en kodändring fäller kontrollen, medan ett nytt urval ur poolen
 mäts en gång i månaden och för hand (K115, ADR-0138). PDF:en hämtas med
 poolens hämtning (K10), och en PDF med annan sha256 än i
 front matter mäts inte. `facit.py` och `matning.py` jämför varje rad med
-talen i textlagrets tecken vars mittpunkt ligger i radens ruta
-(`facitsida.py`). Ligger mittpunkten i flera rutor hör tecknet till den
-vars mitt är närmast i höjdled. Bara tecken som syns räknas: inte ett
+talen i textlagrets tecken på raden (`facitsida.py`): tecken vars mitt i
+sidled ligger i radens ruta och vars höjd till minst en tredjedel ligger
+i den, eftersom en del typsnitt ritar tecknet ovanför den ruta pdfplumber
+räknar fram. Hör ett tecken till flera rutor hör det till den vars mitt
+är närmast i höjdled. Bara tecken som syns räknas: inte ett
 tecken utanför sidan, som ett uppslags grannsida, och inte ett tecken
-under en överstrykning, där minst hälften av pixelraderna mitt i tecknet
-är enfärgat mörka. En rad med två tecken tryckta ovanpå varandra har
+under en överstrykning eller en svart ruta, där minst hälften av
+pixelraderna mitt i tecknet är enfärgat mörka. En rad med två tecken tryckta ovanpå varandra har
 inget facit. En läsning utan tusentalens mellanslag (`1193` för
 `1 193`) är rätt (ADR-0138). Mellan två
 tecken räknas ett mellanslag när textlagret har ett eller när avståndet

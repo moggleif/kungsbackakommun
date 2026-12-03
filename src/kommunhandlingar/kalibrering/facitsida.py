@@ -2,10 +2,13 @@
 Test: tests/test_kalibrering.py och tests/test_synligt.py.
 
 Textlagret på en sida som kalibreringen mäter, och vilka av dess tecken
-som hör till en rad som väg H läst. Ett tecken hör till raden när dess
-mittpunkt ligger i radens ruta. Ligger mittpunkten i flera rutor hör
-tecknet till den vars mitt är närmast i höjdled, eftersom RapidOCR:s
-rutor kan gå in i raden ovanför.
+som hör till en rad som väg H läst. Ett tecken eller ord hör till raden
+när dess mitt i sidled ligger i radens ruta och minst en tredjedel av
+dess höjd ligger i rutan (`pa_raden`), eftersom pdfplumber räknar
+tecknens ruta ur typsnittets mått, och i en del typsnitt ritas tecknet
+ovanför den. Hör ett tecken till flera rutor hör det till den vars mitt
+är närmast i höjdled, eftersom RapidOCR:s rutor kan gå in i raden
+ovanför.
 
 Bara tecken som syns räknas (`synligt`), och ord av sådana tecken.
 
@@ -48,18 +51,20 @@ def las(sida: pdfplumber.page.Page, rutor: list[Ruta], bild: Image.Image) -> Fac
 
 
 def radens_tecken(sida: Facitsida, ruta: Ruta) -> list[dict]:
-    pa_raden = (
-        t for t in sida.tecken if inom(t, skalad(ruta)) and narmast(t, ruta, sida.rutor)
+    radens = (
+        t
+        for t in sida.tecken
+        if pa_raden(t, skalad(ruta)) and narmast(t, ruta, sida.rutor)
     )
-    return sorted(pa_raden, key=lambda t: t["x0"])
+    return sorted(radens, key=lambda t: t["x0"])
 
 
 def overlagrad(sida: Facitsida, ruta: Ruta) -> bool:
     """Om två av radens tecken är tryckta ovanpå varandra (`ordning.tacker`)."""
-    pa_raden = {id(t) for t in radens_tecken(sida, ruta)}
+    radens = {id(t) for t in radens_tecken(sida, ruta)}
     synliga = (t for t in sida.tecken if not t["text"].isspace())
     i_lage = sorted(
-        ((i, t) for i, t in enumerate(synliga) if id(t) in pa_raden),
+        ((i, t) for i, t in enumerate(synliga) if id(t) in radens),
         key=lambda p: p[1]["x0"],
     )
     return any(ordning.tacker(a, b) for a, b in pairwise(i_lage))
@@ -69,7 +74,13 @@ def narmast(tecken: dict, ruta: Ruta, rutor: tuple[Ruta, ...]) -> bool:
     """Om ingen annan ruta med tecknets mittpunkt har sin mitt närmare."""
     mitt = (tecken["top"] + tecken["bottom"]) / 2
     egen = avstand(ruta, mitt)
-    return all(egen <= avstand(r, mitt) for r in rutor if inom(tecken, skalad(r)))
+    return all(egen <= avstand(r, mitt) for r in rutor if pa_raden(tecken, skalad(r)))
+
+
+def pa_raden(o: dict, ruta: Ruta) -> bool:
+    x = (o["x0"] + o["x1"]) / 2
+    inne = min(o["bottom"], ruta[3]) - max(o["top"], ruta[1])
+    return ruta[0] <= x <= ruta[2] and 3 * inne >= o["bottom"] - o["top"]
 
 
 def avstand(ruta: Ruta, y: float) -> float:
@@ -78,11 +89,12 @@ def avstand(ruta: Ruta, y: float) -> float:
 
 def tal_utanfor(sida: Facitsida, rutor: list[Ruta]) -> list[str]:
     """Talen i textlagrets ord utanför alla rader och bilder."""
-    alla = [skalad(r) for r in rutor] + sida.bilder
+    raderna = [skalad(r) for r in rutor]
     return [
         t
         for o in sida.ord
-        if not any(inom(o, r) for r in alla)
+        if not any(pa_raden(o, r) for r in raderna)
+        and not any(inom(o, b) for b in sida.bilder)
         for t in vag_h.tal(o["text"])
     ]
 

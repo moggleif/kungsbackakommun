@@ -2585,8 +2585,8 @@ Issue [#411](https://github.com/moggleif/kungsbackakommun/issues/411).
 
 - **Givet** ett tecken i textlagret utanför sidan, som grannsidans
   sidnummer i en PDF ur ett uppslag, ett tecken under en överstrykning
-  med tjock penna, eller ett tecken vars mittpunkt ligger i två raders
-  rutor
+  med tjock penna eller en svart ruta, eller ett tecken som hör till två
+  raders rutor
   ([ADR-0138](decisions/0138-kalibreringen-mater-ett-fryst-urval.md))
 - **När** kalibreringen läser facit
 - **Så** räknas tecknet utanför sidan och tecknet under pennan inte, och

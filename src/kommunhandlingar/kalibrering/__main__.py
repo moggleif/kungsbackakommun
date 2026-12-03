@@ -35,7 +35,7 @@ from kommunhandlingar.hamtning.klient import Klient
 from kommunhandlingar.kalibrering import matning, rapport, urval
 from kommunhandlingar.konvertering import radlasning
 
-RESERV = 40
+RESERV = 80
 
 
 class Pdf(NamedTuple):
