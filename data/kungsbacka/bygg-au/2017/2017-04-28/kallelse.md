@@ -21,7 +21,7 @@ kvalitet_per_sida: [ok, ok, ok, ok, ok]
 tal_obekraftade: []
 figurer: [1, 2, 3, 4, 5]
 tolkade: []
-granskad: null
+granskad: 2026-12-05
 ---
 
 <!-- sida 1 -->
@@ -59,9 +59,9 @@ och GR
 
 Planärenden
 
-4\.  Skörvalla 1:56 - Ansökan PL/2016:39 Byggnadsnämndens arbetsutskott beslutar att
+4\.  Skörvalla (fastighetsnummer borttaget) - Ansökan PL/2016:39 Byggnadsnämndens arbetsutskott beslutar att
 om planbesked                  föreslå byggnadsnämnden att avslå ansökan
-om planbesked för Skörvalla 1:56.
+om planbesked för Skörvalla (fastighetsnummer borttaget).
 
 Mujesira Mesinovic                                      Kungsbacka kommun
 Plan & Bygg                                              434 81 Kungsbacka
@@ -78,6 +78,8 @@ www.kungsbacka.se
 | 1. | Val av justerare och tid för<br>justering |  |
 | 2. | Ändringar av<br>föredragningslistan |  |
 
+> **Granskning:** fastighetsnumren är dolda under svarta rutor i originalet men stod kvar i dess textlager. De är maskade här som (fastighetsnummer borttaget).
+
 <!-- sida 2 -->
 
 KUNGSBACKA  KOMMUN
@@ -88,8 +90,8 @@ Förslag
 Byggnadsnämndens arbetsutskott godkänner
 granskningsutlåtandet samt föreslår
 byggnadsnämnden att anta detaljplan för del
-av Viken 7:33 och upphävande av del av
-detaljplan inom Viken 7:33 i Onsala,
+av Viken (fastighetsnummer borttaget) och upphävande av del av
+detaljplan inom Viken (fastighetsnummer borttaget) i Onsala,
 Kungsbacka kommun. Upprättad jan 2017 och
 reviderad i april 2017.
 
@@ -122,7 +124,7 @@ bygglagen (2010:900), PBL, 9 kap 17 §.
 
 Bygglovsärenden
 
-10\. Vallda 17:17 -        2017-0461 Byggnadsnämndens arbetsutskott beslutar att
+10\. Vallda (fastighetsnummer borttaget) -        2017-0461 Byggnadsnämndens arbetsutskott beslutar att
 Komplementbyggnad,             avslå ansökan om bygglov för nybyggnad av
 nybyggnad (garage), Vallda,    garage med en byggnadsarea om 72,9 m2.
 utom plan
@@ -131,15 +133,17 @@ utom plan
 
 |  | Ärende | Beteckning |
 | --- | --- | --- |
-| 5. | Detaljplan för bostad inom<br>del av Viken 7:33 och<br>upphävande av del av<br>detaljplan inom Viken 7:33 i<br>Onsala | PL/2014:40 |
+| 5. | Detaljplan för bostad inom<br>del av Viken (fastighetsnummer borttaget) och<br>upphävande av del av<br>detaljplan inom Viken (fastighetsnummer borttaget) i<br>Onsala | PL/2014:40 |
 | 6. | Kommunstyrelsen begäran<br>om planuppdrag för<br>Frillesås-Rya 3:77 m.fl. i<br>Frillesås | PL/2016:88 |
 
 [Tabell 2-2](kallelse.tabeller/2-2.csv)
 
-| 7. | Onsala-Kullen 1:35 -<br>Förhandsbesked,<br>lokalisering enbostadshus,<br>Onsala, utom plan | 2016-1837 |
+| 7. | Onsala-Kullen (fastighetsnummer borttaget) -<br>Förhandsbesked,<br>lokalisering enbostadshus,<br>Onsala, utom plan | 2016-1837 |
 | --- | --- | --- |
-| 8. | Voxlöv 1:9 -<br>Förhandsbesked,<br>lokalisering enbostadshus,<br>Tölö, | 2016-1536 |
-| 9. | Alafors 4:3 -<br>Förhandsbesked-lokalisering<br>enbostadshus, Älvsåker,<br>utom plan | 2015-0465 |
+| 8. | Voxlöv (fastighetsnummer borttaget) -<br>Förhandsbesked,<br>lokalisering enbostadshus,<br>Tölö, | 2016-1536 |
+| 9. | Alafors (fastighetsnummer borttaget) -<br>Förhandsbesked-lokalisering<br>enbostadshus, Älvsåker,<br>utom plan | 2015-0465 |
+
+> **Granskning:** fastighetsnumren är dolda under svarta rutor i originalet men stod kvar i dess textlager. De är maskade här som (fastighetsnummer borttaget).
 
 <!-- sida 3 -->
 
@@ -192,17 +196,19 @@ carports och förrådsbyggnader.
 
 |  | Ärende | Beteckning |
 | --- | --- | --- |
-| 11. | Vallda 23:16 -<br>Enbostadshus, nybyggnad,<br>Vallda, utom plan | 2017-0129 |
-| 12. | Kvarnås 1:2 - Ridhus,<br>nybyggnad, Fjärås-Förlanda,<br>utom plan | 2017-0121 |
-| 13. | Sintorp 4:14 - Kyrka-<br>nybyggnad, Landa, utom<br>plan | 2016-1925 |
-| 14. | Sintorp 4:60 -<br>Parkeringsplats, utökning av<br>befintlig, Landa, utom plan | 2017-0182 |
-| 15. | Skörvalla 1:49–51, 1:61 -<br>Sex tvåbostadhus,<br>nybyggnad, Släp, utom plan | 2016-1172 |
-| 16. | Skörvalla 1:49–51, 1:61 -<br>Sex tvåbostadhus,<br>nybyggnad, Släp, utom plan | 2016-1175 |
-| 17. | Skörvalla 1:49–51, 1:61 -<br>Sex tvåbostadhus,<br>nybyggnad, Släp, utom plan | 2016-1176 |
-| 18. | Skörvalla 1:49–51, 1:61 -<br>Sex tvåbostadhus,<br>nybyggnad, Släp, utom plan | 2016-1177 |
-| 19. | Breared 1:14 -<br>Ekonomibyggnad, fråga om<br>bygglov | 2016-1500 |
-| 20. | Kolla 5:29 - Flerbostadshus,<br>radhus mm, nybyggnad,<br>kv10, Kungsbacka, KP118 | 2017-0342 |
-| 21. | Vallda 5:11 - Äggkiosk,<br>nybyggnad, Vallda, utom<br>plan | 2016-1267 |
+| 11. | Vallda (fastighetsnummer borttaget) -<br>Enbostadshus, nybyggnad,<br>Vallda, utom plan | 2017-0129 |
+| 12. | Kvarnås (fastighetsnummer borttaget) - Ridhus,<br>nybyggnad, Fjärås-Förlanda,<br>utom plan | 2017-0121 |
+| 13. | Sintorp (fastighetsnummer borttaget) - Kyrka-<br>nybyggnad, Landa, utom<br>plan | 2016-1925 |
+| 14. | Sintorp (fastighetsnummer borttaget) -<br>Parkeringsplats, utökning av<br>befintlig, Landa, utom plan | 2017-0182 |
+| 15. | Skörvalla (fastighetsnummer borttaget) -<br>Sex tvåbostadhus,<br>nybyggnad, Släp, utom plan | 2016-1172 |
+| 16. | Skörvalla (fastighetsnummer borttaget) -<br>Sex tvåbostadhus,<br>nybyggnad, Släp, utom plan | 2016-1175 |
+| 17. | Skörvalla (fastighetsnummer borttaget) -<br>Sex tvåbostadhus,<br>nybyggnad, Släp, utom plan | 2016-1176 |
+| 18. | Skörvalla (fastighetsnummer borttaget) -<br>Sex tvåbostadhus,<br>nybyggnad, Släp, utom plan | 2016-1177 |
+| 19. | Breared (fastighetsnummer borttaget) -<br>Ekonomibyggnad, fråga om<br>bygglov | 2016-1500 |
+| 20. | Kolla (fastighetsnummer borttaget) - Flerbostadshus,<br>radhus mm, nybyggnad,<br>kv10, Kungsbacka, KP118 | 2017-0342 |
+| 21. | Vallda (fastighetsnummer borttaget) - Äggkiosk,<br>nybyggnad, Vallda, utom<br>plan | 2016-1267 |
+
+> **Granskning:** fastighetsnumren är dolda under svarta rutor i originalet men stod kvar i dess textlager. De är maskade här som (fastighetsnummer borttaget).
 
 <!-- sida 4 -->
 
@@ -215,7 +221,7 @@ Byggnadsnämndens arbetsutskott beslutar,
 med stöd av 9 kap. 3 § och 6 §, plan- och
 bygglagen (SFS 2010:900), att det krävs
 bygglov för att uppföra en maskinhall på
-fastigheten Breared 1:14.
+fastigheten Breared (fastighetsnummer borttaget).
 
 Byggnadsnämndens arbetsutskott beviljar
 bygglov för nybyggnad av flerbostadshus,
@@ -250,13 +256,15 @@ redovisas på bifogad karta.
 
 [Tabell 4-5-1](kallelse.tabeller/4-5-1.csv)
 
-| 22. | Buera 6:45 -<br>Strandskyddsdispens,<br>Vallda, V8 | 2016-1849 |
+| 22. | Buera (fastighetsnummer borttaget) -<br>Strandskyddsdispens,<br>Vallda, V8 | 2016-1849 |
 | --- | --- | --- |
-| 23. | Gödatorp 1:2 m.fl. -<br>Strandskyddsdispens,<br>Gällinge, utom plan | 2016-0960 |
+| 23. | Gödatorp (fastighetsnummer borttaget) m.fl. -<br>Strandskyddsdispens,<br>Gällinge, utom plan | 2016-0960 |
 |  | Ärende | Beteckning |
-| 24. | Lerberg 1:15 -<br>Strandskyddsdispens,<br>Älvsåker, utom plan | 2017-0348 |
-| 25. | Bassås 4:9 -<br>Strandskyddsdispens,<br>Onsala, utom plan | 2017-0357 |
-| 26. | Torred 1:46 -<br>Strandskyddsdispens,<br>Kullavik, utom plan | 2017-0527 |
+| 24. | Lerberg (fastighetsnummer borttaget) -<br>Strandskyddsdispens,<br>Älvsåker, utom plan | 2017-0348 |
+| 25. | Bassås (fastighetsnummer borttaget) -<br>Strandskyddsdispens,<br>Onsala, utom plan | 2017-0357 |
+| 26. | Torred (fastighetsnummer borttaget) -<br>Strandskyddsdispens,<br>Kullavik, utom plan | 2017-0527 |
+
+> **Granskning:** fastighetsnumren är dolda under svarta rutor i originalet men stod kvar i dess textlager. De är maskade här som (fastighetsnummer borttaget).
 
 <!-- sida 5 -->
 
