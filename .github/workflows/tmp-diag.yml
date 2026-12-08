@@ -10,11 +10,15 @@ jobs:
     steps:
       - run: |
           UA="kommunhandlingar (+https://github.com/moggleif/kommunhandlingar)"
-          echo "IP: $(curl -s --max-time 10 https://api.ipify.org)"
-          for i in 1; do
-            echo "== $i $(date -u +%T)"
-            curl -s -o /tmp/b -D /tmp/h --max-time 30 -A "$UA" https://kungsbacka.se/robots.txt; echo "kod $?"
-            cat /tmp/h
-            head -c 200 /tmp/b; echo
-            true
-          done
+          D="https://kungsbacka.se/download/18.7573952919a7bcb3bbed2cfd/1764238391503/VA-%20och%20dagvattenutredning%202025-05-06.pdf"
+          kod=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 -A "$UA" https://kungsbacka.se/robots.txt)
+          echo "FORST $kod"
+          [ "$kod" = 307 ] || exit 0
+          sleep 5
+          echo "FOLJ $(curl -s -o /tmp/b -w "%{http_code} %{num_redirects} %{content_type}" -L --max-redirs 1 -c /tmp/j -b /tmp/j --max-time 30 -A "$UA" https://kungsbacka.se/robots.txt)"; head -c 80 /tmp/b; echo
+          sleep 5
+          echo "DOK $(curl -s -o /dev/null -D /tmp/h -w "%{http_code}" -r 0-99 --max-time 30 -A "$UA" "$D")"; grep -i "^location\|^set-cookie" /tmp/h | cut -c1-40
+          sleep 5
+          echo "DOKFOLJ $(curl -s -o /dev/null -w "%{http_code} %{num_redirects} %{content_type}" -r 0-99 -L --max-redirs 1 -c /tmp/k -b /tmp/k --max-time 30 -A "$UA" "$D")"
+          sleep 5
+          echo "IGEN $(curl -s -o /dev/null -w "%{http_code}" --max-time 30 -A "$UA" https://kungsbacka.se/robots.txt)"
