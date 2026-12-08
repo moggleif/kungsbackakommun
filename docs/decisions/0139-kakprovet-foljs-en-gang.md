@@ -27,7 +27,7 @@ timmar.
 Prov från 140 maskiner i GitHub Actions 2026-12-08 visade svaret. Ungefär
 var tolfte maskin får, på varje anrop,
 
-```
+```http
 HTTP/1.1 307 Temporary Redirect
 Set-Cookie: TSPD_101_R0=…; Max-Age=5; Path=/robots.txt
 Location: /robots.txt
