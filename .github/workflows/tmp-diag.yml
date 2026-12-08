@@ -6,15 +6,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        n: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+        n: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]
     steps:
       - run: |
           UA="kommunhandlingar (+https://github.com/moggleif/kommunhandlingar)"
           echo "IP: $(curl -s --max-time 10 https://api.ipify.org)"
-          for i in 1 2 3; do
+          for i in 1; do
             echo "== $i $(date -u +%T)"
             curl -s -o /tmp/b -D /tmp/h --max-time 30 -A "$UA" https://kungsbacka.se/robots.txt; echo "kod $?"
-            grep -iE "^HTTP|^location|^server|^retry|^set-cookie|^content-type|^x-" /tmp/h
+            cat /tmp/h
             head -c 200 /tmp/b; echo
-            sleep 10
+            true
           done
