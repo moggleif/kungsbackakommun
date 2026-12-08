@@ -3127,14 +3127,14 @@ sammanträdenas sidor, och dagordningen stod utan kallelsens indelning.
   på ett annat sammanträdes sida
 - **När** sidan byggs
 - **Så** länkar raden i historiken också till den punkten.
-- **Givet** en paragraf som är beslutet för flera punkter på samma sida
+- **Givet** en paragraf som är beslutet för flera punkter
 - **När** sidan byggs
 - **Så** länkar ingen historik eller hänvisning till någon av punkterna,
   bara till paragrafen i protokollet.
 - **Givet** ett förslag i kallelsen som hänvisar till en paragraf med
   datum och nummer, som `KS 2026-08-25, § 188`, och en paragraf i punktens
-  historik med det datumet och numret
+  historik med det datumet och numret, och ingen annan
 - **När** sidan byggs
 - **Så** länkar hänvisningen till paragrafens punkt på det sammanträdets
   sida, eller, utan en sådan punkt, till paragrafen i protokollet. En
-  hänvisning utan en sådan paragraf står kvar som text.
+  hänvisning utan en sådan paragraf, eller med två, står kvar som text.

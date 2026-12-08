@@ -33,7 +33,7 @@ class Punkterna:
 
 def sammantradessida(mall: Mall, mote: Mote, punkter: Punkterna) -> str:
     kommun, forsta = mote.kommun, mote.dokument[0]
-    sidans = adresser.i_kommunen(kommun.id, adress(mote.dokument))
+    sidans = sidans_adress(kommun.id, mote.dokument)
     lankar = lankarna(mote, sidans, punkter)
     arenden = punkter.arenden
     innehall = (
@@ -46,6 +46,11 @@ def sammantradessida(mall: Mall, mote: Mote, punkter: Punkterna) -> str:
     organ = lankar.organnamn[forsta["organ"]]
     rubrik = f"{organ} {motesnamn(forsta['datum'], forsta['lopnr'])}"
     return sida(mall, sidans, rubrik, innehall)
+
+
+# Sammanträdets sida från webbplatsens rot: `kungsbacka/ks/2026/2026-10-20.html`.
+def sidans_adress(kommun_id: str, dokument: list[dict]) -> str:
+    return adresser.i_kommunen(kommun_id, adress(dokument))
 
 
 def lankarna(mote: Mote, sidans: str, punkter: Punkterna) -> Lankar:

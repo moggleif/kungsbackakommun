@@ -72,7 +72,6 @@ def avsnitten(kallelse: str) -> list[tuple[int, str]]:
     return [(start, text) for start, text in rader if not EFTER_RUBRIKEN.search(text)]
 
 
-# Avsnittet som börjat närmast före raden.
 def avsnittet(rubriker: list[tuple[int, str]], rad: int) -> str:
     return next((text for start, text in reversed(rubriker) if start < rad), "")
 

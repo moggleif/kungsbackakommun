@@ -11,14 +11,18 @@ from collections import Counter
 from pathlib import Path
 
 from kommunhandlingar import frontmatter
-from kommunhandlingar.webbplats import adresser, sammantrade
+from kommunhandlingar.webbplats import sammantrade
 from kommunhandlingar.webbplats.kortkoppling import kortlankar, sidindex
 from kommunhandlingar.webbplats.mall import Mall
-from kommunhandlingar.webbplats.punktlankar import nyckel
+from kommunhandlingar.webbplats.punktlankar import Paragrafnyckel, nyckel
 from kommunhandlingar.webbplats.punktsidor import sidor
 from kommunhandlingar.webbplats.sammanhang import Sammanhang
 from kommunhandlingar.webbplats.sammantrade import Arende, Mote, Underlag, per_nummer
-from kommunhandlingar.webbplats.sammantradessida import Punkterna, sammantradessida
+from kommunhandlingar.webbplats.sammantradessida import (
+    Punkterna,
+    sammantradessida,
+    sidans_adress,
+)
 from kommunhandlingar.webbplats.slagen import SLAGEN
 
 
@@ -64,19 +68,17 @@ def motet(underlag: Underlag, dokumenten: list[dict]) -> Mote:
 
 # En paragraf som är beslutet för flera punkter får ingen adress, eftersom
 # det inte går att säga vilken punkt den hör till.
-def punktadresser(kommun_id: str, lasta: list[tuple[list[dict], list[Arende]]]):
+def punktadresser(
+    kommun_id: str, lasta: list[tuple[list[dict], list[Arende]]]
+) -> dict[Paragrafnyckel, str]:
     funna = [
-        (nyckel(a.beslut), f"{sidans(kommun_id, d)}#punkt-{a.punkt.nummer}")
+        (nyckel(a.beslut), f"{sidans_adress(kommun_id, d)}#punkt-{a.punkt.nummer}")
         for d, arenden in lasta
         for a in arenden
         if a.beslut
     ]
     antal = Counter(n for n, _ in funna)
     return {n: adress for n, adress in funna if antal[n] == 1}
-
-
-def sidans(kommun_id: str, dokumenten: list[dict]) -> str:
-    return adresser.i_kommunen(kommun_id, sammantrade.adress(dokumenten))
 
 
 def forsta_text(katalog: Path, dokumenten: list[dict], typ: str) -> str:

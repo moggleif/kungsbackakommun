@@ -3197,7 +3197,7 @@ kallelse, handlingar och protokoll och ur kommunens paragrafer
   paragraf.
 - **Länkarna mellan sammanträdena** (`punktlankar.py`): en paragraf som
   är beslutet för en punkt på en sammanträdessida har en adress,
-  `<organ>/<år>/<sammanträde>.html#punkt-N`, med paragrafens protokoll och
+  `<kommun>/<organ>/<år>/<sammanträde>.html#punkt-N`, med paragrafens protokoll och
   nummer som nyckel; en paragraf som är beslutet för flera punkter får
   ingen. En rad i historiken länkar till den punkten, och en
   hänvisning i förslaget med datum och paragraf (`KS 2026-08-25, § 188`)

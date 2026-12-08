@@ -51,7 +51,7 @@ punkt den hör till, och då länkas den inte till någon. Avsnitten är
 kallelsens egna rader, så ingen lista behövs.
 
 * Bygget läser alla sammanträdens punkter först och ger varje paragraf som
-  är en punkts beslut adressen `<organ>/<år>/<sammanträde>.html#punkt-N`,
+  är en punkts beslut adressen `<kommun>/<organ>/<år>/<sammanträde>.html#punkt-N`,
   med paragrafens protokoll och nummer som nyckel. En paragraf som är
   beslutet för flera punkter får ingen adress. Bara punkterna sparas
   mellan varven; mötets handlingar läses igen när dess sida skrivs.
@@ -75,7 +75,8 @@ kallelsens egna rader, så ingen lista behövs.
   styrelsen och arbetsutskottet till nämnden, punkt för punkt.
 * Bra, eftersom det gäller alla organ, inte bara fullmäktige.
 * Dåligt, eftersom bygget läser varje sammanträdes handlingar två gånger
-  och håller alla punkter i minnet. Handlingarnas text hålls inte kvar.
+  och håller alla punkter i minnet, med sammanfattningarna men inte
+  handlingarnas hela text.
 * Dåligt, eftersom en paragraf som är beslutet för flera punkter inte
   länkar till någon av dem.
 * Dåligt, eftersom en hänvisning med fel datum eller nummer i källan inte
@@ -136,8 +137,9 @@ märks för vad de är. Förslaget länkar till den paragraf det hänvisar
 till; arbetsutskottets paragraf nås genom punktens historik.
 
 Granskningen (fas 6) fann att en paragraf kan vara beslutet för flera
-punkter, att en punkt i löptext först stod utan avsnitt, och att alla
-mötens handlingar hölls i minnet. Alla tre rättades före PR:en.
+punkter och att en punkt i löptext först stod utan avsnitt. Båda rättades
+före PR:en, liksom att alla mötens handlingar hölls i minnet; en hänvisning
+som passar två paragrafer i historiken länkas inte heller.
 
 Avsnittsrubriken och punktens rubrik är båda `<h3>`. Punktens kort ser
 likadant ut i alla organ, också utan avsnitt, och rubriknivåerna i kortet

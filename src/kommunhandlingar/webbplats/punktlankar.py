@@ -44,6 +44,8 @@ def punktens(p: dict, lankar: Lankar) -> str:
 
 # Texten med varje hänvisning till en paragraf i historiken som länk,
 # till punkten om paragrafen är en punkts beslut och annars till protokollet.
+# Har två organ samma datum och paragraf länkas hänvisningen inte, eftersom
+# organet inte läses.
 def med_hanvisningar(text: str, historik: list[dict], lankar: Lankar) -> str:
     delar, slut = [], 0
     for traff in HANVISNING.finditer(text):
@@ -56,9 +58,7 @@ def med_hanvisningar(text: str, historik: list[dict], lankar: Lankar) -> str:
 
 def hanvisad(traff: re.Match, historik: list[dict], lankar: Lankar) -> str:
     datum, nummer = traff[1], int(traff[2])
-    p = next(
-        (p for p in historik if (p["datum"], p["paragraf"]) == (datum, nummer)), None
-    )
-    if p is None:
+    funna = [p for p in historik if (p["datum"], p["paragraf"]) == (datum, nummer)]
+    if len(funna) != 1:
         return ""
-    return lankar.rot + lankar.adresser.get(nyckel(p), p["sida"])
+    return lankar.rot + lankar.adresser.get(nyckel(funna[0]), funna[0]["sida"])
