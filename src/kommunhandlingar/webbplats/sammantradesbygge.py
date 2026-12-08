@@ -1,4 +1,5 @@
-"""Krav: K54 i docs/02-KRAV.md, ADR-0078. Test: tests/test_sammantradessida.py.
+"""Krav: K54 och K118 i docs/02-KRAV.md, ADR-0078 och ADR-0141.
+Test: tests/test_sammantradessida.py.
 
 Bygget av sammanträdenas sidor: kommunens paragrafer och kort per
 diarienummer, och för varje sammanträde med en sida kallelsen och
@@ -6,16 +7,22 @@ handlingarna ur poolen.
 """
 
 import json
+from collections import Counter
 from pathlib import Path
 
 from kommunhandlingar import frontmatter
 from kommunhandlingar.webbplats import sammantrade
 from kommunhandlingar.webbplats.kortkoppling import kortlankar, sidindex
 from kommunhandlingar.webbplats.mall import Mall
+from kommunhandlingar.webbplats.punktlankar import Paragrafnyckel, nyckel
 from kommunhandlingar.webbplats.punktsidor import sidor
 from kommunhandlingar.webbplats.sammanhang import Sammanhang
-from kommunhandlingar.webbplats.sammantrade import Mote, Underlag, per_nummer
-from kommunhandlingar.webbplats.sammantradessida import sammantradessida
+from kommunhandlingar.webbplats.sammantrade import Arende, Mote, Underlag, per_nummer
+from kommunhandlingar.webbplats.sammantradessida import (
+    Punkterna,
+    sammantradessida,
+    sidans_adress,
+)
 from kommunhandlingar.webbplats.slagen import SLAGEN
 
 
@@ -33,18 +40,45 @@ def underlag(
     )
 
 
+# Alla punkter läses först, så att varje sida kan länka till punkterna på
+# de andra (K118). Bara punkterna sparas; mötets handlingar läses igen när
+# dess sida skrivs.
 def bygg(ut: Path, mall: Mall, underlag: Underlag) -> None:
-    for dokumenten in sammantrade.moten(underlag):
-        mote = Mote(
-            underlag.kommun,
-            dokumenten,
-            forsta_text(underlag.katalog, dokumenten, "kallelse"),
-            sidor(forsta_text(underlag.katalog, dokumenten, "handlingar")),
-            sammantrade.egna(underlag, dokumenten),
-        )
-        html = sammantradessida(mall, mote, sammantrade.arenden(mote, underlag))
+    lasta = [
+        (d, sammantrade.arenden(motet(underlag, d), underlag))
+        for d in sammantrade.moten(underlag)
+    ]
+    alla = punktadresser(underlag.kommun.id, lasta)
+    for dokumenten, arenden in lasta:
+        mote = motet(underlag, dokumenten)
+        html = sammantradessida(mall, mote, Punkterna(arenden, alla))
         sidfil = ut / underlag.kommun.id / sammantrade.adress(dokumenten)
         sidfil.write_text(html, encoding="utf-8")
+
+
+def motet(underlag: Underlag, dokumenten: list[dict]) -> Mote:
+    return Mote(
+        underlag.kommun,
+        dokumenten,
+        forsta_text(underlag.katalog, dokumenten, "kallelse"),
+        sidor(forsta_text(underlag.katalog, dokumenten, "handlingar")),
+        sammantrade.egna(underlag, dokumenten),
+    )
+
+
+# En paragraf som är beslutet för flera punkter får ingen adress, eftersom
+# det inte går att säga vilken punkt den hör till.
+def punktadresser(
+    kommun_id: str, lasta: list[tuple[list[dict], list[Arende]]]
+) -> dict[Paragrafnyckel, str]:
+    funna = [
+        (nyckel(a.beslut), f"{sidans_adress(kommun_id, d)}#punkt-{a.punkt.nummer}")
+        for d, arenden in lasta
+        for a in arenden
+        if a.beslut
+    ]
+    antal = Counter(n for n, _ in funna)
+    return {n: adress for n, adress in funna if antal[n] == 1}
 
 
 def forsta_text(katalog: Path, dokumenten: list[dict], typ: str) -> str:

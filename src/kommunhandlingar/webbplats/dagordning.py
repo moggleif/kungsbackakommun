@@ -1,8 +1,12 @@
-"""Krav: K54 i docs/02-KRAV.md, ADR-0078. Test: tests/test_dagordning.py.
+"""Krav: K54 och K118 i docs/02-KRAV.md, ADR-0078 och ADR-0141.
+Test: tests/test_dagordning.py.
 
 Kallelsens dagordning: tabellraderna som börjar med punktens nummer, med
 ärendet, beteckningen och förslaget. En rad som konverteringen skrev som
 löptext ger numret och diarienumret, men varken rubrik eller förslag.
+En rad utan nummer med bara ärendets cell ifylld, som "Beslutsärenden",
+är rubriken för punkterna efter den: deras avsnitt. Har raden ett
+klockslag, som "Paus 14:40-14:50", är den en paus och inget avsnitt.
 """
 
 import re
@@ -13,6 +17,7 @@ from itertools import takewhile
 from kommunhandlingar.diarienummer import UTAN_ETIKETT, normaliserat
 
 TABELLRAD = re.compile(r"^\| (\d+)\. \| (.*?) \| (.*?) \| (.*?) \|$", re.MULTILINE)
+AVSNITTSRAD = re.compile(r"^\| +\| ([^|]*?\S) \| +\| +\|$", re.MULTILINE)
 LOPTEXT = re.compile(r"^(\d+)\\\. .+? (\d{4}-\d+) ", re.MULTILINE)
 # Föredragandena och föredragningens tid står efter rubriken i samma cell.
 # Klockslaget är ett intervall, så att en fastighetsbeteckning som `5:91 -`
@@ -38,17 +43,37 @@ class Punkt:
     # Förslagets stycken: tomt när kallelsen inte har något, `None` när det
     # inte gick att läsa.
     forslag: tuple[str, ...] | None
+    # Kallelsens rubrik för punkten, som "Beslutsärenden"; tomt utan.
+    avsnitt: str = ""
 
 
 def dagordning(kallelse: str) -> list[Punkt]:
-    punkter = {}
-    for nummer, arende, beteckning, forslag in TABELLRAD.findall(kallelse):
+    punkter, rubriker = {}, avsnitten(kallelse)
+    for rad in TABELLRAD.finditer(kallelse):
+        nummer, arende, beteckning, forslag = rad.groups()
         punkter[int(nummer)] = Punkt(
-            int(nummer), rubrik(arende), diarienummer(beteckning), stycken(forslag)
+            int(nummer),
+            rubrik(arende),
+            diarienummer(beteckning),
+            stycken(forslag),
+            avsnittet(rubriker, rad.start()),
         )
-    for nummer, beteckning in LOPTEXT.findall(kallelse):
-        punkter.setdefault(int(nummer), Punkt(int(nummer), "", beteckning, None))
+    for rad in LOPTEXT.finditer(kallelse):
+        nummer, avsnitt = int(rad[1]), avsnittet(rubriker, rad.start())
+        punkter.setdefault(nummer, Punkt(nummer, "", rad[2], None, avsnitt))
     return [punkter[n] for n in sorted(punkter)]
+
+
+# Avsnitten med var de börjar, i kallelsens ordning.
+def avsnitten(kallelse: str) -> list[tuple[int, str]]:
+    rader = (
+        (r.start(), fogat(r[1].split("<br>"))) for r in AVSNITTSRAD.finditer(kallelse)
+    )
+    return [(start, text) for start, text in rader if not EFTER_RUBRIKEN.search(text)]
+
+
+def avsnittet(rubriker: list[tuple[int, str]], rad: int) -> str:
+    return next((text for start, text in reversed(rubriker) if start < rad), "")
 
 
 def rubrik(cell: str) -> str:

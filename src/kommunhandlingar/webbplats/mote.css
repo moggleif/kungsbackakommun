@@ -1,7 +1,21 @@
-/* Krav: K54 i docs/02-KRAV.md, ADR-0078. Sammanträdets punkter, en i
-   taget, som målkorten (mal.css). */
+/* Krav: K54 och K118 i docs/02-KRAV.md, ADR-0078 och ADR-0141.
+   Sammanträdets punkter, en i taget, som målkorten (mal.css), och
+   översikten över punkterna i kallelsens avsnitt. */
 .malkort.punkter { grid-template-columns: 1fr; max-width: 52rem; }
 .punkter h4 { margin-top: 0.6rem; }
 .punkter blockquote { margin: 0; padding: 0 0 0.3rem 0.6rem;
                       border-left: 3px solid var(--linje); font-style: italic; }
 .punkter details { margin-top: 0.5rem; }
+h3.avsnitt { max-width: 52rem; margin: 2rem 0 0.75rem; padding-bottom: 0.25rem;
+             border-bottom: 2px solid var(--accent); color: var(--accent); }
+.punktlista { max-width: 52rem; border: 1px solid var(--linje); border-radius: 8px;
+              background: var(--yta); padding: 0.75rem 1rem; margin-bottom: 1.5rem; }
+.punktlista p.avsnitt { margin: 0.5rem 0 0.25rem; font-weight: 600;
+                        color: var(--dampad); }
+.punktlista ol { list-style: none; margin: 0; padding: 0; }
+.punktlista li { display: flex; gap: 0.5rem; align-items: baseline;
+                 padding: 0.15rem 0; }
+.punktlista li a { flex: 1; }
+.punktlista li span { min-width: 1.8rem; text-align: right;
+                      font-variant-numeric: tabular-nums; color: var(--dampad); }
+.punktlista small { color: var(--dampad); white-space: nowrap; }

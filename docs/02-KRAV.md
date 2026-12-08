@@ -3094,3 +3094,47 @@ nämndernas behov på ett ställe eller bredvid budgeten.
   planår två gånger för samma sammanträde, eller en budgetfil utan kommunfil
 - **När** webbplatsen byggs
 - **Så** stoppas bygget med filen, raden och felet.
+
+## K118 — Sammanträdets sida i kallelsens avsnitt, länkad till de andra sammanträdena
+
+Hur och varför står i
+[ADR-0141](decisions/0141-sammantradenas-sidor-lankas-till-varandra.md)
+och [Sammanträdets sida](03-ARKITEKTUR.md#sammanträdets-sida).
+Issue [#562](https://github.com/moggleif/kungsbackakommun/issues/562).
+Ett ärende i fullmäktige har beretts i nämnden, i kommunstyrelsens
+arbetsutskott och i kommunstyrelsen, som alla har en sida punkt för punkt
+(K54). Historiken visade paragraferna, men inte punkterna på de andra
+sammanträdenas sidor, och dagordningen stod utan kallelsens indelning.
+
+- **Givet** en kallelse där en rad i dagordningens tabell saknar nummer
+  och har text bara i ärendets cell, som "Beslutsärenden", "Valärenden"
+  eller "Interpellations- och frågedebatt"
+- **När** sammanträdets sida byggs
+- **Så** står punkterna efter raden under den som rubrik, till nästa
+  sådan rad, också en punkt som konverteringen skrev som löptext, och
+  punkterna före den första står utan rubrik.
+- **Givet** en sådan rad med ett klockslag, som "Paus 14:40-14:50" eller
+  "Lunch Kl 11:35-12:05", eller en rad med text i förslagets cell, som
+  "Val av justerare"
+- **När** sidan byggs
+- **Så** är raden ingen rubrik.
+- **Givet** ett sammanträde med en dagordning
+- **När** sidan byggs
+- **Så** står först en översikt med en rad per punkt under avsnittens
+  rubriker: numret, rubriken med länk till punkten och, när beslutet
+  finns i protokollet, beslutets paragraf.
+- **Givet** en paragraf i en punkts historik som är beslutet för en punkt
+  på ett annat sammanträdes sida
+- **När** sidan byggs
+- **Så** länkar raden i historiken också till den punkten.
+- **Givet** en paragraf som är beslutet för flera punkter
+- **När** sidan byggs
+- **Så** länkar ingen historik eller hänvisning till någon av punkterna,
+  bara till paragrafen i protokollet.
+- **Givet** ett förslag i kallelsen som hänvisar till en paragraf med
+  datum och nummer, som `KS 2026-08-25, § 188`, och en paragraf i punktens
+  historik med det datumet och numret, och ingen annan
+- **När** sidan byggs
+- **Så** länkar hänvisningen till paragrafens punkt på det sammanträdets
+  sida, eller, utan en sådan punkt, till paragrafen i protokollet. En
+  hänvisning utan en sådan paragraf, eller med två, står kvar som text.
