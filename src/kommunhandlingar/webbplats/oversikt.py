@@ -1,15 +1,14 @@
-"""Krav: K39 och K96 i docs/02-KRAV.md, ADR-0060 och ADR-0119.
-Test: tests/test_navigering.py.
+"""Krav: K39, K96 och K117 i docs/02-KRAV.md, ADR-0060, ADR-0119 och ADR-0140.
+Test: tests/test_navigering.py, tests/test_lokalbehov_kommunen.py.
 
 Kommunens sida: en rad per organ med antalet sammanträden och en kolumn
-per sida över tid som något av kommunens organ har (K59), så att det syns
-vilka organ som har vilka sidor. Ett
-utskott står direkt under organet det hör till, och organen står i
-kommunfilens grupper när den har några. En webbplats med en enda kommun
-börjar på kommunens sida, som då heter "Handlingar och protokoll" i stället för
-sajtens namn (K58, ADR-0082). Överst länkar sidan till GitHubs sökning
-i hela texten i kommunens mapp, som inte söker i filer över 350 kB
-(K96, ADR-0119).
+per sida över tid som något av kommunens organ har (K59). Ett utskott
+står under sitt organ, organen i kommunfilens grupper, och sist hela
+kommunen när den har en sida över tid (K117). En webbplats med en enda
+kommun börjar på kommunens sida, som då heter "Handlingar och protokoll"
+i stället för sajtens namn (K58, ADR-0082). Överst länkar sidan till
+GitHubs sökning i hela texten i kommunens mapp, som inte söker i filer
+över 350 kB (K96, ADR-0119).
 """
 
 from collections.abc import Callable
@@ -21,6 +20,7 @@ from urllib.parse import quote_plus
 from kommunhandlingar.konfiguration import Kommun, Organ
 from kommunhandlingar.webbplats import adresser
 from kommunhandlingar.webbplats.flikar import SIDOR, overtid
+from kommunhandlingar.webbplats.lokalbehovsslag import LOKALBEHOV
 from kommunhandlingar.webbplats.mall import Mall
 from kommunhandlingar.webbplats.organordning import grupperade
 from kommunhandlingar.webbplats.rakning import Organrad
@@ -48,7 +48,7 @@ def oversikt(
     return (
         inledning(dokument)
         + fulltext(sammanhang.mall.repo, kommun.id)
-        + tabell(tabellen.huvud(), grupper)
+        + tabell(tabellen.huvud(), grupper + hela_kommunen(sammanhang, tabellen.sidor))
     )
 
 
@@ -85,6 +85,17 @@ class Tabellen:
             + celler(over_tid, self.antal[organ.id], self.sidor)
             + "</tr>"
         )
+
+
+def hela_kommunen(sammanhang: Sammanhang, sidor: list[tuple[str, str, str]]) -> str:
+    behoven = {s.namn for s in sammanhang.underlag.stegen(LOKALBEHOV.id)}
+    sidan = partial(adresser.hela_kommunen, sammanhang.kommun.id)
+    antal = {s[0]: 0 for s in sidor} | {LOKALBEHOV.id: len(behoven)}
+    rad = (
+        f'<tbody><tr><th scope="row"><a href="{sidan(LOKALBEHOV.id)}">Hela kommunen'
+        f"</a></th>{TOM}{celler(sidan, antal, sidor)}</tr></tbody>"
+    )
+    return rad if behoven else ""
 
 
 def kommunens_sidor(antal: dict[str, dict[str, int]]) -> list[tuple[str, str, str]]:

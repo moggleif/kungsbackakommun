@@ -23,7 +23,7 @@ from kommunhandlingar.webbplats.sammanhang import Sammanhang
 from kommunhandlingar.webbplats.spar import Slag, Steg
 from kommunhandlingar.webbplats.sparikon import teckenforklaring
 from kommunhandlingar.webbplats.sparkort import Vy, arets, egenskaper, korten
-from kommunhandlingar.webbplats.sparsak import Sak, avsandarna, per_sak
+from kommunhandlingar.webbplats.sparsak import Sak, per_sak, vem
 from kommunhandlingar.webbplats.sparsammandrag import sammandrag, urval
 
 
@@ -71,10 +71,10 @@ def tidslinje(vy: Vy, sakerna: list[Sak]) -> str:
 
 def rad(vy: Vy, nr: int, sak: Sak) -> str:
     celler = "".join(cell(vy, sak, a) for a in vy.ar)
-    vem = "".join(f" <small>{escape(v)}</small>" for v in avsandarna(vy.slag, sak.steg))
+    vid = "".join(f" <small>{escape(v)}</small>" for v in vem(vy.slag, sak))
     return (
         f'<tr {egenskaper(nr, sak)}><th scope="row">'
-        f'<a href="#sak-{nr}">{escape(sak.namn)}</a>{vem}</th>{celler}</tr>'
+        f'<a href="#sak-{nr}">{escape(sak.namn)}</a>{vid}</th>{celler}</tr>'
     )
 
 

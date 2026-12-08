@@ -1,5 +1,5 @@
-"""Krav: K36, K37, K38 och K39 i docs/02-KRAV.md, ADR-0057, ADR-0058 och
-ADR-0059.
+"""Krav: K36, K37, K38, K39 och K117 i docs/02-KRAV.md, ADR-0057, ADR-0058,
+ADR-0059 och ADR-0140.
 Test: tests/test_lokalbehov.py, tests/test_initiativ.py,
 tests/test_kortkoppling.py.
 
@@ -19,6 +19,8 @@ class Sak:
     namn: str
     steg: list[Steg]
     markor: list[str]
+    # Organets namn, när sidan har flera organs saker (K117).
+    organnamn: str = ""
 
     @property
     def faserna(self) -> list[str]:
@@ -58,6 +60,12 @@ def senaste_ar(slag: Slag, stegen: list[Steg]) -> int | None:
 def ordning(steg: Steg, faser: list[str]) -> tuple[int, bool, str, int]:
     datum = steg.kalla.split("/")[2]
     return steg.ar, steg.fas != faser[0], datum, faser.index(steg.fas)
+
+
+# Det som står vid sakens namn: organet, när sidan har flera, och vem som
+# står bakom.
+def vem(slag: Slag, sak: Sak) -> list[str]:
+    return [*filter(None, [sak.organnamn]), *avsandarna(slag, sak.steg)]
 
 
 def avsandarna(slag: Slag, stegen: list[Steg]) -> list[str]:

@@ -522,6 +522,18 @@ har Gymnasium & Arbetsmarknad, 2023–2026 (kontrollerat
 Nämnden får ingen återrapport om förra årets lokalbehov; ett behov som
 inte står med ett år syns som ett spår som tar slut.
 
+Budgeten för nya lokaler (K117,
+[ADR-0140](../decisions/0140-lokalbehoven-for-hela-kommunen.md)) står i
+samma avsnitt av kommunbudgeten som lokalplanen, *Investering och
+exploatering*, som två rader för hela lokalplanen per planår:
+investeringsbudgeten och hyreskostnaderna för nya lokaler och boenden.
+Budgetfilen har budgetarna 2017 och 2021–2026 (kontrollerat 2026-12-08);
+2018–2020 finns inte i poolen. I budgeten 2022 står beloppen mitt i
+lokalplanens tabell och står som tolkade. Budgetarna 2017 och 2021 har
+avsnittet två gånger, i förslaget och i bilagan; filen har den första.
+Lokalplanens kryss för planåret står efter texten utan kolumn, så året
+för ett enskilt behov går inte att läsa ut.
+
 Förskola & Grundskolas protokoll räknar upp behovsbeskrivningarna som
 bilagor, utan prioritering; 2026 står de bara i handlingarna. Lokalplanens
 löpnummer för förskolor och skolor ligger mellan 227 och 364. Lokalfilen

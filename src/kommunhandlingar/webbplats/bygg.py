@@ -32,6 +32,7 @@ from kommunhandlingar.webbplats.bygge import Bygge
 from kommunhandlingar.webbplats.dokumentsida import dokumentsida
 from kommunhandlingar.webbplats.kalendersida import kalendersida
 from kommunhandlingar.webbplats.llms import llms
+from kommunhandlingar.webbplats.lokalbehov_kommunen import skriv as skriv_kommunens
 from kommunhandlingar.webbplats.mall import Mall, sida
 from kommunhandlingar.webbplats.malsida import adress as malsidans_adress
 from kommunhandlingar.webbplats.malsida import malsida
@@ -121,6 +122,7 @@ def bygg_organen(bygge: Bygge, kommun: Kommun, dokument: list[dict]) -> None:
             html = malsida(sammanhang, malen, organets)
             bygge.skriv(malsidans_adress(kommun, rad.id), html)
         bygg_sparen(bygge, sammanhang, rad.id)
+    skriv_kommunens(bygge, sammanhang)
 
 
 def bygg_sparen(bygge: Bygge, sammanhang: Sammanhang, organ: str) -> None:

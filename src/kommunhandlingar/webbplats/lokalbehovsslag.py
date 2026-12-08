@@ -1,4 +1,5 @@
-"""Krav: K36 i docs/02-KRAV.md, ADR-0057. Test: tests/test_lokalbehov.py.
+"""Krav: K36 och K117 i docs/02-KRAV.md, ADR-0057 och ADR-0140.
+Test: tests/test_lokalbehov.py, tests/test_lokalbehov_kommunen.py.
 
 Nämndens lokalbehov som ett slag av spår över tid: från nämndens
 lokalbehov och prioriteringen till kommunens lokalplan, startbeslutet och
@@ -6,8 +7,14 @@ den utförda lokalen. Lokaler och investeringar som organet självt beslutar
 om står i `investeringsslag.py`.
 """
 
+from kommunhandlingar.webbplats import adresser
 from kommunhandlingar.webbplats.spar import Slag
 from kommunhandlingar.webbplats.sparformer import CIRKEL, DRAG, FYLLD, KLART, RUTER
+
+# Sidan för hela kommunen, sedd från nämndens sida (K117).
+HELA_KOMMUNEN = adresser.UR_ORGANETS_KATALOG + adresser.over_tid_i_katalogen(
+    adresser.HELA_KOMMUNEN, "lokalbehov"
+)
 
 LOKALBEHOV = Slag(
     id="lokalbehov",
@@ -38,6 +45,8 @@ LOKALBEHOV = Slag(
         "hur de prioriteras, om de kommer in i kommunens lokalplan, får "
         "startbeslut och blir utförda. Varje ikon länkar till sidan i dokumentet "
         "som visar steget.</p>"
+        f'<p>Alla nämnders lokalbehov står också på <a href="{HELA_KOMMUNEN}">'
+        "en sida för hela kommunen</a>.</p>"
     ),
     metod=(
         "<p>Stegen är lästa ur poolens dokument, från vilket organ som helst: "
