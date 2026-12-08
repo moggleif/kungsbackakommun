@@ -5,7 +5,8 @@ import unittest
 
 from kommunhandlingar.webbplats.bygg import bygg
 from kommunhandlingar.webbplats.dagordning import Punkt
-from kommunhandlingar.webbplats.punktkort import Lankar, punktkort, sammanfattning
+from kommunhandlingar.webbplats.punktkort import punktkort, sammanfattning
+from kommunhandlingar.webbplats.punktlankar import Lankar
 from kommunhandlingar.webbplats.sammantrade import Arende, Mote
 from kommunhandlingar.webbplats.sammantradessida import dagordningen, om_handlingen
 from tests.test_dokumentindex import Index

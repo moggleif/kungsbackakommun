@@ -3185,6 +3185,25 @@ kallelse, handlingar och protokoll och ur kommunens paragrafer
   börjat före. Har sidan paragrafer med andra diarienummer är kopplingen
   `tolkad`.
 
+- **Avsnitten** (K118, [ADR-0141](decisions/0141-sammantradenas-sidor-lankas-till-varandra.md)):
+  en rad i kallelsens tabell utan nummer, med text bara i ärendets cell
+  och utan klockslag (`dagordning.py`), är rubriken för punkterna efter
+  den, som "Beslutsärenden" eller "Valärenden". En rad med klockslag är en
+  paus. Rubrikerna är kallelsens egna ord, så ingen kommun har dem i koden.
+- **Översikten** (`punktoversikt.py`) står före punkterna, en rad per punkt
+  under avsnittens rubriker, med länk till punkten och beslutets
+  paragraf.
+- **Länkarna mellan sammanträdena** (`punktlankar.py`): en paragraf som
+  är beslutet för en punkt på en sammanträdessida har en adress,
+  `<organ>/<år>/<sammanträde>.html#punkt-N`, med paragrafens protokoll och
+  nummer som nyckel. En rad i historiken länkar till den punkten, och en
+  hänvisning i förslaget med datum och paragraf (`KS 2026-08-25, § 188`)
+  länkar dit, eller till protokollet, när paragrafen finns i punktens
+  historik. Hänvisningens organ läses inte; datumet och numret i
+  historiken räcker.
+
 Bygget (`sammantradesbygge.py`) läser kommunens paragrafer och korten en
-gång och skriver sedan en sida per sammanträde; sidan sätts ihop i
-`sammantradessida.py` och varje punkt i `punktkort.py`.
+gång, sedan alla sammanträdens punkter, så att punkternas adresser är
+kända, och skriver till sist en sida per sammanträde; sidan sätts ihop i
+`sammantradessida.py`, översikten och avsnitten i `punktoversikt.py` och
+varje punkt i `punktkort.py`.

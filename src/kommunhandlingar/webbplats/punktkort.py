@@ -1,40 +1,37 @@
-"""Krav: K54 i docs/02-KRAV.md, ADR-0078. Test: tests/test_sammantradessida.py.
+"""Krav: K54 och K118 i docs/02-KRAV.md, ADR-0078 och ADR-0141.
+Test: tests/test_sammantradessida.py.
 
 En punkt på dagordningen som ett kort: numret, diarienumret, rubriken,
 förslaget ur kallelsen, sammanfattningen ur tjänsteskrivelsen, handlingens
 sidor, beslutet i protokollet och historiken. Det som inte hittades sägs.
+Länkarna står i `punktlankar.py`.
 """
 
-from dataclasses import dataclass
 from html import escape
 
 from kommunhandlingar.webbplats.dagordning import FORSLAG
 from kommunhandlingar.webbplats.kortkoppling import Kortlank
+from kommunhandlingar.webbplats.punktlankar import Lankar, med_hanvisningar, punktens
 from kommunhandlingar.webbplats.sammantrade import Arende
-
-
-@dataclass(frozen=True)
-class Lankar:
-    # Från sidan till webbplatsens rot.
-    rot: str
-    # Handlingarnas sida, från webbplatsens rot; tomt utan handlingar.
-    handlingar: str
-    organnamn: dict[str, str]
 
 
 def punktkort(arende: Arende, lankar: Lankar) -> str:
     punkt = arende.punkt
-    rubrik = punkt.rubrik or (arende.beslut or {}).get("rubrik") or "Rubriken saknas"
     return (
         f'<article id="punkt-{punkt.nummer}"><p class="markor">'
         f"<span>Punkt {punkt.nummer}</span>{dnr(arende.diarienummer)}</p>"
-        f"<h3>{escape(rubrik)}</h3>"
-        + forslag(punkt.forslag)
+        f"<h3>{escape(rubriken(arende))}</h3>"
+        + forslag(arende, lankar)
         + sammanfattning(arende.sammanfattning, arende.handling)
         + handling(arende.handling, lankar)
         + utfall(arende, lankar)
         + "</article>"
     )
+
+
+def rubriken(arende: Arende) -> str:
+    beslutets = (arende.beslut or {}).get("rubrik")
+    return arende.punkt.rubrik or beslutets or "Rubriken saknas"
 
 
 def dnr(nummer: str) -> str:
@@ -51,7 +48,8 @@ def utfall(arende: Arende, lankar: Lankar) -> str:
     return beslut(arende.beslut, lankar) + historik(arende, lankar)
 
 
-def forslag(stycken: tuple[str, ...] | None) -> str:
+def forslag(arende: Arende, lankar: Lankar) -> str:
+    stycken = arende.punkt.forslag
     if stycken is None:
         return "<p>Förslaget gick inte att läsa ur kallelsen.</p>"
     if not stycken:
@@ -59,7 +57,7 @@ def forslag(stycken: tuple[str, ...] | None) -> str:
     return "".join(
         f"<h4>{escape(s)}</h4>"
         if s.startswith(FORSLAG)
-        else f"<blockquote>{escape(s)}</blockquote>"
+        else f"<blockquote>{med_hanvisningar(s, arende.historik, lankar)}</blockquote>"
         for s in stycken
     )
 
@@ -121,7 +119,8 @@ def paragraf(p: dict, nummer: str, lankar: Lankar) -> str:
         annat = f" <small>({escape(', '.join(p['diarienummer']))})</small>"
     return (
         f"<li><b>{p['datum']}</b> {escape(lankar.organnamn[p['organ']])} "
-        f"{paragrafs_lank(p, lankar)} {escape(p['rubrik'] or '')}{annat}</li>"
+        f"{paragrafs_lank(p, lankar)} {escape(p['rubrik'] or '')}{annat}"
+        f"{punktens(p, lankar)}</li>"
     )
 
 

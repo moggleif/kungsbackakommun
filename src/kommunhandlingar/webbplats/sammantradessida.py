@@ -1,10 +1,13 @@
-"""Krav: K54 i docs/02-KRAV.md, ADR-0078. Test: tests/test_sammantradessida.py.
+"""Krav: K54 och K118 i docs/02-KRAV.md, ADR-0078 och ADR-0141.
+Test: tests/test_sammantradessida.py.
 
 Sammanträdets sida: en rad per dokument från sammanträdet och sedan
-dagordningen, en punkt i taget (`punktkort.py`). Sidan ligger bredvid
-sammanträdets katalog. Stilen är målkortens (`mal.css`) och `mote.css`.
+dagordningen, med en översikt och en punkt i taget i kallelsens avsnitt
+(`punktoversikt.py`, `punktkort.py`). Sidan ligger bredvid sammanträdets
+katalog. Stilen är målkortens (`mal.css`) och `mote.css`.
 """
 
+from dataclasses import dataclass
 from html import escape
 
 from kommunhandlingar import frontmatter
@@ -14,14 +17,25 @@ from kommunhandlingar.webbplats.luckor import motesnamn
 from kommunhandlingar.webbplats.mall import Mall, sida, stig
 from kommunhandlingar.webbplats.meny import oversiktsnamn
 from kommunhandlingar.webbplats.organsida import dokumentrubrik
-from kommunhandlingar.webbplats.punktkort import Lankar, antal, punktkort
+from kommunhandlingar.webbplats.punktkort import antal
+from kommunhandlingar.webbplats.punktlankar import Lankar, Paragrafnyckel
+from kommunhandlingar.webbplats.punktoversikt import oversikten, punkterna
 from kommunhandlingar.webbplats.sammantrade import Arende, Mote, adress, ordnade
 
 
-def sammantradessida(mall: Mall, mote: Mote, arenden: list[Arende]) -> str:
+# Ett sammanträdes punkter och, för kommunens alla sammanträdessidor,
+# punkten för varje paragraf som är en punkts beslut (K118).
+@dataclass(frozen=True)
+class Punkterna:
+    arenden: list[Arende]
+    adresser: dict[Paragrafnyckel, str]
+
+
+def sammantradessida(mall: Mall, mote: Mote, punkter: Punkterna) -> str:
     kommun, forsta = mote.kommun, mote.dokument[0]
     sidans = adresser.i_kommunen(kommun.id, adress(mote.dokument))
-    lankar = lankarna(mote, sidans)
+    lankar = lankarna(mote, sidans, punkter)
+    arenden = punkter.arenden
     innehall = (
         stig(vagen(mall, mote, lankar))
         + stil("mal.css", "mote.css")
@@ -34,12 +48,13 @@ def sammantradessida(mall: Mall, mote: Mote, arenden: list[Arende]) -> str:
     return sida(mall, sidans, rubrik, innehall)
 
 
-def lankarna(mote: Mote, sidans: str) -> Lankar:
+def lankarna(mote: Mote, sidans: str, punkter: Punkterna) -> Lankar:
     kommun = mote.kommun
     return Lankar(
         adresser.rot(sidans),
         handlingarna(kommun.id, mote.dokument),
         kommun.organnamnen(),
+        punkter.adresser,
     )
 
 
@@ -62,9 +77,8 @@ def dagordningen(arenden: list[Arende], lankar: Lankar, mote: Mote) -> str:
         + "<p>Varje punkt med förslaget ur kallelsen, handlingens sidor, beslutet "
         "i protokollet och historiken i alla organ med samma diarienummer, som "
         f"det står i källan. {om_handlingen(arenden, mote)}</p>"
-        + '<div class="malkort punkter">'
-        + "".join(punktkort(a, lankar) for a in arenden)
-        + "</div>"
+        + oversikten(arenden)
+        + punkterna(arenden, lankar)
     )
 
 
