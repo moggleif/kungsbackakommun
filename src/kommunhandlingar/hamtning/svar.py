@@ -1,15 +1,18 @@
-"""Krav: K10 och K92 i docs/02-KRAV.md, ADR-0013, ADR-0061 och ADR-0115.
-Test: tests/test_klient.py.
+"""Krav: K10, K92 och K116 i docs/02-KRAV.md, ADR-0013, ADR-0061, ADR-0115
+och ADR-0139.
+Test: tests/test_klient.py och tests/test_kakprov.py.
 
 Läser ett svar, högst taket för en sida eller en fil, och
 översätter svar och fel till det klienten gör härnäst: `NyttForsok` för
-det som kan gå över, `Hamtfel` för resten.
+det som kan gå över, `Kakprov` för en omdirigering tillbaka till samma
+adress med en kaka, och `Hamtfel` för resten.
 """
 
 from http.client import HTTPResponse
 from pathlib import Path
 from typing import BinaryIO
 from urllib.error import HTTPError, URLError
+from urllib.parse import unquote, urljoin
 
 from kommunhandlingar.fel import Hamtfel
 
@@ -24,6 +27,14 @@ class NyttForsok(Exception):
     def __init__(self, orsak: str, vantan: int | None = None):
         super().__init__(orsak)
         self.orsak, self.vantan = orsak, vantan
+
+
+class Kakprov(Hamtfel):
+    """Servern prövar om klienten tar emot kakor (ADR-0139)."""
+
+    def __init__(self, kaka: str):
+        super().__init__("http-307")
+        self.kaka = kaka
 
 
 def las_text(svar: HTTPResponse) -> str:
@@ -63,12 +74,22 @@ def kopiera(svar: HTTPResponse, fil: BinaryIO) -> None:
 
 def http_fel(fel: HTTPError) -> Exception:
     orsak = f"http-{fel.code}"
+    if fel.code == 307 and (kaka := kakprovets_kakor(fel)):
+        return Kakprov(kaka)
     if fel.code == 429 or fel.code >= 500:
         efter = fel.headers.get("Retry-After", "")
         return NyttForsok(
             orsak, min(int(efter), LANGSTA_VANTAN) if efter.isdigit() else None
         )
     return Hamtfel(orsak)
+
+
+def kakprovets_kakor(fel: HTTPError) -> str:
+    """Tom om 307:an leder någon annanstans; kodningen kan skilja (ADR-0139)."""
+    plats = fel.headers.get("Location")
+    if not plats or unquote(urljoin(fel.url, plats)) != unquote(fel.url):
+        return ""
+    return "; ".join(k.split(";")[0] for k in fel.headers.get_all("Set-Cookie", []))
 
 
 def natfel(fel: URLError | ConnectionError | TimeoutError) -> Exception:

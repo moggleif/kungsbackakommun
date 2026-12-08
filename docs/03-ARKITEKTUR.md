@@ -778,10 +778,16 @@ standardbiblioteket.
   `tomt-svar` eller `avbrutet-svar`.
 - **Inget nytt försök** görs vid andra 4xx och vid omdirigeringar, som
   inte följs, så att målet aldrig hämtas utan att prövas mot `robots.txt`
-  och intervallet. Orsaken är `http-<kod>`. En server som inte går att nå
+  och intervallet (utom kakprovet nedan). Orsaken är `http-<kod>`. En server som inte går att nå
   ger `anslutning`, och en sida som inte går att avkoda `teckenkodning`.
   Undantaget är `robots.txt`, där en omdirigering och `anslutning` också
   försöks igen, eftersom de har visat sig gå över (ADR-0061).
+- **Kakprovet**: en 307 tillbaka till samma adress som sätter en kaka
+  följs en gång, direkt och med kakan, eftersom kakan bara gäller några
+  sekunder. Adresserna jämförs efter procentavkodning. Så prövar ett
+  bot-skydd om klienten tar emot kakor; vilka källor som gör det står i
+  källbeskrivningen. Ett andra prov följs inte, och kakan sparas inte
+  (K116, ADR-0139).
 
 ### Kandidatlistan
 

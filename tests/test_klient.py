@@ -1,5 +1,5 @@
-"""Krav: K10 och K92 i docs/02-KRAV.md, ADR-0013, ADR-0061 och ADR-0115.
-Kod: src/kommunhandlingar/hamtning/."""
+"""Krav: K10, K92 och K116 i docs/02-KRAV.md, ADR-0013, ADR-0061, ADR-0115 och
+ADR-0139. Kod: src/kommunhandlingar/hamtning/."""
 
 import tempfile
 import threading
@@ -23,9 +23,11 @@ class Server(BaseHTTPRequestHandler):
 
     svar: dict[str, list] = {}
     anrop: list[tuple[str, str]] = []
+    kakor: list[str | None] = []
 
     def do_GET(self):
         Server.anrop.append((self.path, self.headers["User-Agent"]))
+        Server.kakor.append(self.headers["Cookie"])
         kod, rubriker, kropp = Server.svar[self.path].pop(0)
         if kod is None:
             self.close_connection = True
@@ -44,7 +46,8 @@ class Server(BaseHTTPRequestHandler):
 
 
 class MedServer(unittest.TestCase):
-    """Klienten mot en lokal testserver; i test_hamtgranser.py också."""
+    """Klienten mot en lokal testserver; i test_hamtgranser.py och
+    test_kakprov.py också."""
 
     @classmethod
     def setUpClass(cls):
@@ -58,7 +61,7 @@ class MedServer(unittest.TestCase):
         cls.server.server_close()
 
     def setUp(self):
-        Server.anrop = []
+        Server.anrop, Server.kakor = [], []
         Server.svar = {"/robots.txt": [(404, {}, "")]}
         self.tid = 100.0
         self.vantat: list[float] = []

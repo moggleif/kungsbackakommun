@@ -1129,6 +1129,11 @@ poolen):
   from server"). Ett nytt försök efter fem sekunder lyckades varje gång
   2026-10-07. Det hände också mitt i en hämtning av `robots.txt`.
   HTTP-klienten försöker igen (ADR-0013).
+- Ett bot-skydd framför webbplatsen svarar en del av GitHubs maskiner, i
+  timmar och på varje adress, med 307 tillbaka till samma adress och en
+  kaka (`TSPD_101_R0`) som gäller i fem sekunder. Med kakan tillbaka
+  svarar adressen. Prov 2026-12-08: 8 av 140 maskiner. Klienten följer
+  provet en gång (K116, ADR-0139).
 
 ## 2. Internet Archive (Wayback)
 
