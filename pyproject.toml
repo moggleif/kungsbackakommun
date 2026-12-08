@@ -11,10 +11,10 @@ requires-python = ">=3.12"
 dependencies = [
   "pdfplumber==0.11.10",
   "pdfminer.six==20260107",
-  "pypdfium2==5.15.0",
+  "pypdfium2==5.15.2",
   "pillow==13.0.0",
   # Webbplatsen renderar dokumenten (ADR-0023); testerna prövar texten (ADR-0021).
-  "markdown-it-py==4.2.0",
+  "markdown-it-py==4.3.0",
   # Väg H på skannade sidor (ADR-0105, ADR-0106): RapidOCR med modellerna i
   # onnxruntime.
   "rapidocr==3.10.0",
@@ -23,7 +23,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # Samma versioner i CI och lokalt; Dependabot håller dem uppdaterade.
-utveckling = ["ruff==0.17.4", "pip-audit==2.10.1", "coverage==7.17.4"]
+utveckling = ["ruff==0.17.6", "pip-audit==2.10.1", "coverage==7.17.5"]
 
 # Paketet byggs utan isolering, med setuptools ur låsfilen (ADR-0117);
 # golvet i [build-system] gäller bara ett bygge med isolering.
