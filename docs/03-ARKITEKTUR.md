@@ -2833,14 +2833,18 @@ och varje nämnds lokalbehovssida länkar hit. Menyn ändras inte.
   | `tolkad` | Tomt, eller `ja` när beloppets planår är agentens läsning av en tabell som inte gick ihop i konverteringen. |
 
 - **Kontrollen** (`webbplats/lokalbudget.py`) stoppar bygget med raden
-  enligt K117. Posten, planåret och beloppet prövas mot källans sidor som
-  spårens texter (`kallprov.provbar`).
+  enligt K117. Posten och planåret prövas mot källans sidor som spårens
+  texter (`kallprov.provbar`), och beloppet som ett eget tal i sidornas
+  text med mellanrummen kvar. Att beloppet står i postens rad och
+  planårets kolumn prövas inte. Samma post och planår får stå en gång per
+  sammanträde.
 - **Tabellen** (`webbplats/lokalbudgetsida.py`) står överst: en per post,
   med en rad per budget, den senaste först, och en kolumn per planår i
   alla poster. Ett belopp länkar till källans sida.
 - **Lokalplanens planår för ett behov** finns inte med. Kryssen i
   lokalplanens tabell står efter texten utan kolumn i konverteringen, så
-  året går inte att läsa ut.
+  året går inte att läsa ut
+  ([#565](https://github.com/moggleif/kungsbackakommun/issues/565)).
 
 ## Initiativärenden
 

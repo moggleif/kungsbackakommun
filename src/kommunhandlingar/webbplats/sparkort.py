@@ -1,7 +1,7 @@
-"""Krav: K36, K37, K38, K46 och K60 i docs/02-KRAV.md, ADR-0057, ADR-0058,
-ADR-0059, ADR-0069 och ADR-0086. Test: tests/test_lokalbehov.py,
-tests/test_initiativ.py, tests/test_arspann.py,
-tests/test_handlingsplaner.py, tests/test_projekt.py.
+"""Krav: K36, K37, K38, K46, K60 och K117 i docs/02-KRAV.md, ADR-0057, ADR-0058,
+ADR-0059, ADR-0069, ADR-0086 och ADR-0140. Test: tests/test_lokalbehov.py,
+tests/test_initiativ.py, tests/test_arspann.py, tests/test_handlingsplaner.py,
+tests/test_projekt.py, tests/test_lokalbehov_kommunen.py.
 
 Ett kort per sak, under tidslinjen, som målkorten: åren, vem som står
 bakom, det senaste steget, en länk till själva saken när den finns i

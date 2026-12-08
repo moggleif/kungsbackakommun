@@ -83,6 +83,9 @@ class TestBudgetfilen(unittest.TestCase):
             (rad.replace("Investeringsbudget", "Driftbudget"), "posten står inte"),
             (rad.replace(",2027,", ",2031,"), "planåret står inte"),
             (rad.replace(",755,", ",756,"), "beloppet står inte"),
+            (rad.replace(",755,", ",55,"), "beloppet står inte"),
+            (rad.replace(",755,", ",9,"), "beloppet står inte"),
+            (rad.replace(",755,", ",51,"), "beloppet står inte"),
             (rad.replace(",\n", ",kanske\n"), "'kanske'"),
             (rad + rad, "rad 3: posten och planåret står redan"),
         ]:

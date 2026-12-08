@@ -38,7 +38,9 @@ METOD = (
     "<p>Behoven är desamma som på nämndernas sidor. Urvalet "
     "<q>I nämndens senaste lokalbehov</q> visar de behov som står i varje "
     "nämnds senaste lokalbehov, vilket år det än är. Budgetens belopp är "
-    "lästa ur kommunens budget och prövade mot källans sida.</p>"
+    "lästa ur kommunens budget. Bygget prövar att posten, planåret och "
+    "beloppet står på källans sida, men inte att de står i samma rad och "
+    "kolumn.</p>"
 )
 
 
@@ -46,7 +48,6 @@ def adress(kommun: Kommun) -> str:
     return adresser.hela_kommunen(kommun.id, LOKALBEHOV.id)
 
 
-# Sidan skrivs när kommunen har lokalbehov.
 def skriv(bygge: Bygge, sammanhang: Sammanhang) -> None:
     if sammanhang.underlag.stegen(LOKALBEHOV.id):
         (bygge.ut / adress(sammanhang.kommun)).parent.mkdir(exist_ok=True)

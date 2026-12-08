@@ -55,8 +55,10 @@ inte är ett steg för ett behov.
   "I nämndens senaste lokalbehov" gäller varje nämnds eget senaste år.
 * Budgeten står i `lokalbudget/<kommun>.csv` med kolumnerna `post`,
   `planar`, `mnkr`, `kalla` och `tolkad`. Posten, planåret och beloppet
-  ska stå på källans sidor. Budgetens år är källans datum, så det står
-  inte i en egen kolumn.
+  ska stå på källans sidor, beloppet som ett eget tal. Att beloppet står i
+  postens rad och planårets kolumn går inte att pröva utan tabellens
+  kolumner, och sidan säger det. Budgetens år är källans datum, så det
+  står inte i en egen kolumn.
 * Kommunens sida får en rad "Hela kommunen", och varje nämnds
   lokalbehovssida länkar hit. Menyn har redan sina sex poster och ändras
   inte.
@@ -70,7 +72,8 @@ inte är ett steg för ett behov.
 * Dåligt, eftersom beloppen gäller hela lokalplanen, inte det enskilda
   behovet. Sidan säger det.
 * Dåligt, eftersom planåret för varje behov och belopp per projekt inte
-  finns med. De följs i ett eget issue.
+  finns med. De följs i
+  [#565](https://github.com/moggleif/kungsbackakommun/issues/565).
 
 ### Confirmation
 

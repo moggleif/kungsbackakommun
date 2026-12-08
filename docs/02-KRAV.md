@@ -3082,7 +3082,7 @@ nämndernas behov på ett ställe eller bredvid budgeten.
   sida i ett dokument i poolen som källa
 - **När** sidan för hela kommunen visas
 - **Så** står beloppen överst, en tabell per post med en rad per budget
-  (källans dokument) och en kolumn per planår, och varje belopp länkar
+  (källans sammanträde) och en kolumn per planår, och varje belopp länkar
   till källans sida.
 - **Givet** sidan för hela kommunen
 - **När** kommunens sida eller en nämnds lokalbehovssida visas
@@ -3090,7 +3090,7 @@ nämndernas behov på ett ställe eller bredvid budgeten.
 - **Givet** en budgetfil med ett planår som inte är fyra siffror, ett
   belopp som inte är ett tal, en tom post, en källa som inte är en sida i
   ett av kommunens organs dokument i poolen, en post, ett planår eller ett
-  belopp som inte står på källans sidor, samma post och planår två gånger
-  ur samma dokument, eller en budgetfil utan kommunfil
+  belopp som inte står som ett eget tal på källans sidor, samma post och
+  planår två gånger för samma sammanträde, eller en budgetfil utan kommunfil
 - **När** webbplatsen byggs
 - **Så** stoppas bygget med filen, raden och felet.

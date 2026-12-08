@@ -1,5 +1,5 @@
 """Krav: K39, K96 och K117 i docs/02-KRAV.md, ADR-0060, ADR-0119 och ADR-0140.
-Test: tests/test_navigering.py.
+Test: tests/test_navigering.py, tests/test_lokalbehov_kommunen.py.
 
 Kommunens sida: en rad per organ med antalet sammanträden och en kolumn
 per sida över tid som något av kommunens organ har (K59). Ett utskott

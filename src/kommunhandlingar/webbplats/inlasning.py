@@ -1,7 +1,7 @@
 """Krav: K14, K22, K26, K36, K37, K46, K58, K60 och K117 i docs/02-KRAV.md.
 Test: tests/test_webbplats.py, tests/test_projekt.py, tests/test_kalender.py,
-tests/test_mal.py, tests/test_uppfoljningar.py, tests/test_lokalbehov.py och
-tests/test_initiativ.py.
+tests/test_mal.py, tests/test_uppfoljningar.py, tests/test_lokalbehov.py,
+tests/test_initiativ.py och tests/test_lokalbehov_kommunen.py.
 
 Läser in underlaget för webbplatsbygget ur poolens rot: kommunerna och deras
 mål-, uppföljnings-, spår- och projektfiler. Mallen får kommunerna och
