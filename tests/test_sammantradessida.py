@@ -165,13 +165,6 @@ class TestSammantradessida(Index):
         self.assertIn("Dagordningen, 3 punkter", html)
         self.assertIn("Sammanträdet har inga handlingar i poolen.", html)
 
-
-def mote(kallelse: str, handlingar: str | None, sidor: dict) -> Mote:
-    dokument = [{"typ": "kallelse", "namn": "null", "kvalitet": kallelse}]
-    if handlingar:
-        dokument.append({"typ": "handlingar", "namn": "null", "kvalitet": handlingar})
-    return Mote(None, dokument, "", sidor, [])
-
     def test_fore_kommunens_forsta_ar_ingen_sida(self):
         toml = self.rot / "kommuner" / "exempelby.toml"
         text = toml.read_text(encoding="utf-8")
@@ -180,6 +173,13 @@ def mote(kallelse: str, handlingar: str | None, sidor: dict) -> Mote:
             self.bygg()
         organsida = (self.ut / "exempelby" / "fsn.html").read_text(encoding="utf-8")
         self.assertNotIn("punkt för punkt", organsida)
+
+
+def mote(kallelse: str, handlingar: str | None, sidor: dict) -> Mote:
+    dokument = [{"typ": "kallelse", "namn": "null", "kvalitet": kallelse}]
+    if handlingar:
+        dokument.append({"typ": "handlingar", "namn": "null", "kvalitet": handlingar})
+    return Mote(None, dokument, "", sidor, [])
 
 
 class TestDagordningen(unittest.TestCase):
