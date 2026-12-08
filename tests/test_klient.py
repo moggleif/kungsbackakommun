@@ -1,5 +1,5 @@
-"""Krav: K10 och K92 i docs/02-KRAV.md, ADR-0013, ADR-0061 och ADR-0115.
-Kod: src/kommunhandlingar/hamtning/."""
+"""Krav: K10, K92 och K116 i docs/02-KRAV.md, ADR-0013, ADR-0061, ADR-0115 och
+ADR-0139. Kod: src/kommunhandlingar/hamtning/."""
 
 import tempfile
 import threading
@@ -46,7 +46,8 @@ class Server(BaseHTTPRequestHandler):
 
 
 class MedServer(unittest.TestCase):
-    """Klienten mot en lokal testserver; i test_hamtgranser.py också."""
+    """Klienten mot en lokal testserver; i test_hamtgranser.py och
+    test_kakprov.py också."""
 
     @classmethod
     def setUpClass(cls):

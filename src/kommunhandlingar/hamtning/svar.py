@@ -1,6 +1,6 @@
 """Krav: K10, K92 och K116 i docs/02-KRAV.md, ADR-0013, ADR-0061, ADR-0115
 och ADR-0139.
-Test: tests/test_klient.py.
+Test: tests/test_klient.py och tests/test_kakprov.py.
 
 Läser ett svar, högst taket för en sida eller en fil, och
 översätter svar och fel till det klienten gör härnäst: `NyttForsok` för
@@ -12,7 +12,7 @@ from http.client import HTTPResponse
 from pathlib import Path
 from typing import BinaryIO
 from urllib.error import HTTPError, URLError
-from urllib.parse import urljoin
+from urllib.parse import unquote, urljoin
 
 from kommunhandlingar.fel import Hamtfel
 
@@ -72,9 +72,9 @@ def kopiera(svar: HTTPResponse, fil: BinaryIO) -> None:
         fil.write(block)
 
 
-def http_fel(fel: HTTPError, url: str) -> Exception:
+def http_fel(fel: HTTPError) -> Exception:
     orsak = f"http-{fel.code}"
-    if fel.code == 307 and (kaka := kakan(fel, url)):
+    if fel.code == 307 and (kaka := kakprovets_kakor(fel)):
         return Kakprov(kaka)
     if fel.code == 429 or fel.code >= 500:
         efter = fel.headers.get("Retry-After", "")
@@ -84,10 +84,10 @@ def http_fel(fel: HTTPError, url: str) -> Exception:
     return Hamtfel(orsak)
 
 
-def kakan(fel: HTTPError, url: str) -> str:
-    """Kakorna en 307 satte, om den leder tillbaka till samma adress."""
+def kakprovets_kakor(fel: HTTPError) -> str:
+    """Tom om 307:an leder någon annanstans; kodningen kan skilja (ADR-0139)."""
     plats = fel.headers.get("Location")
-    if not plats or urljoin(url, plats) != url:
+    if not plats or unquote(urljoin(fel.url, plats)) != unquote(fel.url):
         return ""
     return "; ".join(k.split(";")[0] for k in fel.headers.get_all("Set-Cookie", []))
 

@@ -3040,8 +3040,8 @@ omdirigeringar, så upptäckten stoppades i 19 av 100 nattkörningar och 136
 dokument i en kalibrering gick inte att hämta.
 
 - **Givet** ett anrop, till `robots.txt` eller någon annan adress, som får
-  307 med en `Location` som är samma adress och minst en kaka i
-  `Set-Cookie`
+  307 med en `Location` som är samma adress, också med annan
+  procentkodning, och minst en kaka i `Set-Cookie`
 - **När** det sker
 - **Så** görs samma anrop igen direkt, utan att vänta intervallet, med
   kakorna i `Cookie` och samma User-Agent, och svaret på det gäller.

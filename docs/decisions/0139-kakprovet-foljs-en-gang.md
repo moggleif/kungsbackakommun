@@ -24,8 +24,8 @@ dagens nya sammanträden kommer en körning senare. Nya försök efter 5, 10
 och 20 sekunder hjälper inte: i kalibreringen svarade värden 307 i två
 timmar.
 
-Prov från 140 maskiner i GitHub Actions 2026-12-08 visade svaret. Ungefär
-var tolfte maskin får, på varje anrop,
+Prov från 140 maskiner i GitHub Actions 2026-12-08 visade svaret. 8 av
+dem, ungefär var sjuttonde, fick på varje anrop
 
 ```http
 HTTP/1.1 307 Temporary Redirect
@@ -59,8 +59,8 @@ kakor. Skickas kakan tillbaka direkt svarar samma adress 200, både för
 Valt: A, eftersom det är det enda som tar bort stoppen utan att klienten
 hämtar något annat än den adress den prövat.
 
-* Svarar ett anrop 307 med en `Location` som är samma adress, och sätter
-  minst en kaka, görs samma anrop igen direkt med kakorna i `Cookie`.
+* Svarar ett anrop 307 med en `Location` som är samma adress, efter
+  procentavkodning, och sätter minst en kaka, görs samma anrop igen direkt med kakorna i `Cookie`.
   Det gäller `robots.txt` och alla andra adresser.
 * Det andra anropet väntar inte intervallet, eftersom kakan bara gäller
   fem sekunder. Nästa anrop till värden väntar intervallet från det andra.
@@ -80,15 +80,17 @@ hämtar något annat än den adress den prövat.
   upp. Provet frågar bara om klienten tar emot kakor, inte vem den är.
   Stänger kommunen ute oss på annat sätt, med 403 eller i `robots.txt`,
   respekteras det som förut.
-* Neutralt, eftersom ADR-0061 och ADR-0138 står kvar. Det ADR-0138 säger
-  om Wayback gäller `kungsbacka.se`.
+* Neutralt, eftersom ADR-0061 och ADR-0138 står kvar. ADR-0138 sade att
+  307:an kom från Wayback och att de mätta dokumenten kom från kommunens
+  webbplats. Det var tvärtom, och den har fått en redaktionell rättelse.
 
 ### Confirmation
 
 `tests/test_kakprov.py` prövar att provet följs en gång med kakan och utan
 väntan, på `robots.txt` och på en vanlig adress, att ett andra prov, en
-annan adress och en 307 utan kaka inte följs, och att nästa anrop väntar
-intervallet. `tests/test_klient.py` prövar som förut att en omdirigering
+annan adress och en 307 utan kaka inte följs, att en annan procentkodning
+av samma adress räknas som samma, och att nästa anrop väntar intervallet
+från det andra anropet. `tests/test_klient.py` prövar som förut att en omdirigering
 till en annan adress inte följs. Nattkörningens sammanfattning visar om
 `robots-http-307` försvinner.
 

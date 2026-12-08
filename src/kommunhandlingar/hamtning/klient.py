@@ -110,7 +110,8 @@ class Klient:
         try:
             return self.las_svar(url, las, {})
         except Kakprov as prov:
-            # Kakan gäller några sekunder, så provet följs utan väntan (ADR-0139).
+            # Kakan gäller några sekunder, så provet följs utan väntan. Ett
+            # andra prov blir http-307, som robots.txt försöker igen (ADR-0139).
             return self.las_svar(url, las, {"Cookie": prov.kaka})
         finally:
             self.senast[vard(url)] = self.klocka()
@@ -123,7 +124,7 @@ class Klient:
             ) as svar:
                 return las(svar)
         except HTTPError as fel:
-            raise http_fel(fel, url) from fel
+            raise http_fel(fel) from fel
         except (URLError, ConnectionError, TimeoutError) as fel:
             raise natfel(fel) from fel
         except HTTPException as fel:

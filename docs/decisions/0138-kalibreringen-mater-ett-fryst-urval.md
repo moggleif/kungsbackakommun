@@ -155,9 +155,12 @@ hand med "poolen" vald, mäts ett nytt urval ur poolen med det fasta
 fröet. Reserven gör att en PDF som Wayback Machine inte lämnar ut för
 stunden ersätts av nästa, som förut. I mätningen som gav det första
 frysta urvalet gick 137 av 256 dokument inte att hämta: 136 för att
-Wayback Machines `robots.txt` svarade med en omdirigering (307). Det
-frysta urvalet har därför bara dokument från kommunens webbplats bland
-de mätta, och reserven är 80 dokument, nästan 200 sidor.
+`robots.txt` på kommunens webbplats svarade med en omdirigering (307).
+Det frysta urvalet har därför bara dokument ur Wayback Machine bland de
+mätta, och reserven är 80 dokument, nästan 200 sidor. (Redaktionell
+rättelse 2026-12-08: här stod först tvärtom, att 307:an kom från Wayback
+Machine och att de mätta kom från kommunens webbplats; se
+[ADR-0139](0139-kakprovet-foljs-en-gang.md).)
 Ett nytt fryst urval tas genom att `urval.csv` ur en grön månadskörning
 checkas in (K115).
 
