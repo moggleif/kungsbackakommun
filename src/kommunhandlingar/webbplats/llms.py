@@ -69,5 +69,6 @@ def handskrivna(filer: frozenset[str]) -> list[tuple[str, str]]:
         ("uppfoljningar", "Uppföljningar av målen"),
     ]
     kataloger += [(s.id, s.rubrik) for s in SLAGEN]
+    kataloger.append(("lokalbudget", "Budgeten för nya lokaler"))
     kataloger.append(("projekt", "Detaljplanernas projekt"))
     return [(katalog, rubrik) for katalog, rubrik in kataloger if katalog in filer]

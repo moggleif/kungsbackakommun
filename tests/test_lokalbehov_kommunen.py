@@ -160,6 +160,8 @@ class TestBygg(unittest.TestCase):
         self.assertIn(">3 behov</a>", oversikten)
         namndens = (ut / "fsn" / "lokalbehov.html").read_text()
         self.assertIn('href="../kommunen/lokalbehov.html"', namndens)
+        llms = (ut.parent / "llms.txt").read_text()
+        self.assertIn("[Budgeten för nya lokaler](", llms)
 
     def test_utan_lokalbehov_ingen_sida_och_ingen_rad(self):
         ut = self.bygg({})
