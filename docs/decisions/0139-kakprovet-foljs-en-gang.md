@@ -1,5 +1,5 @@
 ---
-status: "proposed"
+status: "accepted"
 date: 2026-12-08
 decision-makers: projektägaren
 consulted: AI-agenten
@@ -138,4 +138,5 @@ utan kakan, och alla fem som skickade kakan fick 200.
 Kakan heter `TSPD_101_R0`, som i F5:s bot-skydd. Agenten övervägde om det
 är att kringgå ett skydd. Provet frågar bara om klienten tar emot en kaka;
 det döljer inte vem vi är, och webbplatsen har andra sätt att säga nej.
-Projektägaren avgjorde frågan.
+Projektägaren avgjorde frågan genom sin stående regel att arbetet går enligt
+agentens rekommendation, och valde A.
