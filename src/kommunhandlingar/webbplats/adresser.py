@@ -43,6 +43,15 @@ def over_tid(kommun_id: str, organ: str, sida: str) -> str:
     return i_kommunen(kommun_id, over_tid_i_katalogen(organ, sida))
 
 
+# Sidorna för hela kommunen ligger i en katalog bredvid organens, så att
+# länkarna till källorna är desamma (K117).
+HELA_KOMMUNEN = "kommunen"
+
+
+def hela_kommunen(kommun_id: str, sida: str) -> str:
+    return over_tid(kommun_id, HELA_KOMMUNEN, sida)
+
+
 # Relativa till kommunens katalog, som dokumentens adresser i poolen.
 
 UR_ORGANETS_KATALOG = "../"

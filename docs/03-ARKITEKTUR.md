@@ -402,6 +402,7 @@ versioner/<kommun>.csv varje ny version från en levande källa, skriven av steg
 mal/<kommun>.csv       nämndernas mål och direktiv, skrivna för hand (K26)
 uppfoljningar/<kommun>.csv  nämndernas uppföljningar av målen i protokollen (K28)
 lokalbehov/<kommun>.csv  nämndernas lokalbehov steg för steg, skrivna för hand (K36)
+lokalbudget/<kommun>.csv  budgeten för nya lokaler per planår, skriven för hand (K117)
 initiativ/<kommun>.csv   nämndernas initiativärenden steg för steg, skrivna för hand (K37)
 handlingsplaner/<kommun>.csv  nämndernas handlingsplaner steg för steg, skrivna för hand (K38)
 redovisningar/<kommun>.csv  nämndernas redovisningar steg för steg, skrivna för hand (K42)
@@ -2317,7 +2318,9 @@ varje push till `main`, för hand och när ett issue med etiketten
   (`<kommun>/<organ>/mal-och-direktiv.html`,
   [Mål och direktiv](#mål-och-direktiv)), en sida om lokalbehoven för
   varje organ med rader i kommunens lokalbehovsfil
-  (`<kommun>/<organ>/lokalbehov.html`, [Lokalbehov](#lokalbehov)), en
+  (`<kommun>/<organ>/lokalbehov.html`, [Lokalbehov](#lokalbehov)) och
+  för alla organ tillsammans (`<kommun>/kommunen/lokalbehov.html`,
+  [Lokalbehoven för hela kommunen](#lokalbehoven-för-hela-kommunen)), en
   sida om initiativärendena för varje organ med rader i kommunens
   initiativfil (`<kommun>/<organ>/initiativ.html`,
   [Initiativärenden](#initiativärenden)), en sida om handlingsplanerna
@@ -2801,6 +2804,43 @@ En kommun med en fil `lokalbehov/<kommun>.csv` får en sida
   med ikoner, värdenas form och sidans text – står i slagets egen fil,
   `webbplats/lokalbehovsslag.py` och `webbplats/initiativslag.py`, och
   listan över alla slag i `slagen.py`.
+
+## Lokalbehoven för hela kommunen
+
+Hur och varför står i
+[ADR-0140](decisions/0140-lokalbehoven-for-hela-kommunen.md).
+En kommun med rader i `lokalbehov/<kommun>.csv` får också en sida
+`<kommun>/kommunen/lokalbehov.html` med alla organs behov (K117). Den
+ligger en katalog ner, som organens sidor, så att länkarna till källorna
+är desamma. Kommunens sida har en rad *Hela kommunen* sist i tabellen,
+och varje nämnds lokalbehovssida länkar hit. Menyn ändras inte.
+
+- **Behoven** (`webbplats/lokalbehov_kommunen.py`) är nämndsidans
+  (`sparsida.py`, `sparkort.py`): organ för organ i kommunfilens ordning,
+  med organets namn på raden och kortet (`Sak.organnamn` i `sparsak.py`).
+  Urvalet har faserna, ett val per organ (`organ-<id>`) och
+  `senaste`, som varje organ räknar från sitt eget senaste lokalbehov.
+  Sammandraget räknar behoven per fas och per organ.
+- **Budgeten** står i `lokalbudget/<kommun>.csv`, med samma format som
+  målfilen. En rad per post och planår:
+
+  | Kolumn   | Betyder                                                         |
+  | -------- | --------------------------------------------------------------- |
+  | `post`   | Postens namn, som det står på källans sida, till exempel `Investeringsbudget`. |
+  | `planar` | Året beloppet gäller, fyra siffror, som det står på källans sida. |
+  | `mnkr`   | Beloppet i miljoner kronor som källan skriver det, till exempel `1 098` eller `51,3`. |
+  | `kalla`  | Sidan i poolen, `<organ>/<år>/<datum>/<namn>.md#sida-N`. Budgetens år är källans datum. |
+  | `tolkad` | Tomt, eller `ja` när beloppets planår är agentens läsning av en tabell som inte gick ihop i konverteringen. |
+
+- **Kontrollen** (`webbplats/lokalbudget.py`) stoppar bygget med raden
+  enligt K117. Posten, planåret och beloppet prövas mot källans sidor som
+  spårens texter (`kallprov.provbar`).
+- **Tabellen** (`webbplats/lokalbudgetsida.py`) står överst: en per post,
+  med en rad per budget, den senaste först, och en kolumn per planår i
+  alla poster. Ett belopp länkar till källans sida.
+- **Lokalplanens planår för ett behov** finns inte med. Kryssen i
+  lokalplanens tabell står efter texten utan kolumn i konverteringen, så
+  året går inte att läsa ut.
 
 ## Initiativärenden
 

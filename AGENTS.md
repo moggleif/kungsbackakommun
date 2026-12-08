@@ -70,6 +70,7 @@ krav eller ett test. Det betyder:
 | En kommuns nämndmål och direktiv över tid       | `mal/<kommun>.csv`                 |
 | Nämndernas uppföljningar av målen i protokollen | `uppfoljningar/<kommun>.csv`       |
 | En kommuns lokalbehov steg för steg över tid    | `lokalbehov/<kommun>.csv`          |
+| En kommuns budget för nya lokaler per planår    | `lokalbudget/<kommun>.csv`         |
 | Nämndernas initiativärenden steg för steg       | `initiativ/<kommun>.csv`           |
 | Nämndernas handlingsplaner steg för steg        | `handlingsplaner/<kommun>.csv`     |
 | Nämndernas redovisningar steg för steg          | `redovisningar/<kommun>.csv`       |

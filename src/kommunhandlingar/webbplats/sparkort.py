@@ -19,7 +19,7 @@ from kommunhandlingar.webbplats import adresser
 from kommunhandlingar.webbplats.projekt import Projekt
 from kommunhandlingar.webbplats.spar import Slag, Steg
 from kommunhandlingar.webbplats.sparikon import ikon
-from kommunhandlingar.webbplats.sparsak import Sak, avsandarna
+from kommunhandlingar.webbplats.sparsak import Sak, vem
 
 
 @dataclass(frozen=True)
@@ -47,7 +47,7 @@ def kort(vy: Vy, nr: int, sak: Sak) -> str:
     poster = "".join(post(vy, s) for s in reversed(stegen))
     return (
         f'<article id="sak-{nr}" {egenskaper(nr, sak)}>'
-        f'<p class="markor"><span>{aren}</span>{avsandare(vy.slag, stegen)}</p>'
+        f'<p class="markor"><span>{aren}</span>{avsandare(vy.slag, sak)}</p>'
         f"<h3>{escape(sak.namn)}</h3>{senast(vy.slag, stegen[-1])}"
         f"{planen(vy, stegen)}{projektet(vy.projekt.get(sak.namn))}{remsa(vy, stegen)}"
         f"<details><summary>Läs mer: historiken och källorna, {len(stegen)} steg"
@@ -88,8 +88,8 @@ def projektet(projekt: Projekt | None) -> str:
     )
 
 
-def avsandare(slag: Slag, stegen: list[Steg]) -> str:
-    return "".join(f"<span>{escape(v)}</span>" for v in avsandarna(slag, stegen))
+def avsandare(slag: Slag, sak: Sak) -> str:
+    return "".join(f"<span>{escape(v)}</span>" for v in vem(slag, sak))
 
 
 def remsa(vy: Vy, stegen: list[Steg]) -> str:
