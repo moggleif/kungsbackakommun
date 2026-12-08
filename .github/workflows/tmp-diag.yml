@@ -3,31 +3,18 @@ on: push
 jobs:
   diag:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
     steps:
       - run: |
           UA="kommunhandlingar (+https://github.com/moggleif/kommunhandlingar)"
-          for i in 1 2 3 4 5 6; do
-            for ua in "$UA" "curl/8" "Mozilla/5.0"; do
-              echo "== $i UA=$ua"
-              curl -s -o /tmp/b -D - --max-time 30 -A "$ua" https://web.archive.org/robots.txt | grep -iE "^HTTP|^location|^server|^retry|^set-cookie|^content-type" || echo "fel $?"
-              head -c 300 /tmp/b; echo
-            done
-            sleep 5
+          echo "IP: $(curl -s --max-time 10 https://api.ipify.org)"
+          for i in 1 2 3; do
+            echo "== $i $(date -u +%T)"
+            curl -s -o /tmp/b -D /tmp/h --max-time 30 -A "$UA" https://kungsbacka.se/robots.txt; echo "kod $?"
+            grep -iE "^HTTP|^location|^server|^retry|^set-cookie|^content-type|^x-" /tmp/h
+            head -c 200 /tmp/b; echo
+            sleep 10
           done
-          echo "== följ"
-          curl -sL -o /tmp/f -w "%{http_code} %{url_effective} %{num_redirects}\n" --max-time 30 -A "$UA" https://web.archive.org/robots.txt; head -40 /tmp/f
-          echo "== python"
-          python3 - <<'PY'
-          from urllib.request import Request, build_opener, HTTPRedirectHandler
-          from urllib.error import HTTPError
-          class N(HTTPRedirectHandler):
-              def redirect_request(self,*a): return None
-          o=build_opener(N)
-          for i in range(5):
-              try:
-                  r=o.open(Request("https://web.archive.org/robots.txt",headers={"User-Agent":"kommunhandlingar (+https://github.com/moggleif/kommunhandlingar)"}),timeout=60)
-                  print(i, r.status, len(r.read()))
-              except HTTPError as e:
-                  print(i, e.code, e.headers.get("Location"), e.read()[:200])
-              import time; time.sleep(5)
-          PY
