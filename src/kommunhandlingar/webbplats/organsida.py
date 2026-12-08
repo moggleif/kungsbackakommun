@@ -1,6 +1,6 @@
-"""Krav: K18, K26, K36, K37, K39, K54 och K96 i docs/02-KRAV.md, ADR-0023.
+"""Krav: K18, K26, K36, K37, K39, K54, K96 och K119 i docs/02-KRAV.md, ADR-0023.
 Test: tests/test_webbplats_dokument.py, tests/test_sokdokument.py, tests/test_mal.py,
-tests/test_lokalbehov.py, tests/test_initiativ.py."""
+tests/test_lokalbehov.py, tests/test_initiativ.py, tests/test_att_folja.py."""
 
 from collections import defaultdict
 from html import escape
@@ -8,6 +8,7 @@ from html import escape
 from kommunhandlingar import frontmatter
 from kommunhandlingar.konfiguration import Kommun
 from kommunhandlingar.webbplats import adresser
+from kommunhandlingar.webbplats.att_folja import att_folja
 from kommunhandlingar.webbplats.flikar import SAMMANTRADEN, flikar
 from kommunhandlingar.webbplats.luckor import motesnamn
 from kommunhandlingar.webbplats.mall import lank, sida
@@ -20,20 +21,30 @@ Mote = tuple[str, str]
 
 
 def organsida(sammanhang: Sammanhang, rad: Organrad, dokument: list[dict]) -> str:
+    adress = adresser.organsida(sammanhang.kommun.id, rad.id)
+    underlag = sammanhang.underlag
+    innehall = (
+        flikar(underlag, rad.id, SAMMANTRADEN)
+        + att_folja(underlag, rad.id)
+        + sammantradena(sammanhang.kommun, rad, dokument)
+    )
+    return sida(sammanhang.mall, adress, rad.namn, innehall)
+
+
+# Sammanträdena år för år, det senaste först.
+def sammantradena(kommun: Kommun, rad: Organrad, dokument: list[dict]) -> str:
     moten = defaultdict(list)
     for d in dokument:
         moten[(d["datum"], d["lopnr"])].append(d)
     saknas = {(lucka.datum, lucka.lopnr): lucka.saknas for lucka in rad.luckor}
     ar = defaultdict(list)
     for mote in sorted(moten, key=ordning, reverse=True):
-        rubrik = moterubrik(mote, sammanhang.kommun, moten[mote])
+        rubrik = moterubrik(mote, kommun, moten[mote])
         ar[mote[0][:4]].append(motesavsnitt(rubrik, moten[mote], saknas.get(mote, ())))
-    adress = adresser.organsida(sammanhang.kommun.id, rad.id)
-    innehall = flikar(sammanhang.underlag, rad.id, SAMMANTRADEN) + (
+    return (
         "".join(f"<h2>{escape(a)}</h2>{''.join(m)}" for a, m in ar.items())
         or "<p>Inget hämtat än.</p>"
     )
-    return sida(sammanhang.mall, adress, rad.namn, innehall)
 
 
 # Det första sammanträdet en dag har inget löpnummer, nästa har 2 (ADR-0003).

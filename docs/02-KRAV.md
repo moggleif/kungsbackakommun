@@ -3138,3 +3138,45 @@ sammanträdenas sidor, och dagordningen stod utan kallelsens indelning.
 - **Så** länkar hänvisningen till paragrafens punkt på det sammanträdets
   sida, eller, utan en sådan punkt, till paragrafen i protokollet. En
   hänvisning utan en sådan paragraf, eller med två, står kvar som text.
+
+## K119 — Motioner och interpellationer att följa på organets sida
+
+Hur och varför står i
+[ADR-0142](decisions/0142-motioner-och-interpellationer-att-folja.md),
+[Interpellationer](03-ARKITEKTUR.md#interpellationer) och
+[Att följa](03-ARKITEKTUR.md#att-följa).
+Issue [#562](https://github.com/moggleif/kungsbackakommun/issues/562).
+Fullmäktiges motioner följdes steg för steg (K37), men det gick inte att
+se vilka som var nya, vilka som bereddes och vilka som var avgjorda utan
+att läsa hela sidan. Interpellationerna fanns inte alls.
+
+- **Givet** en kommun med en fil `interpellationer/<kommun>.csv`, där
+  varje rad är ett steg för en interpellation: `anmald` med partiet som
+  avsändare, `bordlagd`, `besvarad` eller `avskriven`, med en sida i ett
+  protokoll som källa
+- **När** webbplatsen byggs
+- **Så** får varje organ med rader en sida "Interpellationer" som
+  initiativärendenas (K37), och bygget stoppas med raden när texten eller
+  partiet inte står på källans sida. Två interpellationer med samma ämne
+  är två kort.
+- **Givet** ett organ med motioner, initiativärenden eller
+  interpellationer
+- **När** organets sida byggs
+- **Så** står överst "Att följa", med en ruta per slag och tre kolumner:
+  de nya, som bara har det första steget (väckt eller anmäld), de
+  pågående och de avslutade, som har ett avslutande steg (bifall, avslag,
+  besvarat, uppföljning eller genomfört för initiativen, besvarad eller
+  avskriven för interpellationerna). Varje kolumn har antalet, och varje
+  rad sakens namn med länk till kortet, avsändaren och det senaste steget
+  med sammanträdets datum, eller stegets år när källan är ett senare
+  dokument. De avslutade visas fem i taget, de senaste först;
+  alla står på slagets sida.
+- **Givet** en ny eller pågående sak vars senaste steg är mer än ett år
+  äldre än det senaste steget bland organets saker av slaget
+- **När** organets sida byggs
+- **Så** står den inte i listan, men räknas i kolumnens antal och i en
+  rad under listan, eftersom att inget nytt steg står i poolen kan vara
+  en lucka i poolen.
+- **Givet** ett organ utan sådana rader
+- **När** organets sida byggs
+- **Så** har den ingen ruta "Att följa".
