@@ -107,7 +107,7 @@ En ny ADR här tar numret efter det högsta i indexet och i tabellen.
 | 0054 | [Webbplatsen visar avvikelserna i källan ur de öppna issuen, hämtade när den byggs](0054-avvikelserna-pa-webbplatsen-ur-issuen.md) | accepted |
 | 0055 | [Ett dokument som granskats för hand märks med datumet i `granskad` och konverteras inte om, och två OCR-fel rättas i konverteringen](0055-granskade-dokument-konverteras-inte-om.md) | accepted |
 | 0056 | [Kommunfullmäktiges mål står på en egen målsida, med fokusområdena under sina mål och färgen i källan som bedömning](0056-kommunfullmaktiges-mal-med-fokusomraden-och-farg.md) | accepted |
-| 0057 | [Lokalbehoven följs steg för steg ur alla organs dokument, i en CSV per kommun, och visas som målsidan](0057-lokalbehoven-foljs-steg-for-steg-ur-alla-organs-dokument.md) | accepted (0086 ger alla sidor kommunens år) |
+| 0057 | [Lokalbehoven följs steg för steg ur alla organs dokument, i en CSV per kommun, och visas som målsidan](0057-lokalbehoven-foljs-steg-for-steg-ur-alla-organs-dokument.md) | accepted (0086 ger alla sidor kommunens år, 0140 samlar dem för hela kommunen) |
 | 0058 | [Initiativärendena följs steg för steg som lokalbehoven, med samma kod och avsändaren som värde](0058-initiativarenden-foljs-som-lokalbehoven.md) | accepted |
 | 0059 | [Handlingsplanerna följs steg för steg som initiativärendena, med en länk till själva planen](0059-handlingsplanerna-foljs-som-initiativen.md) | accepted |
 | 0060 | [Kommunens sida blir en översikt över organen och deras sidor, organets sidor får flikar och statusen en egen sida](0060-navigeringen-med-oversikt-och-flikar.md) | accepted |
@@ -167,3 +167,4 @@ En ny ADR här tar numret efter det högsta i indexet och i tabellen.
 | 0137 | [En fil i ett samlingsmöte utan datum i filnamnet står i poolen som saknad, under mötets datum](0137-odaterade-filer-i-samlingsmoten-registreras-som-saknade.md) | accepted |
 | 0138 | [Kalibreringen mäter ett fryst urval och läser bara det som syns, och väg H bekräftar inte en siffra före ett snedstreck och en bokstav](0138-kalibreringen-mater-ett-fryst-urval.md) | accepted (307:an kom från kungsbacka.se, se 0139) |
 | 0139 | [En omdirigering tillbaka till samma adress med en kaka följs en gång, direkt](0139-kakprovet-foljs-en-gang.md) | accepted |
+| 0140 | [Lokalbehoven för hela kommunen står på en egen sida, med budgeten för nya lokaler ur en egen fil](0140-lokalbehoven-for-hela-kommunen.md) | accepted |

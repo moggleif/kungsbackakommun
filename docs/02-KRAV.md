@@ -3055,3 +3055,42 @@ dokument i en kalibrering gick inte att hämta.
 - **När** det görs till samma värd
 - **Så** väntar det intervallet från det andra anropet. Kakan sparas inte
   till nästa anrop.
+
+## K117 — Lokalbehoven för hela kommunen på en sida, med budgeten för nya lokaler
+
+Hur och varför står i
+[ADR-0140](decisions/0140-lokalbehoven-for-hela-kommunen.md)
+och [Lokalbehoven för hela kommunen](03-ARKITEKTUR.md#lokalbehoven-för-hela-kommunen).
+Issue [#561](https://github.com/moggleif/kungsbackakommun/issues/561).
+Lokalförsörjningen är gemensam för kommunens nämnder: fullmäktige beslutar
+om lokalplanen i budgeten och om investeringsbudgeten för nya lokaler.
+Lokalbehoven följs per nämnd (K36), och det gick inte att se alla
+nämndernas behov på ett ställe eller bredvid budgeten.
+
+- **Givet** en kommun med en lokalbehovsfil
+- **När** webbplatsen byggs
+- **Så** har kommunen en sida om lokalbehoven för hela kommunen, där alla
+  organs behov står i en tidslinje och på kort, som på nämndens sida (K36),
+  i kommunfilens ordning och med organets namn på raden och kortet.
+- **Givet** sidan för hela kommunen
+- **När** besökaren väljer ett urval
+- **Så** går det att välja ett organ, en fas, eller de behov som står i
+  respektive nämnds senaste lokalbehov. Sammandraget räknar behoven per
+  fas och per organ.
+- **Givet** en kommun med en fil om budgeten för nya lokaler, där varje
+  rad är ett belopp i miljoner kronor för en post och ett planår, med en
+  sida i ett dokument i poolen som källa
+- **När** sidan för hela kommunen visas
+- **Så** står beloppen överst, en tabell per post med en rad per budget
+  (källans dokument) och en kolumn per planår, och varje belopp länkar
+  till källans sida.
+- **Givet** sidan för hela kommunen
+- **När** kommunens sida eller en nämnds lokalbehovssida visas
+- **Så** länkar den till sidan för hela kommunen.
+- **Givet** en budgetfil med ett planår som inte är fyra siffror, ett
+  belopp som inte är ett tal, en tom post, en källa som inte är en sida i
+  ett av kommunens organs dokument i poolen, en post, ett planår eller ett
+  belopp som inte står på källans sidor, samma post och planår två gånger
+  ur samma dokument, eller en budgetfil utan kommunfil
+- **När** webbplatsen byggs
+- **Så** stoppas bygget med filen, raden och felet.
