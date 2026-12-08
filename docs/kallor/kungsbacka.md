@@ -661,6 +661,28 @@ Byggnadsnämnden har ingen lokalbehovssida. I lokalbehovsärendet
 behov utöver Stadshuset och Teknikens hus, och från 2024 läggs
 informationen till handlingarna.
 
+### Fullmäktiges interpellationer
+
+Interpellationsfilen (K119,
+[ADR-0142](../decisions/0142-motioner-och-interpellationer-att-folja.md))
+har fullmäktige 2019–2026, 90 interpellationer i 189 steg (lästa
+2026-12-08 ur poolens protokoll):
+
+- **Rubriken** är "Anmälan av interpellation från *ledamot* (*parti*)
+  till *ordförande* om *ämne*", "Svar på interpellation från …" eller,
+  när båda sker samma kväll, "Anmälan och svar på interpellation från …".
+  Ämnet efter "om" är interpellationens namn och text i filen.
+- **Beslutet** ger fasen: "får ställas och besvaras vid nästkommande
+  sammanträde" är `anmald`, "bordlägger" är `bordlagd`, "förklarar
+  interpellationsdebatten för avslutad" är `besvarad` och "avskriver"
+  (2021, när ledamoten inte tjänstgjorde, och fyra 2026-04-14) är
+  `avskriven`.
+- **Samma diarienummer** följer interpellationen från anmälan till svar.
+  En interpellation som anmäldes under punkten "Anmälan av eventuellt
+  nya motioner, interpellationer och frågor" har bara stegen därefter.
+- **Före 2019** skrevs rubrikerna "Interpellation om …" (2013–2015) och
+  utan avsändare; de står inte i filen.
+
 ### Nämndernas initiativärenden
 
 Initiativfilen (K37,

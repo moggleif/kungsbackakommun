@@ -45,6 +45,8 @@ class Slag:
     avsandare: str = ""
     # Fasen vars källa är själva saken, som kortet länkar till.
     planen: str = ""
+    # Faserna som avslutar en sak, för organets ärenden att följa (K119).
+    avslutande: tuple[str, ...] = ()
 
     @property
     def kolumner(self) -> list[str]:

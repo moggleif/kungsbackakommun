@@ -14,7 +14,8 @@ kalender med kommunens sammanträden och partiernas gruppmöten,
 nämndernas och fullmäktiges mål och direktiv, nämndernas lokalbehov,
 också för hela kommunen med budgeten för nya lokaler,
 initiativärenden, handlingsplaner och redovisningar, fullmäktiges
-motioner, detaljplanerna med kommunens projekt och deras dokument och
+motioner och interpellationer, med det som är nytt, pågår och är
+avslutat överst på organets sida, detaljplanerna med kommunens projekt och deras dokument och
 revisionens granskningar år för år, för en region också lokaler och
 investeringar, remisser och överenskommelser, sammanträdena från 2026
 punkt för punkt i kallelsens avsnitt, länkade från kalendern och till

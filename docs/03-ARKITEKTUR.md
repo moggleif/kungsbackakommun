@@ -412,6 +412,7 @@ granskningar/<kommun>.csv  revisionens granskningar steg för steg, skrivna för
 investeringar/<kommun>.csv  lokaler och investeringar steg för steg, skrivna för hand (K59)
 remisser/<kommun>.csv  remisser och yttranden steg för steg, skrivna för hand (K59)
 overenskommelser/<kommun>.csv  överenskommelser och vårdval steg för steg, skrivna för hand (K59)
+interpellationer/<kommun>.csv  fullmäktiges interpellationer steg för steg, skrivna för hand (K119)
 hamtning.toml
 data/<kommun>/<organ>/<år>/<datum>[-<lopnr>]/<typ>[-<namn>].md
 data/<kommun>/<organ>/<år>/<datum>[-<lopnr>]/<typ>[-<namn>].tabeller/<sida>[-<sista sida>]-<nr>.csv
@@ -3092,6 +3093,53 @@ utan värden, med de här kolumnerna och faserna:
 - **Listan** över alla slag, i flikarnas och kolumnernas ordning, står i
   `slagen.py`. Kommunens översikt har bara kolumner för de sidor över tid
   som något organ har, mål och direktiv inräknade, så att en kommun inte får tomma kolumner för en annans slag.
+
+## Interpellationer
+
+Hur och varför står i
+[ADR-0142](decisions/0142-motioner-och-interpellationer-att-folja.md)
+(K119). En kommun med en fil `interpellationer/<kommun>.csv` får en sida
+`<kommun>/<organ>/interpellationer.html` för varje organ med rader i
+filen. Filen, kontrollen och sidan är initiativärendenas
+([Initiativärenden](#initiativärenden)), med de här skillnaderna:
+
+- **Kolumnen** `interpellation`: interpellationens ämne, det som står
+  efter "om" i rubriken, detsamma i alla steg. Två interpellationer med
+  samma ämne skiljs med året de först står i poolen, som `(2026)`.
+- **Faserna** är `anmald` (fullmäktige beslutar att den får ställas),
+  `bordlagd` (debatten skjuts till nästa sammanträde), `besvarad`
+  (debatten förklaras avslutad) och `avskriven`.
+- **Avsändaren** är värdet i steget `anmald`: partiet som står inom
+  parentes efter ledamotens namn, eller `Partilös` för `(-)`. En
+  interpellation som anmäldes under en samlad punkt för nya motioner och
+  interpellationer har inget eget steg `anmald`.
+- **Texten** är ämnet som det står i paragrafens rubrik, utan
+  ledamotens namn.
+- Slaget står i `interpellationsslag.py`.
+
+## Att följa
+
+Hur och varför står i
+[ADR-0142](decisions/0142-motioner-och-interpellationer-att-folja.md)
+(K119). Organets sida har överst, efter flikarna, en ruta per slag vars
+`avslutande` faser är satta (`spar.Slag`): initiativen (`bifall`,
+`avslag`, `besvarat`) och interpellationerna (`besvarad`, `avskriven`).
+Sakerna är organets, i slagets sidas ordning, så att raden länkar till
+kortet med samma nummer (`#sak-N`).
+
+- **Ny** är en sak vars enda fas är slagets första.
+- **Avslutad** är en sak med en avslutande fas, också om den följts upp
+  efteråt.
+- **Pågående** är resten.
+- **Datumet** är det senaste stegets sammanträde, ur källans katalog
+  (`<organ>/<år>/<datum>/…`, ADR-0003), och fasen det senaste stegets.
+- De avslutade visas fem i taget; antalet i rubriken är alla.
+- **De nya och pågående** visas bara när deras senaste steg är högst ett
+  år äldre än det senaste steget bland organets saker av slaget; de äldre
+  räknas i en rad under listan. Gränsen räknas ur poolen, inte ur dagens
+  datum, så att sidan blir densamma vid varje bygge av samma pool.
+
+Rutan sätts ihop i `att_folja.py` med stilen `folja.css`.
 
 ## Åren på sidorna över tid
 

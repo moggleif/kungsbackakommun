@@ -169,3 +169,4 @@ En ny ADR här tar numret efter det högsta i indexet och i tabellen.
 | 0139 | [En omdirigering tillbaka till samma adress med en kaka följs en gång, direkt](0139-kakprovet-foljs-en-gang.md) | accepted |
 | 0140 | [Lokalbehoven för hela kommunen står på en egen sida, med budgeten för nya lokaler ur en egen fil](0140-lokalbehoven-for-hela-kommunen.md) | accepted |
 | 0141 | [Sammanträdenas sidor länkas till varandra genom beslutens paragrafer, och dagordningen följer kallelsens avsnitt](0141-sammantradenas-sidor-lankas-till-varandra.md) | accepted |
+| 0142 | [Interpellationerna följs som ett eget spår, och organets sida visar det som är nytt, pågår och är avslutat](0142-motioner-och-interpellationer-att-folja.md) | accepted |

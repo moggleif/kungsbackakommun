@@ -1,0 +1,13 @@
+/* Krav: K119 i docs/02-KRAV.md, ADR-0142. Organets ärenden att följa:
+   de nya, de pågående och de avslutade i var sin kolumn. */
+.att-folja { margin-bottom: 2rem; }
+.att-folja h3 { margin: 1rem 0 0.5rem; }
+.lagen { display: grid; gap: 1rem;
+         grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.lagen > div { border: 1px solid var(--linje); border-radius: 8px;
+               padding: 0.75rem 1rem; background: var(--yta); }
+.lagen h4 { margin: 0 0 0.5rem; }
+.lagen h4 small { font-weight: normal; color: var(--dampad); }
+.lagen ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.lagen p { margin: 0; color: var(--dampad); }
+.lagen li small { color: var(--dampad); }
