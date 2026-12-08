@@ -3105,8 +3105,9 @@ filen. Filen, kontrollen och sidan är initiativärendenas
 
 - **Kolumnen** `interpellation`: interpellationens ämne, det som står
   efter "om" i rubriken, detsamma i alla steg. Två interpellationer med
-  samma ämne skiljs med året de först står i poolen, som `(2026)`.
-- **Faserna** är `anmald` (fullmäktige beslutar att den får ställas),
+  samma ämne skiljs med diarienumret, som `(KS-2026-00355)`, eftersom
+  samma ämne kan ställas flera gånger samma år.
+- **Faserna** är `anmald` (anmälan står i paragrafens rubrik),
   `bordlagd` (debatten skjuts till nästa sammanträde), `besvarad`
   (debatten förklaras avslutad) och `avskriven`.
 - **Avsändaren** är värdet i steget `anmald`: partiet som står inom
@@ -3123,7 +3124,8 @@ Hur och varför står i
 [ADR-0142](decisions/0142-motioner-och-interpellationer-att-folja.md)
 (K119). Organets sida har överst, efter flikarna, en ruta per slag vars
 `avslutande` faser är satta (`spar.Slag`): initiativen (`bifall`,
-`avslag`, `besvarat`) och interpellationerna (`besvarad`, `avskriven`).
+`avslag`, `besvarat`, `uppfoljning`, `genomfort`; ett beslut som följs upp
+är avgjort) och interpellationerna (`besvarad`, `avskriven`).
 Sakerna är organets, i slagets sidas ordning, så att raden länkar till
 kortet med samma nummer (`#sak-N`).
 
@@ -3131,8 +3133,9 @@ kortet med samma nummer (`#sak-N`).
 - **Avslutad** är en sak med en avslutande fas, också om den följts upp
   efteråt.
 - **Pågående** är resten.
-- **Datumet** är det senaste stegets sammanträde, ur källans katalog
-  (`<organ>/<år>/<datum>/…`, ADR-0003), och fasen det senaste stegets.
+- **Datumet och fasen** är det senaste stegets, i sidans ordning. Datumet
+  är källans sammanträde, ur katalogen (`<organ>/<år>/<datum>/…`,
+  ADR-0003), eller stegets år när källan är ett senare dokument.
 - De avslutade visas fem i taget; antalet i rubriken är alla.
 - **De nya och pågående** visas bara när deras senaste steg är högst ett
   år äldre än det senaste steget bland organets saker av slaget; de äldre

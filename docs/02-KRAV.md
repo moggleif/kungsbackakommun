@@ -3157,17 +3157,19 @@ att läsa hela sidan. Interpellationerna fanns inte alls.
 - **När** webbplatsen byggs
 - **Så** får varje organ med rader en sida "Interpellationer" som
   initiativärendenas (K37), och bygget stoppas med raden när texten eller
-  partiet inte står på källans sida.
+  partiet inte står på källans sida. Två interpellationer med samma ämne
+  är två kort.
 - **Givet** ett organ med motioner, initiativärenden eller
   interpellationer
 - **När** organets sida byggs
 - **Så** står överst "Att följa", med en ruta per slag och tre kolumner:
   de nya, som bara har det första steget (väckt eller anmäld), de
-  pågående och de avslutade, som har ett avslutande steg (bifall, avslag
-  eller besvarat för initiativen, besvarad eller avskriven för
-  interpellationerna). Varje kolumn har antalet, och varje rad sakens
-  namn med länk till kortet, avsändaren och det senaste steget med
-  sammanträdets datum. De avslutade visas fem i taget, de senaste först;
+  pågående och de avslutade, som har ett avslutande steg (bifall, avslag,
+  besvarat, uppföljning eller genomfört för initiativen, besvarad eller
+  avskriven för interpellationerna). Varje kolumn har antalet, och varje
+  rad sakens namn med länk till kortet, avsändaren och det senaste steget
+  med sammanträdets datum, eller stegets år när källan är ett senare
+  dokument. De avslutade visas fem i taget, de senaste först;
   alla står på slagets sida.
 - **Givet** en ny eller pågående sak vars senaste steg är mer än ett år
   äldre än det senaste steget bland organets saker av slaget

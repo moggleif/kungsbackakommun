@@ -53,5 +53,5 @@ INITIATIV = Slag(
     adr="0058-initiativarenden-foljs-som-lokalbehoven.md",
     varden={"vackt": (r".+", "en avsändare")},
     avsandare="vackt",
-    avslutande=("bifall", "avslag", "besvarat"),
+    avslutande=("bifall", "avslag", "besvarat", "uppfoljning", "genomfort"),
 )

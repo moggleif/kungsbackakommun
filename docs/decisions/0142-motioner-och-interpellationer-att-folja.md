@@ -45,8 +45,9 @@ egen flik, egna kort och egen ikonförklaring utan ny kod för sidan.
   faserna `anmald`, `bordlagd`, `besvarad` och `avskriven`. Avsändaren är
   partiet i steget `anmald`, prövat som initiativens.
 * Slaget får fältet `avslutande`: faserna som avslutar en sak. Initiativen
-  har `bifall`, `avslag` och `besvarat`, interpellationerna `besvarad`
-  och `avskriven`. Ett slag utan avslutande faser, som lokalbehoven, får
+  har `bifall`, `avslag`, `besvarat`, `uppfoljning` och `genomfort`
+  (ett beslut som följs upp är avgjort, också när beslutet saknas i
+  poolen), interpellationerna `besvarad` och `avskriven`. Ett slag utan avslutande faser, som lokalbehoven, får
   ingen ruta.
 * Organets sida får överst "Att följa": per slag de nya (bara första
   fasen), de pågående och de avslutade, med antal, länk till kortet,
@@ -111,7 +112,17 @@ engångsskript som läste fullmäktiges paragrafer 2019–2026 med
 av bygget mot källans sida, som för de andra spåren. Skriptet checkas inte
 in, eftersom rubrikernas form är Kungsbackas.
 
-Två saker ur issuet lämnas till ett eget issue: att ett kort på sidorna
+Granskningen (fas 6) fann två blockerande fel som rättades före PR:en:
+tre interpellationer med samma ämne samma år hade slagits ihop till ett
+kort (de skiljs nu med diarienumret), och genomförda eller uppföljda
+initiativ stod som pågående. Datumet tas nu ur det senaste steget, eller
+stegets år när källan är ett senare dokument.
+
+Det som ur issuet inte kom med: interpellationens mottagare, eftersom
+rubriken skriver ordförandens namn och spårfilerna inte har namn;
+frågorna, som sällan står som egna paragrafer; och avsändaren för de
+interpellationer vars anmälan inte står i poolen. Två saker lämnas till
+ett eget issue: att ett kort på sidorna
 över tid länkar tillbaka till punkten på sammanträdets sida, och att en
 punkt utan egen handling, som en interpellation eller ett val, märks för
 vad den är.

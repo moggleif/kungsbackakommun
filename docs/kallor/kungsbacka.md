@@ -665,19 +665,22 @@ informationen till handlingarna.
 
 Interpellationsfilen (K119,
 [ADR-0142](../decisions/0142-motioner-och-interpellationer-att-folja.md))
-har fullmäktige 2019–2026, 90 interpellationer i 189 steg (lästa
+har fullmäktige 2019–2026, 89 interpellationer i 189 steg (lästa
 2026-12-08 ur poolens protokoll):
 
 - **Rubriken** är "Anmälan av interpellation från *ledamot* (*parti*)
   till *ordförande* om *ämne*", "Svar på interpellation från …" eller,
   när båda sker samma kväll, "Anmälan och svar på interpellation från …".
-  Ämnet efter "om" är interpellationens namn och text i filen.
-- **Beslutet** ger fasen: "får ställas och besvaras vid nästkommande
-  sammanträde" är `anmald`, "bordlägger" är `bordlagd`, "förklarar
-  interpellationsdebatten för avslutad" är `besvarad` och "avskriver"
+  Ämnet efter "om" är interpellationens namn och text i filen. Ämnen som
+  återkommer (kvinnojouren 2020 och 2022, tre om Anneberg-Älvsåker 2021,
+  två om cykelbanor 2021, två om äldreomsorgen 2025 och 2026) skiljs med
+  diarienumret.
+- **Rubriken "Anmälan"** ger `anmald`. **Beslutet** ger resten:
+  "bordlägger" är `bordlagd`, "förklarar interpellationsdebatten för avslutad" är `besvarad` och "avskriver"
   (2021, när ledamoten inte tjänstgjorde, och fyra 2026-04-14) är
   `avskriven`.
-- **Samma diarienummer** följer interpellationen från anmälan till svar.
+- **Samma diarienummer** följer interpellationen från anmälan till svar,
+  ibland med och ibland utan förledet `KS-`.
   En interpellation som anmäldes under punkten "Anmälan av eventuellt
   nya motioner, interpellationer och frågor" har bara stegen därefter.
 - **Före 2019** skrevs rubrikerna "Interpellation om …" (2013–2015) och

@@ -10,7 +10,7 @@ from kommunhandlingar.webbplats.interpellationsslag import INTERPELLATIONER
 from kommunhandlingar.webbplats.sammanhang import Kommununderlag
 from kommunhandlingar.webbplats.spar import Steg, lasare
 
-REPO = Path(__file__).resolve().parent.parent
+ROT = Path(__file__).resolve().parent.parent
 
 
 def steg(namn: str, fas: str, datum: str, varde: str = "") -> Steg:
@@ -26,6 +26,17 @@ STEGEN = [
     steg("Avskriven fråga", "avskriven", "2026-04-14"),
     steg("Gammal fråga", "anmald", "2019-08-13", "V"),
 ]
+# Steget genomfört 2019 står i ett senare dokument.
+GENOMFORT = Steg(
+    "kf",
+    "Motion",
+    2019,
+    "genomfort",
+    "",
+    "Motion",
+    "kf/2021/2021-08-26/handlingar.md#sida-3",
+    "",
+)
 
 
 class TestAttFolja(unittest.TestCase):
@@ -60,6 +71,15 @@ class TestAttFolja(unittest.TestCase):
         self.assertNotIn("Gammal fråga", nya)
         self.assertIn("1 till utan nytt steg i poolen efter 2025-11-03.", nya)
 
+    def test_ett_genomfort_initiativ_ar_avslutat_med_stegets_ar(self):
+        underlag = Kommununderlag(range(2019, 2022), spar={"initiativ": [GENOMFORT]})
+        self.assertIn(
+            "<h4>Avslutade <small>1</small></h4><ol><li>"
+            '<a href="kf/initiativ.html#sak-0">Motion</a><br>'
+            "<small>genomfört 2019</small>",
+            att_folja(underlag, "kf"),
+        )
+
     def test_ett_organ_utan_saker_far_ingen_ruta(self):
         underlag = Kommununderlag(range(2019, 2027), spar={"interpellationer": STEGEN})
         self.assertEqual(att_folja(underlag, "ks"), "")
@@ -67,7 +87,7 @@ class TestAttFolja(unittest.TestCase):
 
 class TestKungsbackasInterpellationer(unittest.TestCase):
     def test_varje_rad_star_pa_kallans_sida(self):
-        kommun = las(REPO / "kommuner" / "kungsbacka.toml")
-        fil = REPO / "interpellationer" / "kungsbacka.csv"
-        stegen = lasare(INTERPELLATIONER)(fil, kommun, REPO / "data" / "kungsbacka")
+        kommun = las(ROT / "kommuner" / "kungsbacka.toml")
+        fil = ROT / "interpellationer" / "kungsbacka.csv"
+        stegen = lasare(INTERPELLATIONER)(fil, kommun, ROT / "data" / "kungsbacka")
         self.assertTrue(stegen)

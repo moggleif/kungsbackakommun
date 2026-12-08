@@ -32,15 +32,13 @@ INTERPELLATIONER = Slag(
         "ikon länkar till sidan i protokollet som visar steget.</p>"
     ),
     metod=(
-        "<p>Stegen är lästa ur protokollen. Avsändaren står som partiet "
-        "källan skriver efter ledamotens namn, eller partilös där källan "
-        "skriver (-). Varje steg har en text som står på källans sida, och "
-        "bygget prövar det.</p>"
-        "<p>En interpellation som anmäldes under en punkt för flera nya "
-        "motioner och interpellationer har inget eget steg för anmälan. Ett "
-        "år utan ikon betyder att inget steg står i poolen det året, inte "
-        "att inget hände. Sidan visar vad som står var och värderar inte "
-        "svaren.</p>"
+        "<p>Stegen är lästa ur protokollen. Avsändaren är partiet som källan "
+        "anger vid anmälan, eller partilös där källan skriver (-). Varje steg "
+        "har en text som står på källans sida, och bygget prövar det.</p>"
+        "<p>En interpellation vars anmälan inte står i poolen har inget "
+        "steg för den och ingen avsändare. Ett år utan ikon betyder att inget "
+        "steg står i poolen det året, inte att inget hände. Sidan visar vad "
+        "som står var och värderar inte svaren.</p>"
     ),
     adr="0142-motioner-och-interpellationer-att-folja.md",
     varden={"anmald": (r".+", "en avsändare")},
