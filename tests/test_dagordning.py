@@ -67,7 +67,9 @@ class TestDagordning(unittest.TestCase):
         self.assertEqual(self.punkter[1].forslag, ())
 
     def test_en_punkt_i_loptext_har_varken_rubrik_eller_forslag(self):
-        self.assertEqual(self.punkter[3], Punkt(35, "", "2025-00785", None))
+        self.assertEqual(
+            self.punkter[3], Punkt(35, "", "2025-00785", None, "Beslutsärenden")
+        )
 
 
 AVSNITT = "\n".join(
@@ -84,18 +86,21 @@ AVSNITT = "\n".join(
         RAD.format("3.", "Budget", "2026-00003", ""),
         RAD.format("", "Interpellations- och<br>frågedebatt", "", ""),
         RAD.format("4.", "Svar på fråga", "2026-00004", ""),
+        "",
+        "5\\. Budget för 2026-00005 Förslag till beslut",
     ]
 )
 
 
 class TestAvsnitten(unittest.TestCase):
-    def test_rubrikerna_men_inte_pauserna_eller_justeringen(self):
+    def test_rubrikerna_ocksa_for_loptext_men_inte_pauserna_eller_justeringen(self):
         self.assertEqual(
             [p.avsnitt for p in dagordning(AVSNITT)],
             [
                 "",
                 "Beslutsärenden",
                 "Beslutsärenden",
+                "Interpellations- och frågedebatt",
                 "Interpellations- och frågedebatt",
             ],
         )

@@ -44,12 +44,17 @@ indelningen läsas utan att något om en kommun står i koden?
 ## Decision Outcome
 
 Valt: A, eftersom beslutets paragraf redan är punktens koppling till
-protokollet, så en paragraf hör till högst en punkt och länken går inte
-att missförstå. Avsnitten är kallelsens egna rader, så ingen lista behövs.
+protokollet. Nästan alltid hör en paragraf till en enda punkt; när den är
+beslutet för flera punkter (11 av drygt 2 400 paragrafer i Kungsbacka
+2026, som en paragraf för tre förhandsbesked) går det inte att säga vilken
+punkt den hör till, och då länkas den inte till någon. Avsnitten är
+kallelsens egna rader, så ingen lista behövs.
 
 * Bygget läser alla sammanträdens punkter först och ger varje paragraf som
   är en punkts beslut adressen `<organ>/<år>/<sammanträde>.html#punkt-N`,
-  med paragrafens protokoll och nummer som nyckel. Sedan skrivs sidorna.
+  med paragrafens protokoll och nummer som nyckel. En paragraf som är
+  beslutet för flera punkter får ingen adress. Bara punkterna sparas
+  mellan varven; mötets handlingar läses igen när dess sida skrivs.
 * En rad i historiken länkar till punkten när paragrafen har en sådan.
 * En hänvisning i förslaget med datum och paragraf länkar när en paragraf
   med samma datum och nummer finns i punktens historik: till punkten, och
@@ -58,7 +63,9 @@ att missförstå. Avsnitten är kallelsens egna rader, så ingen lista behövs.
   paragrafer räcker.
 * En rad i kallelsens tabell utan nummer, med text bara i ärendets cell
   och utan klockslag, är rubriken för punkterna efter den. Klockslaget
-  skiljer en paus ("Paus 14:40-14:50") från ett avsnitt.
+  skiljer en paus ("Paus 14:40-14:50") från ett avsnitt. En punkt hör till
+  avsnittet som börjat närmast före den, också en punkt som
+  konverteringen skrev som löptext.
 * Sidan får en översikt före punkterna, en rad per punkt under avsnitten,
   med beslutets paragraf.
 
@@ -67,8 +74,10 @@ att missförstå. Avsnitten är kallelsens egna rader, så ingen lista behövs.
 * Bra, eftersom ett ärende går att följa från fullmäktige bakåt genom
   styrelsen och arbetsutskottet till nämnden, punkt för punkt.
 * Bra, eftersom det gäller alla organ, inte bara fullmäktige.
-* Dåligt, eftersom bygget håller alla sammanträdens punkter i minnet på
-  en gång. För Kungsbacka 2026 är det några hundra sammanträden.
+* Dåligt, eftersom bygget läser varje sammanträdes handlingar två gånger
+  och håller alla punkter i minnet. Handlingarnas text hålls inte kvar.
+* Dåligt, eftersom en paragraf som är beslutet för flera punkter inte
+  länkar till någon av dem.
 * Dåligt, eftersom en hänvisning med fel datum eller nummer i källan inte
   får någon länk. Den står kvar som text.
 * Neutralt: länken går bakåt från fullmäktige. Framåt, från nämndens
@@ -77,16 +86,19 @@ att missförstå. Avsnitten är kallelsens egna rader, så ingen lista behövs.
 
 ### Confirmation
 
-`tests/test_dagordning.py` prövar avsnitten och pauserna,
-`tests/test_sammantradets_kopplingar.py` översikten, historikens länk till
-det andra sammanträdets punkt och förslagets hänvisning, med och utan
-paragraf i historiken.
+`tests/test_dagordning.py` prövar avsnitten, pauserna och en punkt i
+löptext, `tests/test_sammantradets_kopplingar.py` översikten, historikens
+länk till det andra sammanträdets punkt, förslagets hänvisning till en
+punkt, till ett protokoll och utan paragraf i historiken, och att en
+paragraf som är beslutet för flera punkter inte får någon adress. Den
+låsta bilden av webbplatsen (K78) visar den nya sidan.
 
 ## Pros and Cons of the Options
 
 ### A – Beslutets paragraf ger punktens adress
 
-* Bra, eftersom kopplingen redan finns (K54) och är entydig.
+* Bra, eftersom kopplingen redan finns (K54) och nästan alltid är
+  entydig; när den inte är det länkas den inte.
 * Bra, eftersom en paragraf utan punkt fortfarande länkar till protokollet.
 * Dåligt, eftersom alla punkter måste läsas innan första sidan skrivs.
 
@@ -118,7 +130,18 @@ delades i två: först sammanträdets sida (det här beslutet), sedan
 motionerna och interpellationerna på fullmäktiges sida. AI-agenten
 rekommenderade A, och projektägaren har en stående regel att arbetet går
 enligt rekommendationerna. Länken från ett kort på sidorna över tid
-tillbaka till punkten hör till den andra delen, där motionerna följs.
+tillbaka till punkten hör till den andra delen, där motionerna följs,
+liksom att punkter utan egen handling, som interpellationer och val,
+märks för vad de är. Förslaget länkar till den paragraf det hänvisar
+till; arbetsutskottets paragraf nås genom punktens historik.
+
+Granskningen (fas 6) fann att en paragraf kan vara beslutet för flera
+punkter, att en punkt i löptext först stod utan avsnitt, och att alla
+mötens handlingar hölls i minnet. Alla tre rättades före PR:en.
+
+Avsnittsrubriken och punktens rubrik är båda `<h3>`. Punktens kort ser
+likadant ut i alla organ, också utan avsnitt, och rubriknivåerna i kortet
+(`<h3>` och `<h4>`) delas med målkorten, så nivån lämnades som den var.
 
 Indelningen prövades mot Kungsbackas kallelser 2026: rubrikerna är
 "Beslutsärenden", "Information", "Övrigt", "Motioner – besvarande",

@@ -1,7 +1,13 @@
-"""Krav: K118 i docs/02-KRAV.md, ADR-0141. Kod: src/kommunhandlingar/webbplats/
-punktoversikt.py, punktlankar.py och sammantradesbygge.py."""
+"""Krav: K118 i docs/02-KRAV.md, ADR-0141.
+Kod: punktoversikt.py, punktlankar.py och sammantradesbygge.py i
+src/kommunhandlingar/webbplats/."""
+
+import unittest
 
 from kommunhandlingar.webbplats.bygg import bygg
+from kommunhandlingar.webbplats.dagordning import Punkt
+from kommunhandlingar.webbplats.sammantrade import Arende
+from kommunhandlingar.webbplats.sammantradesbygge import punktadresser
 from tests.test_dokumentindex import Index
 from tests.test_webbplats import REPO, TID, dokument
 
@@ -79,3 +85,29 @@ class TestKopplingarna(Index):
         bygg(self.rot, self.ut, REPO, TID)
         sidan = self.ut / "exempelby" / "fsn" / "2024" / "2024-05-02.html"
         self.assertIn("FSN 2024-03-01, § 9 Nämnden", sidan.read_text(encoding="utf-8"))
+
+    def test_en_hanvisning_utan_punkt_lankar_till_protokollet(self):
+        self.bygg()
+        (self.rot / "data/exempelby/fsn/2024/2024-03-01/kallelse.md").unlink()
+        bygg(self.rot, self.ut, REPO, TID)
+        sidan = self.ut / "exempelby" / "fsn" / "2024" / "2024-05-02.html"
+        self.assertIn(
+            '<a href="../../../exempelby/fsn/2024/2024-03-01/protokoll.html#sida-1">'
+            "2024-03-01, § 9</a>",
+            sidan.read_text(encoding="utf-8"),
+        )
+
+
+class TestPunktadresser(unittest.TestCase):
+    def test_en_paragraf_som_ar_beslut_for_flera_punkter_far_ingen_adress(self):
+        delad, egen = {"fil": "a.md", "paragraf": 3}, {"fil": "a.md", "paragraf": 4}
+        arenden = [arende(1, delad), arende(2, delad), arende(3, egen), arende(4, None)]
+        dokumenten = [{"organ": "ks", "adress": "ks/2026/2026-01-20/kallelse.md"}]
+        self.assertEqual(
+            punktadresser("exempelby", [(dokumenten, arenden)]),
+            {("a.md", 4): "exempelby/ks/2026/2026-01-20.html#punkt-3"},
+        )
+
+
+def arende(nummer: int, beslut: dict | None) -> Arende:
+    return Arende(Punkt(nummer, "", "", ()), "", None, (), beslut, [], [])

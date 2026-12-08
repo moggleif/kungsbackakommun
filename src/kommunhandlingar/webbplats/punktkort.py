@@ -4,7 +4,7 @@ Test: tests/test_sammantradessida.py.
 En punkt på dagordningen som ett kort: numret, diarienumret, rubriken,
 förslaget ur kallelsen, sammanfattningen ur tjänsteskrivelsen, handlingens
 sidor, beslutet i protokollet och historiken. Det som inte hittades sägs.
-Länkarna står i `punktlankar.py`.
+Länkarna till andra sammanträdens punkter står i `punktlankar.py`.
 """
 
 from html import escape

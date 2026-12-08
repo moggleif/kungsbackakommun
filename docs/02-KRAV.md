@@ -3111,7 +3111,8 @@ sammanträdenas sidor, och dagordningen stod utan kallelsens indelning.
   eller "Interpellations- och frågedebatt"
 - **När** sammanträdets sida byggs
 - **Så** står punkterna efter raden under den som rubrik, till nästa
-  sådan rad, och punkterna före den första står utan rubrik.
+  sådan rad, också en punkt som konverteringen skrev som löptext, och
+  punkterna före den första står utan rubrik.
 - **Givet** en sådan rad med ett klockslag, som "Paus 14:40-14:50" eller
   "Lunch Kl 11:35-12:05", eller en rad med text i förslagets cell, som
   "Val av justerare"
@@ -3126,6 +3127,10 @@ sammanträdenas sidor, och dagordningen stod utan kallelsens indelning.
   på ett annat sammanträdes sida
 - **När** sidan byggs
 - **Så** länkar raden i historiken också till den punkten.
+- **Givet** en paragraf som är beslutet för flera punkter på samma sida
+- **När** sidan byggs
+- **Så** länkar ingen historik eller hänvisning till någon av punkterna,
+  bara till paragrafen i protokollet.
 - **Givet** ett förslag i kallelsen som hänvisar till en paragraf med
   datum och nummer, som `KS 2026-08-25, § 188`, och en paragraf i punktens
   historik med det datumet och numret

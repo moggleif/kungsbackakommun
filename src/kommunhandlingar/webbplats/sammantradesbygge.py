@@ -7,6 +7,7 @@ handlingarna ur poolen.
 """
 
 import json
+from collections import Counter
 from pathlib import Path
 
 from kommunhandlingar import frontmatter
@@ -36,14 +37,18 @@ def underlag(
 
 
 # Alla punkter läses först, så att varje sida kan länka till punkterna på
-# de andra (K118).
+# de andra (K118). Bara punkterna sparas; mötets handlingar läses igen när
+# dess sida skrivs.
 def bygg(ut: Path, mall: Mall, underlag: Underlag) -> None:
-    motena = [motet(underlag, d) for d in sammantrade.moten(underlag)]
-    lasta = [(m, sammantrade.arenden(m, underlag)) for m in motena]
-    adresserna = punktadresser(lasta)
-    for mote, arenden in lasta:
-        html = sammantradessida(mall, mote, Punkterna(arenden, adresserna))
-        sidfil = ut / underlag.kommun.id / sammantrade.adress(mote.dokument)
+    lasta = [
+        (d, sammantrade.arenden(motet(underlag, d), underlag))
+        for d in sammantrade.moten(underlag)
+    ]
+    alla = punktadresser(underlag.kommun.id, lasta)
+    for dokumenten, arenden in lasta:
+        mote = motet(underlag, dokumenten)
+        html = sammantradessida(mall, mote, Punkterna(arenden, alla))
+        sidfil = ut / underlag.kommun.id / sammantrade.adress(dokumenten)
         sidfil.write_text(html, encoding="utf-8")
 
 
@@ -57,17 +62,21 @@ def motet(underlag: Underlag, dokumenten: list[dict]) -> Mote:
     )
 
 
-def punktadresser(lasta: list[tuple[Mote, list[Arende]]]) -> dict:
-    return {
-        nyckel(a.beslut): f"{sidans(m)}#punkt-{a.punkt.nummer}"
-        for m, arenden in lasta
+# En paragraf som är beslutet för flera punkter får ingen adress, eftersom
+# det inte går att säga vilken punkt den hör till.
+def punktadresser(kommun_id: str, lasta: list[tuple[list[dict], list[Arende]]]):
+    funna = [
+        (nyckel(a.beslut), f"{sidans(kommun_id, d)}#punkt-{a.punkt.nummer}")
+        for d, arenden in lasta
         for a in arenden
         if a.beslut
-    }
+    ]
+    antal = Counter(n for n, _ in funna)
+    return {n: adress for n, adress in funna if antal[n] == 1}
 
 
-def sidans(mote: Mote) -> str:
-    return adresser.i_kommunen(mote.kommun.id, sammantrade.adress(mote.dokument))
+def sidans(kommun_id: str, dokumenten: list[dict]) -> str:
+    return adresser.i_kommunen(kommun_id, sammantrade.adress(dokumenten))
 
 
 def forsta_text(katalog: Path, dokumenten: list[dict], typ: str) -> str:

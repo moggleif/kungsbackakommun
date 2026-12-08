@@ -184,11 +184,11 @@ def mote(kallelse: str, handlingar: str | None, sidor: dict) -> Mote:
 
 class TestDagordningen(unittest.TestCase):
     def test_utan_punkter_sags_det(self):
-        html = dagordningen([], Lankar("", "", {}), mote("ok", None, {}))
+        html = dagordningen([], Lankar("", "", {}, {}), mote("ok", None, {}))
         self.assertIn("Dagordningen gick inte att läsa ur kallelsen.", html)
 
     def test_en_kallelse_som_inte_hamtats_sags(self):
-        html = dagordningen([], Lankar("", "", {}), mote("ej-hamtad", None, {}))
+        html = dagordningen([], Lankar("", "", {}, {}), mote("ej-hamtad", None, {}))
         self.assertIn("Kallelsen gick inte att hämta, så dagordningen saknas.", html)
 
     def test_handlingarna_som_saknas_skiljs_fran_de_som_inte_lastes(self):
@@ -214,7 +214,9 @@ class TestDagordningen(unittest.TestCase):
 
     def test_en_punkt_utan_diarienummer_sags(self):
         punkt = Punkt(1, "Val av justerare", "", ())
-        kort = punktkort(Arende(punkt, "", None, (), None, [], []), Lankar("", "", {}))
+        kort = punktkort(
+            Arende(punkt, "", None, (), None, [], []), Lankar("", "", {}, {})
+        )
         self.assertNotIn("Dnr", kort)
         self.assertIn("inget diarienummer i kallelsen", kort)
         self.assertNotIn("Beslut", kort)

@@ -56,21 +56,25 @@ def dagordning(kallelse: str) -> list[Punkt]:
             rubrik(arende),
             diarienummer(beteckning),
             stycken(forslag),
-            next((a for start, a in rubriker if start < rad.start()), ""),
+            avsnittet(rubriker, rad.start()),
         )
-    for nummer, beteckning in LOPTEXT.findall(kallelse):
-        punkter.setdefault(int(nummer), Punkt(int(nummer), "", beteckning, None))
+    for rad in LOPTEXT.finditer(kallelse):
+        nummer, avsnitt = int(rad[1]), avsnittet(rubriker, rad.start())
+        punkter.setdefault(nummer, Punkt(nummer, "", rad[2], None, avsnitt))
     return [punkter[n] for n in sorted(punkter)]
 
 
-# Avsnitten med var de börjar, det sista först.
+# Avsnitten med var de börjar, i kallelsens ordning.
 def avsnitten(kallelse: str) -> list[tuple[int, str]]:
     rader = (
         (r.start(), fogat(r[1].split("<br>"))) for r in AVSNITTSRAD.finditer(kallelse)
     )
-    return [(start, text) for start, text in rader if not EFTER_RUBRIKEN.search(text)][
-        ::-1
-    ]
+    return [(start, text) for start, text in rader if not EFTER_RUBRIKEN.search(text)]
+
+
+# Avsnittet som börjat närmast före raden.
+def avsnittet(rubriker: list[tuple[int, str]], rad: int) -> str:
+    return next((text for start, text in reversed(rubriker) if start < rad), "")
 
 
 def rubrik(cell: str) -> str:

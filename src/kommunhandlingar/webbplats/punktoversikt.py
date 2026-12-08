@@ -1,4 +1,5 @@
-"""Krav: K118 i docs/02-KRAV.md, ADR-0141. Test: tests/test_sammantradessida.py.
+"""Krav: K118 i docs/02-KRAV.md, ADR-0141.
+Test: tests/test_sammantradets_kopplingar.py.
 
 Dagordningen i kallelsens avsnitt: först en översikt med en rad per
 punkt, som länkar till punkten och visar beslutets paragraf, och sedan

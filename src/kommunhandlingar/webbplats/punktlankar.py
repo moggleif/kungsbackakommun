@@ -1,15 +1,16 @@
-"""Krav: K54 och K118 i docs/02-KRAV.md, ADR-0078 och ADR-0141.
-Test: tests/test_sammantradessida.py.
+"""Krav: K118 i docs/02-KRAV.md, ADR-0141.
+Test: tests/test_sammantradets_kopplingar.py.
 
-Länkarna från en punkt: till handlingarna, till paragraferna i
-protokollen och till punkten på ett annat sammanträdes sida, där
-paragrafen är punktens beslut. Ett förslag som hänvisar till en paragraf
-med datum och nummer, `KS 2026-08-25, § 188`, länkar dit när paragrafen
-finns i punktens historik.
+Länkarna från en punkt till punkten på ett annat sammanträdes sida, där
+paragrafen är punktens beslut, och vad länkarna utgår från (`Lankar`).
+Länkarna till handlingarna och protokollen står i `punktkort.py`. Ett
+förslag som hänvisar till en paragraf med datum och nummer,
+`KS 2026-08-25, § 188`, länkar dit när paragrafen finns i punktens
+historik.
 """
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from html import escape
 
 # En paragraf i ett protokoll, `(fil, paragraf)`, som i paragrafindexet.
@@ -25,8 +26,8 @@ class Lankar:
     handlingar: str
     organnamn: dict[str, str]
     # Punkten på sitt sammanträdes sida, från webbplatsens rot, för varje
-    # paragraf som är en punkts beslut.
-    punkter: dict[Paragrafnyckel, str] = field(default_factory=dict)
+    # paragraf som är beslutet för en enda punkt.
+    adresser: dict[Paragrafnyckel, str]
 
 
 def nyckel(p: dict) -> Paragrafnyckel:
@@ -34,7 +35,7 @@ def nyckel(p: dict) -> Paragrafnyckel:
 
 
 def punktens(p: dict, lankar: Lankar) -> str:
-    adress = lankar.punkter.get(nyckel(p))
+    adress = lankar.adresser.get(nyckel(p))
     if not adress:
         return ""
     nummer = adress.rpartition("#punkt-")[2]
@@ -60,4 +61,4 @@ def hanvisad(traff: re.Match, historik: list[dict], lankar: Lankar) -> str:
     )
     if p is None:
         return ""
-    return lankar.rot + lankar.punkter.get(nyckel(p), p["sida"])
+    return lankar.rot + lankar.adresser.get(nyckel(p), p["sida"])
