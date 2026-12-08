@@ -1,10 +1,11 @@
-"""Krav: K10 och K92 i docs/02-KRAV.md, ADR-0013, ADR-0061 och ADR-0115.
-Test: tests/test_klient.py.
+"""Krav: K10, K92 och K116 i docs/02-KRAV.md, ADR-0013, ADR-0061, ADR-0115
+och ADR-0139. Test: tests/test_klient.py och tests/test_kakprov.py.
 
 Hämtar bara över https, håller intervallet per värd, följer robots.txt,
-följer inga omdirigeringar och försöker igen vid 429, 5xx, tidsgräns och
-svar som bryts av; för robots.txt också vid omdirigering och när värden
-inte går att nå.
+följer inga omdirigeringar utom en gång tillbaka till samma adress med
+kakan servern satte, och försöker igen vid 429, 5xx, tidsgräns och svar
+som bryts av; för robots.txt också vid omdirigering och när värden inte
+går att nå.
 """
 
 import time
@@ -18,7 +19,14 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from kommunhandlingar.fel import Hamtfel
 from kommunhandlingar.hamtning import robots
 from kommunhandlingar.hamtning.installningar import Installningar
-from kommunhandlingar.hamtning.svar import NyttForsok, http_fel, las_text, natfel, spara
+from kommunhandlingar.hamtning.svar import (
+    Kakprov,
+    NyttForsok,
+    http_fel,
+    las_text,
+    natfel,
+    spara,
+)
 
 FORSOK = 4
 FORSTA_VANTAN = 5
@@ -99,18 +107,27 @@ class Klient:
 
     def oppna(self, url: str, las: Callable):
         self.vanta_pa(vard(url))
-        fraga = Request(url, headers={"User-Agent": self.installningar.user_agent})
         try:
-            with self.oppnare.open(fraga, timeout=TIDSGRANS) as svar:
+            return self.las_svar(url, las, {})
+        except Kakprov as prov:
+            # Kakan gäller några sekunder, så provet följs utan väntan (ADR-0139).
+            return self.las_svar(url, las, {"Cookie": prov.kaka})
+        finally:
+            self.senast[vard(url)] = self.klocka()
+
+    def las_svar(self, url: str, las: Callable, extra: dict[str, str]):
+        rubriker = {"User-Agent": self.installningar.user_agent, **extra}
+        try:
+            with self.oppnare.open(
+                Request(url, headers=rubriker), timeout=TIDSGRANS
+            ) as svar:
                 return las(svar)
         except HTTPError as fel:
-            raise http_fel(fel) from fel
+            raise http_fel(fel, url) from fel
         except (URLError, ConnectionError, TimeoutError) as fel:
             raise natfel(fel) from fel
         except HTTPException as fel:
             raise NyttForsok("avbrutet-svar") from fel
-        finally:
-            self.senast[vard(url)] = self.klocka()
 
     def vanta_pa(self, varden: str) -> None:
         if varden in self.senast:

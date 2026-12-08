@@ -166,3 +166,4 @@ En ny ADR här tar numret efter det högsta i indexet och i tabellen.
 | 0136 | [Text som inte står rakt och ändrar tabellerna märker sidan osäker](0136-tecken-som-inte-star-rakt-i-en-tabell.md) | accepted |
 | 0137 | [En fil i ett samlingsmöte utan datum i filnamnet står i poolen som saknad, under mötets datum](0137-odaterade-filer-i-samlingsmoten-registreras-som-saknade.md) | accepted |
 | 0138 | [Kalibreringen mäter ett fryst urval och läser bara det som syns, och väg H bekräftar inte en siffra före ett snedstreck och en bokstav](0138-kalibreringen-mater-ett-fryst-urval.md) | accepted |
+| 0139 | [En omdirigering tillbaka till samma adress med en kaka följs en gång, direkt](0139-kakprovet-foljs-en-gang.md) | accepted |

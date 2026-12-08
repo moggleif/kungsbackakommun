@@ -782,6 +782,11 @@ standardbiblioteket.
   ger `anslutning`, och en sida som inte går att avkoda `teckenkodning`.
   Undantaget är `robots.txt`, där en omdirigering och `anslutning` också
   försöks igen, eftersom de har visat sig gå över (ADR-0061).
+- **Kakprovet**: en 307 tillbaka till samma adress som sätter en kaka
+  följs en gång, direkt och med kakan, eftersom kakan bara gäller några
+  sekunder. Det är kommunens bot-skydd som prövar om klienten tar emot
+  kakor. Ett andra prov följs inte, och kakan sparas inte (K116,
+  ADR-0139).
 
 ### Kandidatlistan
 

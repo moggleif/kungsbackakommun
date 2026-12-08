@@ -428,7 +428,8 @@ Luckorna räknas fram ur poolen när webbplatsen byggs och lagras inte
   utom på `robots.txt`
 - **När** det sker
 - **Så** görs inget nytt försök, omdirigeringen följs inte, och orsaken är
-  `http-` och statuskoden.
+  `http-` och statuskoden. Undantaget är en omdirigering tillbaka till
+  samma adress med en kaka (K116).
 - **Givet** en server som inte går att nå, utom när `robots.txt` hämtas,
   eller en sida i en teckenkodning som inte går att läsa
 - **När** något hämtas
@@ -3025,3 +3026,32 @@ den föll i en PR utan kodändring när nattkörningen lagt till dokument.
 - **När** arbetsflödet körs
 - **Så** mäts ett nytt urval ur poolen med det fasta fröet, så att nya
   sorters sidor prövas för sig.
+
+## K116 — En omdirigering tillbaka till samma adress med en kaka följs en gång
+
+Hur och varför står i
+[ADR-0139](decisions/0139-kakprovet-foljs-en-gang.md)
+och [Hämtningen](03-ARKITEKTUR.md#hämtningen).
+Issue [#550](https://github.com/moggleif/kungsbackakommun/issues/550).
+Kungsbacka kommuns webbplats svarar ibland en del av GitHubs maskiner med
+307 tillbaka till samma adress och en kaka som gäller i fem sekunder. Den
+som skickar kakan tillbaka får svaret. Klienten följde inga
+omdirigeringar, så upptäckten stoppades i 19 av 100 nattkörningar och 136
+dokument i en kalibrering gick inte att hämta.
+
+- **Givet** ett anrop, till `robots.txt` eller någon annan adress, som får
+  307 med en `Location` som är samma adress och minst en kaka i
+  `Set-Cookie`
+- **När** det sker
+- **Så** görs samma anrop igen direkt, utan att vänta intervallet, med
+  kakorna i `Cookie` och samma User-Agent, och svaret på det gäller.
+- **Givet** att det andra anropet också får en sådan 307
+- **När** det sker
+- **Så** följs den inte, och orsaken är `http-307` som förut (K10).
+- **Givet** en 307 till en annan adress, eller utan kaka
+- **När** det sker
+- **Så** följs den inte (K10).
+- **Givet** ett anrop efter ett följt prov
+- **När** det görs till samma värd
+- **Så** väntar det intervallet från det andra anropet. Kakan sparas inte
+  till nästa anrop.

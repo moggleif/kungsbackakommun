@@ -23,9 +23,11 @@ class Server(BaseHTTPRequestHandler):
 
     svar: dict[str, list] = {}
     anrop: list[tuple[str, str]] = []
+    kakor: list[str | None] = []
 
     def do_GET(self):
         Server.anrop.append((self.path, self.headers["User-Agent"]))
+        Server.kakor.append(self.headers["Cookie"])
         kod, rubriker, kropp = Server.svar[self.path].pop(0)
         if kod is None:
             self.close_connection = True
@@ -58,7 +60,7 @@ class MedServer(unittest.TestCase):
         cls.server.server_close()
 
     def setUp(self):
-        Server.anrop = []
+        Server.anrop, Server.kakor = [], []
         Server.svar = {"/robots.txt": [(404, {}, "")]}
         self.tid = 100.0
         self.vantat: list[float] = []
