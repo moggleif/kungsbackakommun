@@ -3253,3 +3253,17 @@ ingen avsändare, och frågorna till fullmäktige följdes inte alls.
   interpellationernas, och frågorna står i "Att följa" (K119) med
   `besvarad` som avslutande steg. En fråga som anmäls och besvaras vid
   samma sammanträde har båda stegen på samma sida.
+
+## K122 — Kalenderns rutor ryms i sin dag
+
+Hur står i [Kalendern](03-ARKITEKTUR.md#kalendern).
+Issue [#575](https://github.com/moggleif/kungsbackakommun/issues/575).
+Rutan har organets id med versaler (K22). Kungsbackas id är korta, men
+Region Hallands är upp till 25 tecken, och rutan lade sig då över dagen
+bredvid.
+
+- **Givet** ett sammanträde i ett organ vars id är längre än dagens cell
+  är bred
+- **När** månadsvyn visas, på bred skärm som i mobilen
+- **Så** ryms rutan i sin cell, och texten bryts inne i rutan i stället
+  för att gå över i dagen bredvid. Ett kort id står på en rad som förut.
