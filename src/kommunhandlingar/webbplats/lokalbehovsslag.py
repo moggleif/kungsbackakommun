@@ -32,7 +32,7 @@ LOKALBEHOV = Slag(
         ),
         "klar": (
             f'<path d="M3.5 14.5v-13h9l-2 3 2 3h-9" {DRAG}/>',
-            "klar enligt lokalplanen",
+            "ska vara klar enligt lokalplanen",
         ),
         "startbeslut": (
             '<path d="M4 2.5v11l9-5.5z" fill="currentColor"/>',

@@ -32,7 +32,7 @@ Plan 2027 Plan 2028
 51,3 62,2
 """
 BUN = f"bun,Ny förskola,2025,lokalplan,1412,1412 Idrottshall,{ANDRAS}#sida-1,\n"
-KLAR = 'bun,Ny förskola,2026,klar,"2027, 2028",Plan 2027 Plan 2028,{}#sida-1,\n'
+KLAR = 'bun,Ny förskola,2026,klar,"2027, 2028",Plan 2027 Plan 2028,{}#sida-1,ja\n'
 STEGEN = RADER + BUN + KLAR.format(LOKALPLAN)
 BUDGETRUBRIK = "post,planar,mnkr,kalla,tolkad\n"
 BUDGETRADER = (
@@ -156,13 +156,16 @@ class TestKlar(unittest.TestCase):
             "inte ett eller flera årtal",
             self.stoppas(rad.replace('"2027, 2028"', "snart")),
         )
+        self.assertIn(
+            "värdet '' för klar", self.stoppas(rad.replace('"2027, 2028"', ""))
+        )
 
     def test_tabellen_med_aret_per_budget(self):
         html = sidan()
         tabell = html.split('<table class="klar">')[1].split("</table>")[0]
-        self.assertIn('<th scope="col">2026</th>', tabell)
+        self.assertIn('<th scope="col">Budget 2026</th>', tabell)
         self.assertIn("Ny förskola <small>Barn- och ungdomsnämnden</small>", tabell)
-        self.assertIn(">2027, 2028</a>", tabell)
+        self.assertIn(">2027, 2028</a> <small>tolkad</small></td>", tabell)
         self.assertNotIn("Idrottshall", tabell)
         self.assertIn('class="fas klar"', html)
 

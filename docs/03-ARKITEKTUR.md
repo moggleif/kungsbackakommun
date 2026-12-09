@@ -2841,14 +2841,13 @@ och varje nämnds lokalbehovssida länkar hit. Menyn ändras inte.
   text med mellanrummen kvar. Att beloppet står i postens rad och
   planårets kolumn prövas inte. Samma post och planår får stå en gång per
   sammanträde.
-- **Året lokalen ska vara klar** (`webbplats/klartabell.py`, K120) står
-  under budgeten: en rad per behov med steget `klar` och en kolumn per
-  budget, varje år länkat till källans sida.
 - **Tabellen** (`webbplats/lokalbudgetsida.py`) står överst: en per post,
   med en rad per budget, den senaste först, och en kolumn per planår i
   alla poster. Ett belopp länkar till källans sida.
-- **Lokalplanens år för ett behov** står i lokalbehovsfilen som steget
-  `klar` ([Lokalbehov](#lokalbehov), ADR-0143).
+- **Året lokalen ska vara klar** (`webbplats/klartabell.py`, K120) står
+  under budgeten: en rad per behov med steget `klar` och en kolumn per
+  budget, varje år länkat till källans sida och märkt
+  när det är tolkat.
 
 ## Initiativärenden
 

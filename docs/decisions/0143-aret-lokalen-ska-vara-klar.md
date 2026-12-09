@@ -38,6 +38,8 @@ löpnummer i lokalbehovsfilen gick att hitta på sin sida.
   `klar` i lokalbehovsfilen
 * B – Konverteringen ger lokalplanens tabeller sina kolumner
 * C – En egen fil för lokalplanens rader
+* D – Året som värde på steget `lokalplan`
+* E – En egen kolumn för året i lokalbehovsfilen
 
 ## Decision Outcome
 
@@ -47,7 +49,9 @@ andra stegen, och inte väntar på en omkonvertering.
 * Steget `klar` har budgetens år, åren som värde (`2027`, eller
   `2026, 2029` när raden har markeringar flera år), löpnumrets rad som
   text och lokalplanens sida som källa. `tolkad` är densamma som för
-  stegets `lokalplan`, eftersom kopplingen till behovet är densamma.
+  stegets `lokalplan`, eftersom kopplingen till behovet är densamma, utom
+  när året inte står som ett kryss i tabellen: Björkris boende i budgeten
+  2024 står bara i texten om utblicksåret 2030 och har `tolkad` = `ja`.
 * Ett värde med flera delar åtskilda av komma prövas del för del mot
   källans sida (`spar.py`). Bygget prövar att året står på sidan, inte att
   krysset står i årets kolumn; sidans metod säger det.
@@ -93,6 +97,18 @@ mot poolen.
   behov i lokalbehovsfilen.
 * Dåligt, eftersom det är en ny fil, en ny kontroll och en ny koppling
   för samma sak som steget `lokalplan` redan har.
+
+### D – Året som värde på steget `lokalplan`
+
+* Bra, eftersom ingen ny fas behövs.
+* Dåligt, eftersom värdet på `lokalplan` redan är löpnumret, och ett steg
+  med två sakuppgifter kan inte prövas och visas var för sig.
+
+### E – En egen kolumn i lokalbehovsfilen
+
+* Bra, eftersom året står bredvid löpnumret.
+* Dåligt, eftersom alla spårfiler delar kolumnerna, och en kolumn för ett
+  enda steg i ett enda spår bryter det gemensamma formatet.
 
 ## More Information
 

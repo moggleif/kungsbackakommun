@@ -17,7 +17,9 @@ FAS = "klar"
 FORKLARING = (
     "<p>Året lokalen ska vara klar enligt lokalplanen i varje budget, behov "
     "för behov. Ett tomt fält betyder att behovet inte står med året i "
-    "poolens lokalplaner.</p>"
+    "poolens lokalplaner. Året är läst ur lokalplanens tabell, och bygget "
+    "prövar bara att det står på källans sida. <small>tolkad</small> betyder "
+    "att året inte står som ett kryss i tabellen utan är tolkat ur sidan.</p>"
 )
 
 
@@ -26,7 +28,7 @@ def klartabell(sakerna: list[Sak], kommun: Kommun) -> str:
     if not med:
         return ""
     aren = sorted({st.ar for s in med for st in s.steg if st.fas == FAS})
-    huvud = "".join(f'<th scope="col">{a}</th>' for a in aren)
+    huvud = "".join(f'<th scope="col">Budget {a}</th>' for a in aren)
     rader = "".join(rad(s, aren, kommun) for s in med)
     return (
         f'<h2 id="klar">När lokalerna ska vara klara</h2>{FORKLARING}'
@@ -49,7 +51,8 @@ def cell(steg: Steg | None, kommun: Kommun) -> str:
     if not steg:
         return "<td></td>"
     adress, text = kalla(steg.kalla, kommun)
+    tolkad = " <small>tolkad</small>" if steg.tolkad else ""
     return (
         f'<td><a href="{escape(adress)}" title="{escape(text)}">'
-        f"{escape(steg.varde)}</a></td>"
+        f"{escape(steg.varde)}</a>{tolkad}</td>"
     )
