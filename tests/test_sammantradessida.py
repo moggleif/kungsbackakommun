@@ -119,7 +119,8 @@ class TestSammantradessida(Index):
     def test_det_som_inte_hittades_sags(self):
         kort = self.punkt(2)
         self.assertIn("Inget förslag till beslut i kallelsen.", kort)
-        self.assertIn("ingen egen handling hittad för punkten", kort)
+        self.assertIn("ingen egen, som väntat för en punkt utan förslag", kort)
+        self.assertNotIn("ingen egen handling hittad", kort)
         self.assertIn("inga andra paragrafer med diarienumret i poolen", kort)
         self.assertIn("§ 5</a>: Nämnden noterar informationen.", kort)
 
@@ -127,6 +128,7 @@ class TestSammantradessida(Index):
         kort = self.punkt(3)
         self.assertIn("<h3>Budget för 2025</h3>", kort)
         self.assertIn("Förslaget gick inte att läsa ur kallelsen.", kort)
+        self.assertIn("ingen egen handling hittad för punkten", kort)
 
     def test_organets_sida_lankar_till_sammantradet(self):
         self.bygg()

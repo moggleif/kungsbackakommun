@@ -1,4 +1,4 @@
-"""Krav: K26, K36, K37, K39, K46, K47, K60 och K117 i docs/02-KRAV.md.
+"""Krav: K26, K36, K37, K39, K46, K47, K60, K117 och K121 i docs/02-KRAV.md.
 Test: tests/test_navigering.py, tests/test_arspann.py, tests/test_mal.py och
 tests/test_lokalbehov_kommunen.py.
 
@@ -45,8 +45,11 @@ class Sammanhang:
     mall: Mall
     kommun: Kommun
     underlag: Kommununderlag
+    # Punkten på sammanträdets sida, från kommunens katalog, för varje
+    # källa som är en punkts beslut (K121); finns när sidorna byggts.
+    punkter: dict[str, str] = field(default_factory=dict)
 
     # Bara detaljplanerna har projekt (K46).
     def vy(self, slag: Slag) -> Vy:
         projekt = self.underlag.projekt if slag == DETALJPLANER else {}
-        return Vy(slag, self.kommun, self.underlag.aren, projekt)
+        return Vy(slag, self.kommun, self.underlag.aren, projekt, self.punkter)

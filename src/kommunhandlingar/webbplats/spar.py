@@ -41,8 +41,8 @@ class Slag:
     siffra: str = ""
     # Fasen vars senaste år ger urvalet "I <rubrik> <år>".
     aktuell: str = ""
-    # Fasen vars värde, när det finns, säger vem som står bakom saken.
-    avsandare: str = ""
+    # Faserna vars värde, när det finns, säger vem som står bakom saken.
+    avsandare: tuple[str, ...] = ()
     # Fasen vars källa är själva saken, som kortet länkar till.
     planen: str = ""
     # Faserna som avslutar en sak, för organets ärenden att följa (K119).
@@ -112,7 +112,7 @@ def kallans_sida(steg: Steg, underlag: Underlag) -> str:
 def kontrollera_sidan(steg: Steg, slag: Slag, sidan: str) -> None:
     if provbar(steg.text) not in sidan:
         raise ValueError(f"texten står inte på {steg.kalla}")
-    avsandare = steg.fas == slag.avsandare
+    avsandare = steg.fas in slag.avsandare
     if not (star_pa(steg.varde, sidan) if avsandare else delar_pa(steg.varde, sidan)):
         raise ValueError(f"värdet står inte på {steg.kalla}")
 

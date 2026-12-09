@@ -1,4 +1,5 @@
-"""Krav: K54 och K118 i docs/02-KRAV.md, ADR-0078 och ADR-0141.
+"""Krav: K54, K118 och K121 i docs/02-KRAV.md, ADR-0078, ADR-0141 och
+ADR-0144.
 Test: tests/test_sammantradessida.py.
 
 Bygget av sammanträdenas sidor: kommunens paragrafer och kort per
@@ -8,11 +9,17 @@ handlingarna ur poolen.
 
 import json
 from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 
 from kommunhandlingar import frontmatter
-from kommunhandlingar.webbplats import sammantrade
-from kommunhandlingar.webbplats.kortkoppling import kortlankar, sidindex
+from kommunhandlingar.webbplats import adresser, sammantrade
+from kommunhandlingar.webbplats.kortkoppling import (
+    Spar,
+    kortlankar,
+    punkterna,
+    sidindex,
+)
 from kommunhandlingar.webbplats.mall import Mall
 from kommunhandlingar.webbplats.punktlankar import Paragrafnyckel, nyckel
 from kommunhandlingar.webbplats.punktsidor import sidor
@@ -33,17 +40,20 @@ def underlag(
     dokument, rader = lasta
     kommun = sammanhang.kommun
     paragraferna = [json.loads(rad) for rad in rader]
-    sparen = [(s, sammanhang.underlag.stegen(s.id)) for s in SLAGEN]
-    kort = kortlankar(kommun, sparen, sidindex(paragraferna))
+    kort = kortlankar(kommun, sparen(sammanhang), sidindex(paragraferna))
     return Underlag(
         kommun, katalog, dokument, paragraferna, per_nummer(paragraferna), kort
     )
 
 
+def sparen(sammanhang: Sammanhang) -> Spar:
+    return [(s, sammanhang.underlag.stegen(s.id)) for s in SLAGEN]
+
+
 # Alla punkter läses först, så att varje sida kan länka till punkterna på
 # de andra (K118). Bara punkterna sparas; mötets handlingar läses igen när
-# dess sida skrivs.
-def bygg(ut: Path, mall: Mall, underlag: Underlag) -> None:
+# dess sida skrivs. Punkternas adresser lämnas tillbaka.
+def bygg(ut: Path, mall: Mall, underlag: Underlag) -> dict[Paragrafnyckel, str]:
     lasta = [
         (d, sammantrade.arenden(motet(underlag, d), underlag))
         for d in sammantrade.moten(underlag)
@@ -54,6 +64,18 @@ def bygg(ut: Path, mall: Mall, underlag: Underlag) -> None:
         html = sammantradessida(mall, mote, Punkterna(arenden, alla))
         sidfil = ut / underlag.kommun.id / sammantrade.adress(dokumenten)
         sidfil.write_text(html, encoding="utf-8")
+    return alla
+
+
+# Sammanhanget med punkten, från kommunens katalog, för varje källa i
+# korten på sidorna över tid som är en punkts beslut (K121).
+def med_punkter(
+    sammanhang: Sammanhang, underlag: Underlag, alla: dict[Paragrafnyckel, str]
+) -> Sammanhang:
+    funna = punkterna(sparen(sammanhang), sidindex(underlag.paragrafer), alla)
+    rot = adresser.i_kommunen(underlag.kommun.id, "")
+    punkter = {kalla: adress.removeprefix(rot) for kalla, adress in funna.items()}
+    return replace(sammanhang, punkter=punkter)
 
 
 def motet(underlag: Underlag, dokumenten: list[dict]) -> Mote:

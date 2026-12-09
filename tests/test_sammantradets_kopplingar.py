@@ -1,6 +1,6 @@
-"""Krav: K118 i docs/02-KRAV.md, ADR-0141.
-Kod: punktoversikt.py, punktlankar.py och sammantradesbygge.py i
-src/kommunhandlingar/webbplats/."""
+"""Krav: K118 och K121 i docs/02-KRAV.md, ADR-0141 och ADR-0144.
+Kod: punktoversikt.py, punktlankar.py, sammantradesbygge.py, kortkoppling.py
+och sparkort.py i src/kommunhandlingar/webbplats/."""
 
 import unittest
 
@@ -34,6 +34,11 @@ Nämnden godkänner behovet.
 """
 TIDIGARE_KALLELSE = "\n".join([*HUVUD, RAD.format("7.", "Behovet", "2024-00012", "")])
 TIDIGARE = "<!-- sida 1 -->\n\n§ 9 Dnr FSN-2024-00012\nBehovet anmäls\n"
+SPAR = (
+    "organ,arende,ar,fas,varde,text,kalla,tolkad\n"
+    "fsn,Behovet,2024,beredning,,Behovet anmäls,"
+    "fsn/2024/2024-03-01/protokoll.md#sida-1,\n"
+)
 
 
 class TestKopplingarna(Index):
@@ -78,6 +83,17 @@ class TestKopplingarna(Index):
             '<blockquote>FSN <a href="../../../exempelby/fsn/2024/2024-03-01.html'
             '#punkt-7">2024-03-01, § 9</a> Nämnden godkänner behovet.</blockquote>',
             self.bygg(),
+        )
+
+    def test_kortets_steg_lankar_till_punkten_vars_beslut_det_ar(self):
+        (self.rot / "initiativ").mkdir()
+        (self.rot / "initiativ" / "exempelby.csv").write_text(SPAR, encoding="utf-8")
+        self.bygg()
+        sidan = self.ut / "exempelby" / "fsn" / "initiativ.html"
+        self.assertIn(
+            'sida 1</a>, <a href="../fsn/2024/2024-03-01.html#punkt-7">'
+            "punkt 7 på sammanträdets sida</a></li>",
+            sidan.read_text(encoding="utf-8"),
         )
 
     def test_en_hanvisning_utan_paragraf_i_historiken_star_som_text(self):

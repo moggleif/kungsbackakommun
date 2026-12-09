@@ -691,6 +691,29 @@ har fullmäktige 2019–2026, 89 interpellationer i 189 steg (lästa
   nya motioner, interpellationer och frågor" har bara stegen därefter.
 - **Före 2019** skrevs rubrikerna "Interpellation om …" (2013–2015) och
   utan avsändare; de står inte i filen.
+- **Avsändaren** står i varje paragrafs rubrik, också i svaret och
+  bordläggningen, och är därför värdet i varje steg (K121,
+  [ADR-0144](../decisions/0144-fragor-och-kortens-lank-till-punkten.md)).
+  16 interpellationer har bara steg efter anmälan och fick sin avsändare
+  därifrån.
+
+### Fullmäktiges frågor
+
+Frågefilen (K121,
+[ADR-0144](../decisions/0144-fragor-och-kortens-lank-till-punkten.md))
+har fullmäktige 2020–2026, 12 frågor i 21 steg (lästa 2026-12-09 ur
+poolens protokoll):
+
+- **Rubriken** är som interpellationernas: "Anmälan av fråga från
+  *ledamot* (*parti*) till *ordförande* om *ämne*", "Svar på fråga från …"
+  eller "Anmälan och svar på fråga från …". Ämnet efter "om" är frågans
+  namn och text i filen.
+- **Beslutet** vid anmälan är att frågan får ställas och besvaras, vid
+  samma eller nästa sammanträde. "Bordlägger" är `bordlagd` och
+  "förklarar frågedebatten för avslutad" är `besvarad`.
+- **Frågor som anmäldes** under punkten "Anmälan av eventuellt nya
+  motioner, interpellationer och frågor" har bara svaret. Allmänhetens
+  frågestund är ingen fråga från en ledamot och står inte med.
 
 ### Nämndernas initiativärenden
 
@@ -827,7 +850,7 @@ har Gymnasium & Arbetsmarknad, 2021–2026 (kontrollerat
   när beslutet överklagats; `genomfort` är riktlinjer som fullmäktige
   senare antar och demokratidagarna, som Kultur & Fritid rapporterar
   (en tolkad koppling).
-  Interpellationer och frågor står inte med. Poolen saknar det mesta av
+  Interpellationer och frågor står i egna filer. Poolen saknar det mesta av
   fullmäktiges protokoll 2015–2020, så motioner som besvarades då saknas.
 
 ### Nämndernas redovisningar

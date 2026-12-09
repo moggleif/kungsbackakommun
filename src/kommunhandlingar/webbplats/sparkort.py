@@ -1,7 +1,8 @@
-"""Krav: K36, K37, K38, K46, K60 och K117 i docs/02-KRAV.md, ADR-0057, ADR-0058,
-ADR-0059, ADR-0069, ADR-0086 och ADR-0140. Test: tests/test_lokalbehov.py,
-tests/test_initiativ.py, tests/test_arspann.py, tests/test_handlingsplaner.py,
-tests/test_projekt.py, tests/test_lokalbehov_kommunen.py.
+"""Krav: K36, K37, K38, K46, K60, K117 och K121 i docs/02-KRAV.md, ADR-0057,
+ADR-0058, ADR-0059, ADR-0069, ADR-0086, ADR-0140 och ADR-0144.
+Test: tests/test_lokalbehov.py, tests/test_initiativ.py, tests/test_arspann.py,
+tests/test_handlingsplaner.py, tests/test_projekt.py,
+tests/test_lokalbehov_kommunen.py, tests/test_sammantradets_kopplingar.py.
 
 Ett kort per sak, under tidslinjen, som målkorten: åren, vem som står
 bakom, det senaste steget, en länk till själva saken när den finns i
@@ -17,6 +18,7 @@ from html import escape
 from kommunhandlingar.konfiguration import Kommun
 from kommunhandlingar.webbplats import adresser
 from kommunhandlingar.webbplats.projekt import Projekt
+from kommunhandlingar.webbplats.punktlankar import stegets_punkt
 from kommunhandlingar.webbplats.spar import Slag, Steg
 from kommunhandlingar.webbplats.sparikon import ikon
 from kommunhandlingar.webbplats.sparsak import Sak, vem
@@ -30,6 +32,8 @@ class Vy:
     ar: range
     # Sakernas projekt på kommunens webbplats, per namn (K46).
     projekt: dict[str, Projekt] = field(default_factory=dict)
+    # Punkten på sammanträdets sida för en källa som är punktens beslut (K121).
+    punkter: dict[str, str] = field(default_factory=dict)
 
 
 def korten(vy: Vy, sakerna: list[Sak]) -> str:
@@ -121,10 +125,13 @@ def post(vy: Vy, steg: Steg) -> str:
     adress, text = kalla(steg.kalla, vy.kommun)
     varde = f" ({escape(steg.varde)})" if steg.varde else ""
     tolkad = " <small>tolkad</small>" if steg.tolkad else ""
+    punkt = vy.punkter.get(steg.kalla)
+    till = stegets_punkt(adresser.UR_ORGANETS_KATALOG + punkt) if punkt else ""
     return (
         f"<li>{ikon(vy.slag, steg, (adress, text))} <b>{steg.ar}</b> "
         f"{vy.slag.faser[steg.fas][1]}{varde}{tolkad}<br><q>{escape(steg.text)}</q>"
-        f'<br>Källa: <a href="{escape(adress)}">{escape(text)}</a></li>'
+        f'<br>Källa: <a href="{escape(adress)}">{escape(text)}</a>'
+        f"{till}</li>"
     )
 
 

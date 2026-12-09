@@ -3211,3 +3211,44 @@ ingen kolumn i poolens text.
   av komma, eller med ett år som inte står på källans sida
 - **När** webbplatsen byggs
 - **Så** stoppas bygget med filen, raden och felet.
+
+## K121 — Frågorna följs, och korten och punkterna hänger ihop
+
+Hur och varför står i
+[ADR-0144](decisions/0144-fragor-och-kortens-lank-till-punkten.md),
+[Interpellationer](03-ARKITEKTUR.md#interpellationer),
+[Frågor](03-ARKITEKTUR.md#frågor) och
+[Sammanträdets sida](03-ARKITEKTUR.md#sammanträdets-sida).
+Issue [#568](https://github.com/moggleif/kungsbackakommun/issues/568).
+Efter K118 och K119 gick det att gå från en punkt till korten, men inte
+tillbaka. Punkter som val och anmälningar sades sakna en handling som de
+aldrig väntades ha. Interpellationer vars anmälan inte stod i poolen fick
+ingen avsändare, och frågorna till fullmäktige följdes inte alls.
+
+- **Givet** ett steg på ett kort på sidorna över tid, vars källa är en
+  sida i ett protokoll som bara en paragraf täcker, och paragrafen är
+  beslutet för en punkt på ett sammanträdes sida
+- **När** webbplatsen byggs
+- **Så** länkar steget, efter källan, också till punkten. Täcker flera
+  paragrafer sidan länkas ingen punkt, eftersom det inte går att säga
+  vilken av dem steget gäller.
+- **Givet** en punkt utan egen handling och utan förslag till beslut i
+  kallelsen, som ett val, en anmälan eller information
+- **När** sammanträdets sida byggs
+- **Så** står att punkten inte har någon egen handling, som väntat för en
+  punkt utan förslag. "Ingen egen handling hittad" står bara där punkten
+  har ett förslag, eller där förslaget inte gick att läsa.
+- **Givet** ett steg för en interpellation
+- **När** webbplatsen byggs
+- **Så** har varje steg, inte bara anmälan, partiet som källan anger vid
+  steget som avsändare, och bygget stoppas när det saknas eller inte
+  står på källans sida. En interpellation utan anmälan i poolen får då
+  sin avsändare ur svaret eller bordläggningen.
+- **Givet** en kommun med en fil `fragor/<kommun>.csv`, där varje rad är
+  ett steg för en fråga: `anmald`, `bordlagd` eller `besvarad`, med
+  partiet som avsändare och en sida i ett protokoll som källa
+- **När** webbplatsen byggs
+- **Så** får varje organ med rader en sida "Frågor" som
+  interpellationernas, och frågorna står i "Att följa" (K119) med
+  `besvarad` som avslutande steg. En fråga som anmäls och besvaras vid
+  samma sammanträde har båda stegen på samma sida.
