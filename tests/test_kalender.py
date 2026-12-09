@@ -1,6 +1,7 @@
-"""Krav: K22 i docs/02-KRAV.md, ADR-0032. Kod: src/kommunhandlingar/webbplats/
-kalenderfarger.py, kalendervyer.py och kalendersida.py. Filen prövas i
-tests/test_kalenderfil.py och kvalitetsavsnittet i tests/test_kalenderkvalitet.py."""
+"""Krav: K22 och K122 i docs/02-KRAV.md, ADR-0032. Kod:
+src/kommunhandlingar/webbplats/kalenderfarger.py, kalendervyer.py,
+kalendersida.py och kalender.css. Filen prövas i tests/test_kalenderfil.py
+och kvalitetsavsnittet i tests/test_kalenderkvalitet.py."""
 
 import re
 import shutil
@@ -10,6 +11,7 @@ from pathlib import Path
 
 from kommunhandlingar.fel import Datafel
 from kommunhandlingar.webbplats.bygg import bygg
+from kommunhandlingar.webbplats.inbaddning import las
 from kommunhandlingar.webbplats.kalenderfarger import farger
 from kommunhandlingar.webbplats.kalendersida import kalendersida
 from kommunhandlingar.webbplats.mall import Mall
@@ -129,3 +131,12 @@ class TestBygg(unittest.TestCase):
         ut = self.bygg(med_kalender=False)
         self.assertFalse((ut / "exempelby" / "kalender.html").exists())
         self.assertNotIn("kalender.html", (ut / "exempelby.html").read_text())
+
+
+class TestRutan(unittest.TestCase):
+    """K122: ett långt organ-id lägger sig inte över dagen bredvid."""
+
+    def test_rutan_ryms_i_cellen_och_bryts_inne_i_rutan(self):
+        ruta = las("kalender.css").split(".ruta {")[1].split("}")[0]
+        self.assertIn("max-width: 100%; box-sizing: border-box;", ruta)
+        self.assertIn("overflow-wrap: anywhere", ruta)
