@@ -1297,7 +1297,8 @@ och [Lokalbehov](03-ARKITEKTUR.md#lokalbehov).
 
 - **Givet** en kommun med en lokalbehovsfil, där varje rad är ett steg
   ett av ett organs lokalbehov tar – i nämndens lokalbehov, prioriterat,
-  i kommunbudgetens lokalplan, startbeslut, på gång eller utfört – med
+  i kommunbudgetens lokalplan, året lokalplanen säger att lokalen ska vara
+  klar (K120), startbeslut, på gång eller utfört – med
   år, en text och en sida i ett dokument i poolen som källa
 - **När** webbplatsen byggs
 - **Så** har varje organ med rader en sida om sina lokalbehov, länkad
@@ -3180,3 +3181,33 @@ att läsa hela sidan. Interpellationerna fanns inte alls.
 - **Givet** ett organ utan sådana rader
 - **När** organets sida byggs
 - **Så** har den ingen ruta "Att följa".
+
+## K120 — Året lokalen ska vara klar enligt lokalplanen, behov för behov
+
+Hur och varför står i
+[ADR-0143](decisions/0143-aret-lokalen-ska-vara-klar.md)
+och [Lokalbehov](03-ARKITEKTUR.md#lokalbehov).
+Issue [#565](https://github.com/moggleif/kungsbackakommun/issues/565).
+Kommunbudgetens lokalplan markerar för varje löpnummer det år lokalen ska
+vara klar att tas i bruk, i en kolumn per år. Det är kommunens
+prioritering i tid, och den flyttas mellan budgetarna. Markeringen har
+ingen kolumn i poolens text.
+
+- **Givet** ett behov som står i en budgets lokalplan med en markering i
+  ett eller flera års kolumner
+- **När** lokalbehovsfilen skrivs
+- **Så** har behovet steget `klar` det året budgeten kom, med åren som
+  värde, löpnumrets rad som text och lokalplanens sida som källa.
+- **Givet** ett steg `klar`
+- **När** webbplatsen byggs
+- **Så** står det med en egen form i tidslinjen och på kortet på nämndens
+  sida och på sidan för hela kommunen, och varje år i värdet ska stå på
+  källans sida.
+- **Givet** sidan för hela kommunen och behov med steget `klar`
+- **När** den visas
+- **Så** finns en tabell med en rad per sådant behov och en kolumn per
+  budget, där varje år länkar till källans sida.
+- **Givet** ett steg `klar` utan värde, med något annat än årtal åtskilda
+  av komma, eller med ett år som inte står på källans sida
+- **När** webbplatsen byggs
+- **Så** stoppas bygget med filen, raden och felet.

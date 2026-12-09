@@ -2768,15 +2768,17 @@ En kommun med en fil `lokalbehov/<kommun>.csv` får en sida
   | `organ`  | Organet som äger behovet, med id ur kommunfilen.                |
   | `behov`  | Behovets namn på sidan, detsamma i alla steg.                   |
   | `ar`     | Året beslutet eller rapporten kom: för en budget beslutsåret, inte budgetåret. |
-  | `fas`    | `lokalbehov`, `prioritet`, `lokalplan`, `startbeslut`, `pagar` eller `utfort`. |
-  | `varde`  | Prioriteten (en siffra eller källans ord, krävs), lokalplanens löpnummer (krävs), eller tomt eller ett kort värde. Står på källans sidor. |
+  | `fas`    | `lokalbehov`, `prioritet`, `lokalplan`, `klar`, `startbeslut`, `pagar` eller `utfort`. |
+  | `varde`  | Prioriteten (en siffra eller källans ord, krävs), lokalplanens löpnummer (krävs), åren lokalen ska vara klar enligt lokalplanen (krävs, `2027` eller `2026, 2029`), eller tomt eller ett kort värde. Står på källans sidor; ett värde med flera delar åtskilda av komma prövas del för del. |
   | `text`   | Källans ord, ordagrant, som visar steget.                       |
   | `kalla`  | Sidan i poolen, `<organ>/<år>/<datum>/<namn>.md#sida-N` eller `#sida-N-M`, ur vilket organs dokument som helst. |
   | `tolkad` | Tomt, eller `ja` när kopplingen till behovet är agentens bedömning. |
 
 - **Källorna** läses av AI-agenten. Nämndens lokalbehov och prioriteringar
   står i nämndens protokoll och handlingar, lokalplanen i
-  kommunfullmäktiges budget, startbeslutet i kommunstyrelsens protokoll och
+  kommunfullmäktiges budget, året lokalen ska vara klar i samma tabell
+  (K120, ADR-0143: kolumnen läses ur PDF:en, eftersom markeringen saknar
+  kolumn i poolens text), startbeslutet i kommunstyrelsens protokoll och
   att något är på gång eller utfört i nämndens egna rapporter eller
   servicenämndens redovisning. Var de finns i en kommun står i
   `docs/kallor/<kommun>.md`.
@@ -2839,13 +2841,14 @@ och varje nämnds lokalbehovssida länkar hit. Menyn ändras inte.
   text med mellanrummen kvar. Att beloppet står i postens rad och
   planårets kolumn prövas inte. Samma post och planår får stå en gång per
   sammanträde.
+- **Året lokalen ska vara klar** (`webbplats/klartabell.py`, K120) står
+  under budgeten: en rad per behov med steget `klar` och en kolumn per
+  budget, varje år länkat till källans sida.
 - **Tabellen** (`webbplats/lokalbudgetsida.py`) står överst: en per post,
   med en rad per budget, den senaste först, och en kolumn per planår i
   alla poster. Ett belopp länkar till källans sida.
-- **Lokalplanens planår för ett behov** finns inte med. Kryssen i
-  lokalplanens tabell står efter texten utan kolumn i konverteringen, så
-  året går inte att läsa ut
-  ([#565](https://github.com/moggleif/kungsbackakommun/issues/565)).
+- **Lokalplanens år för ett behov** står i lokalbehovsfilen som steget
+  `klar` ([Lokalbehov](#lokalbehov), ADR-0143).
 
 ## Initiativärenden
 

@@ -107,7 +107,7 @@ En ny ADR här tar numret efter det högsta i indexet och i tabellen.
 | 0054 | [Webbplatsen visar avvikelserna i källan ur de öppna issuen, hämtade när den byggs](0054-avvikelserna-pa-webbplatsen-ur-issuen.md) | accepted |
 | 0055 | [Ett dokument som granskats för hand märks med datumet i `granskad` och konverteras inte om, och två OCR-fel rättas i konverteringen](0055-granskade-dokument-konverteras-inte-om.md) | accepted |
 | 0056 | [Kommunfullmäktiges mål står på en egen målsida, med fokusområdena under sina mål och färgen i källan som bedömning](0056-kommunfullmaktiges-mal-med-fokusomraden-och-farg.md) | accepted |
-| 0057 | [Lokalbehoven följs steg för steg ur alla organs dokument, i en CSV per kommun, och visas som målsidan](0057-lokalbehoven-foljs-steg-for-steg-ur-alla-organs-dokument.md) | accepted (0086 ger alla sidor kommunens år, 0140 samlar dem för hela kommunen) |
+| 0057 | [Lokalbehoven följs steg för steg ur alla organs dokument, i en CSV per kommun, och visas som målsidan](0057-lokalbehoven-foljs-steg-for-steg-ur-alla-organs-dokument.md) | accepted (0086 ger alla sidor kommunens år, 0140 samlar dem för hela kommunen, 0143 lägger till året lokalen ska vara klar) |
 | 0058 | [Initiativärendena följs steg för steg som lokalbehoven, med samma kod och avsändaren som värde](0058-initiativarenden-foljs-som-lokalbehoven.md) | accepted |
 | 0059 | [Handlingsplanerna följs steg för steg som initiativärendena, med en länk till själva planen](0059-handlingsplanerna-foljs-som-initiativen.md) | accepted |
 | 0060 | [Kommunens sida blir en översikt över organen och deras sidor, organets sidor får flikar och statusen en egen sida](0060-navigeringen-med-oversikt-och-flikar.md) | accepted |
@@ -170,3 +170,4 @@ En ny ADR här tar numret efter det högsta i indexet och i tabellen.
 | 0140 | [Lokalbehoven för hela kommunen står på en egen sida, med budgeten för nya lokaler ur en egen fil](0140-lokalbehoven-for-hela-kommunen.md) | accepted |
 | 0141 | [Sammanträdenas sidor länkas till varandra genom beslutens paragrafer, och dagordningen följer kallelsens avsnitt](0141-sammantradenas-sidor-lankas-till-varandra.md) | accepted |
 | 0142 | [Interpellationerna följs som ett eget spår, och organets sida visar det som är nytt, pågår och är avslutat](0142-motioner-och-interpellationer-att-folja.md) | accepted |
+| 0143 | [Året lokalen ska vara klar läses ur lokalplanens PDF och blir ett eget steg i lokalbehoven](0143-aret-lokalen-ska-vara-klar.md) | accepted |
