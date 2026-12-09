@@ -3292,3 +3292,29 @@ hand ([ADR-0146](https://github.com/moggleif/regionhalland/pull/102)).
   sammanträde som redan har en rad
 - **När** webbplatsen byggs
 - **Så** stoppas bygget med filen, raden och vad som är fel.
+
+## K124 — Inspelningens textning lagras som text
+
+Hur står i [Textningarna](03-ARKITEKTUR.md#textningarna).
+Issue [#579](https://github.com/moggleif/kungsbackakommun/issues/579).
+Region Hallands inspelning av regionfullmäktige 2026-04-29 har en svensk
+textning hos plattformen, och textning är text som poolen kan lagra
+(ADR-0001).
+
+- **Givet** en rad i `inspelningar/<kommun>.csv` med en textning
+- **När** `python -m kommunhandlingar.textning <kommunfil>` körs
+- **Så** hämtas textningen artigt och skrivs som Markdown i
+  `textningar/<kommun>/<organ>/<år>/<datum>.md`, med front matter som
+  säger varifrån den kom, och en replik per stycke med tiden i
+  inspelningen. Personuppgifter maskas som i poolen (K17).
+
+- **Givet** en textning med samma adress och sha256 som filen redan har
+- **När** kommandot körs igen
+- **Så** skrivs filen inte om. En ny adress eller ett nytt innehåll
+  skriver om den.
+
+- **Givet** en textning som inte är WebVTT, en adress som inte går att
+  hämta, eller en kommun utan inspelningsfil
+- **När** kommandot körs
+- **Så** stoppas det med "Stoppad: " och vad som är fel, och ingen fil
+  skrivs för den raden.
