@@ -3237,8 +3237,8 @@ kallelse, handlingar och protokoll och ur kommunens paragrafer
   blir ingen punkts början. Punkten
   slutar sidan före nästa punkts början. En punkt utan en sådan sida har
   ingen handling. Har den inte heller något förslag i kallelsens tabell,
-  som ett val, en anmälan eller information, säger kortet att ingen
-  handling väntas (K121); annars att ingen hittades. Har sammanträdet flera handlingar delas den första,
+  säger kortet att punkter utan förslag, som val, anmälningar och
+  information, ofta inte har någon (K121); annars att ingen hittades. Har sammanträdet flera handlingar delas den första,
   den utan namn. Har det inga handlingar i poolen, som flera äldre
   sammanträden, eller gick de inte att hämta eller läsa, säger sidan
   det i stället för hur många som hittades. En kallelse som inte gick
@@ -3261,8 +3261,9 @@ kallelse, handlingar och protokoll och ur kommunens paragrafer
 - **Tillbaka från korten** (K121): ett steg vars källa bara en paragraf
   täcker, när paragrafen är beslutet för en enda punkt, länkar efter
   källan till punkten (`kortkoppling.punkterna`). Adresserna räknas när
-  sammanträdenas sidor byggts och följer med kommunens sammanhang
-  (`Sammanhang.punkter`) till sidorna över tid, som byggs efter.
+  sammanträdenas sidor byggts, och `sammantradesbygge.med_punkter` lägger
+  dem i kommunens sammanhang (`Sammanhang.punkter`), från kommunens
+  katalog, till sidorna över tid, som byggs efter.
 
 - **Avsnitten** (K118, [ADR-0141](decisions/0141-sammantradenas-sidor-lankas-till-varandra.md)):
   en rad i kallelsens tabell utan nummer, med text bara i ärendets cell

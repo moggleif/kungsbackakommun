@@ -1,6 +1,6 @@
 """Krav: K26, K36, K37, K39, K46, K47, K60, K117 och K121 i docs/02-KRAV.md.
 Test: tests/test_navigering.py, tests/test_arspann.py, tests/test_mal.py och
-tests/test_lokalbehov_kommunen.py.
+tests/test_lokalbehov_kommunen.py och tests/test_sammantradets_kopplingar.py.
 
 En kommuns sammanhang för sidorna: mallen för sidans ram, kommunen och
 kommunens inlästa underlag. Underlaget är det som de sidor som visar mål,

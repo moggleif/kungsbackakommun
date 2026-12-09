@@ -119,7 +119,7 @@ class TestSammantradessida(Index):
     def test_det_som_inte_hittades_sags(self):
         kort = self.punkt(2)
         self.assertIn("Inget förslag till beslut i kallelsen.", kort)
-        self.assertIn("ingen egen, som väntat för en punkt utan förslag", kort)
+        self.assertIn("ingen egen i handlingarna. Punkter utan förslag", kort)
         self.assertNotIn("ingen egen handling hittad", kort)
         self.assertIn("inga andra paragrafer med diarienumret i poolen", kort)
         self.assertIn("§ 5</a>: Nämnden noterar informationen.", kort)

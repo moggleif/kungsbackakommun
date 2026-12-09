@@ -87,12 +87,13 @@ def handling(arende: Arende, lankar: Lankar) -> str:
 
 
 # En punkt utan förslag till beslut i kallelsen, som ett val, en anmälan
-# eller information, väntas inte ha en egen handling (K121).
+# eller information, har ofta ingen egen handling (K121). Det sägs, men
+# inte att den saknas, eftersom en del sådana punkter har en.
 def utan_handling(forslag: tuple[str, ...] | None) -> str:
     if forslag == ():
         return (
-            "<p>Handlingen: ingen egen, som väntat för en punkt utan förslag, "
-            "som ett val, en anmälan eller information.</p>"
+            "<p>Handlingen: ingen egen i handlingarna. Punkter utan förslag, "
+            "som val, anmälningar och information, har ofta ingen.</p>"
         )
     return "<p>Handlingen: ingen egen handling hittad för punkten.</p>"
 

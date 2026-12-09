@@ -3153,8 +3153,8 @@ att läsa hela sidan. Interpellationerna fanns inte alls.
 
 - **Givet** en kommun med en fil `interpellationer/<kommun>.csv`, där
   varje rad är ett steg för en interpellation: `anmald` med partiet som
-  avsändare, `bordlagd`, `besvarad` eller `avskriven`, med en sida i ett
-  protokoll som källa
+  avsändare, `bordlagd`, `besvarad` eller `avskriven` (sedan K121 med
+  avsändaren i varje steg), med en sida i ett protokoll som källa
 - **När** webbplatsen byggs
 - **Så** får varje organ med rader en sida "Interpellationer" som
   initiativärendenas (K37), och bygget stoppas med raden när texten eller
@@ -3235,9 +3235,10 @@ ingen avsändare, och frågorna till fullmäktige följdes inte alls.
 - **Givet** en punkt utan egen handling och utan förslag till beslut i
   kallelsen, som ett val, en anmälan eller information
 - **När** sammanträdets sida byggs
-- **Så** står att punkten inte har någon egen handling, som väntat för en
-  punkt utan förslag. "Ingen egen handling hittad" står bara där punkten
-  har ett förslag, eller där förslaget inte gick att läsa.
+- **Så** står att punkten inte har någon egen handling i handlingarna,
+  och att punkter utan förslag ofta inte har det. "Ingen egen handling
+  hittad" står bara där punkten har ett förslag, eller där förslaget
+  inte gick att läsa.
 - **Givet** ett steg för en interpellation
 - **När** webbplatsen byggs
 - **Så** har varje steg, inte bara anmälan, partiet som källan anger vid

@@ -5,10 +5,13 @@ anmäls, genom debatten som bordläggs, till svaret. Faserna och avsändaren
 är interpellationernas, utom att en fråga inte avskrivs.
 """
 
-from kommunhandlingar.webbplats.interpellationsslag import AVSANDARE, FASERNA
+from kommunhandlingar.webbplats import interpellationsslag
 from kommunhandlingar.webbplats.spar import Slag
 
-FAS = {fas: FASERNA[fas] for fas in ("anmald", "bordlagd", "besvarad")}
+AVSANDARE = interpellationsslag.AVSANDARE
+FASERNA = {
+    fas: interpellationsslag.FASERNA[fas] for fas in ("anmald", "bordlagd", "besvarad")
+}
 
 FRAGOR = Slag(
     id="fragor",
@@ -17,7 +20,7 @@ FRAGOR = Slag(
     sak="Fråga",
     saker="Frågorna",
     antal="frågor",
-    faser=FAS,
+    faser=FASERNA,
     inledning=(
         "<p>Frågor till fullmäktige år för år: vem som ställde dem, när de "
         "anmäldes, om debatten bordlades och när de besvarades. Varje ikon "
@@ -34,7 +37,7 @@ FRAGOR = Slag(
         "svaren.</p>"
     ),
     adr="0144-fragor-och-kortens-lank-till-punkten.md",
-    varden=dict.fromkeys(FAS, AVSANDARE),
-    avsandare=tuple(FAS),
+    varden=dict.fromkeys(FASERNA, AVSANDARE),
+    avsandare=tuple(FASERNA),
     avslutande=("besvarad",),
 )

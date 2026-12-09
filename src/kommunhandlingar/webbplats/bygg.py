@@ -73,8 +73,8 @@ def bygg_kommun(bygge: Bygge, katalog: Path, kommun: Kommun) -> list[dict]:
         adresser.status(kommun.id), sidor.statussida(bygge.mall, kommun, dokument)
     )
     bygg_oversikten(bygge, kommun, dokument)
-    med_punkter = sammantradesbygge.med_punkter(sammanhang, underlag, alla)
-    bygg_organen(bygge, med_punkter, dokument)
+    sidornas = sammantradesbygge.med_punkter(sammanhang, underlag, alla)
+    bygg_organen(bygge, sidornas, dokument)
     return kommunens_sokgrupper(kommun, underlag.paragrafer, dokument)
 
 

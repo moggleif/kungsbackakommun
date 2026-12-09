@@ -1,6 +1,6 @@
 """Krav: K54, K118 och K121 i docs/02-KRAV.md, ADR-0078, ADR-0141 och
 ADR-0144.
-Test: tests/test_sammantradessida.py.
+Test: tests/test_sammantradessida.py och tests/test_sammantradets_kopplingar.py.
 
 Bygget av sammanträdenas sidor: kommunens paragrafer och kort per
 diarienummer, och för varje sammanträde med en sida kallelsen och

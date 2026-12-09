@@ -52,8 +52,9 @@ hållet, och den bara länkar när paragrafen är entydig.
   sidorna över tid, som byggs efter. Steget får efter källan länken
   "punkt N på sammanträdets sida".
 * En punkt utan handling och utan förslag i kallelsens tabell säger att
-  ingen handling väntas. Förslaget är det kallelsen själv säger, så
-  ingen lista över rubrikord behövs.
+  den inte har någon egen handling, och att punkter utan förslag ofta
+  inte har det. Förslaget är det kallelsen själv säger, så ingen lista
+  över rubrikord behövs.
 * Slagets `avsandare` blir en följd av faser. Interpellationerna har
   avsändaren i alla faser, och varje rad i filen fick partiet ur sin
   paragraf, som bygget prövar.
@@ -66,6 +67,10 @@ hållet, och den bara länkar när paragrafen är entydig.
   fullmäktige, styrelsen och nämnden, och tillbaka.
 * Bra, eftersom "ingen egen handling hittad" nu bara står där en
   handling borde ha funnits, och därför är värd att titta på.
+* Dåligt, eftersom en punkt utan förslag kan ha en handling som inte
+  hittades: 2026 hade 32 svar på interpellationer och frågor utan förslag
+  en handling och 2 inte. Kortet säger därför bara att sådana punkter
+  ofta saknar en, inte att den inte väntas.
 * Dåligt, eftersom ett steg på en sida där två paragrafer börjar inte
   länkar, fast det ofta är den första. I Kungsbackas spår gäller det 24
   av 3 300 steg med en paragraf i protokollet.
@@ -116,7 +121,15 @@ räkna punkter utan diarienummer. Listan är en kommuns ord och glömmer
 nya rubriker, och nästan alla punkter har ett diarienummer. Att
 kallelsen inte har något förslag säger däremot själva källan. I
 Kungsbackas fullmäktige 2026 hade 126 punkter varken förslag eller
-handling; 3 hade förslag men ingen handling.
+handling; 3 hade förslag men ingen handling. Granskningen (fas 6) visade
+att den första texten, "som väntat", var fel för ett svar på en
+interpellation vars motsvarigheter vid samma sammanträde hade en
+handling, så texten säger nu bara vad källan visar.
+
+Granskningen påpekade också att ett svar har två partier på sidan,
+ledamotens och ordförandens, så kontrollen av avsändaren i ett svar
+släpper igenom fel av dem. Den prövar att partiet står på sidan, inte
+vems det är, som för de andra spåren.
 
 För avsändaren övervägdes att bara skriva den där anmälan saknas, och
 att låta koden läsa partiet ur svarets text. Det första ger en fil där

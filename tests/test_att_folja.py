@@ -5,14 +5,19 @@ src/kommunhandlingar/webbplats/."""
 import unittest
 from pathlib import Path
 
+from kommunhandlingar.fel import Datafel
 from kommunhandlingar.konfiguration import las
 from kommunhandlingar.webbplats.att_folja import att_folja
 from kommunhandlingar.webbplats.fragorslag import FRAGOR
 from kommunhandlingar.webbplats.interpellationsslag import INTERPELLATIONER
 from kommunhandlingar.webbplats.sammanhang import Kommununderlag
 from kommunhandlingar.webbplats.spar import Steg, lasare
+from tests.poolfall import dokumenten, tillfallig_pool
+from tests.test_webbplats import exempelby
 
 ROT = Path(__file__).resolve().parent.parent
+RUBRIK = "organ,interpellation,ar,fas,varde,text,kalla,tolkad\n"
+SVAR = "fsn/2026/2026-03-03/protokoll.md"
 
 
 def steg(namn: str, fas: str, datum: str, varde: str = "") -> Steg:
@@ -23,9 +28,9 @@ def steg(namn: str, fas: str, datum: str, varde: str = "") -> Steg:
 STEGEN = [
     steg("Ny fråga", "anmald", "2026-11-03", "S"),
     steg("Bordlagd fråga", "anmald", "2026-05-05", "MP"),
-    steg("Bordlagd fråga", "bordlagd", "2026-06-09"),
-    *[steg(f"Svar {n}", "besvarad", f"2025-0{n}-01") for n in range(1, 8)],
-    steg("Avskriven fråga", "avskriven", "2026-04-14"),
+    steg("Bordlagd fråga", "bordlagd", "2026-06-09", "MP"),
+    *[steg(f"Svar {n}", "besvarad", f"2025-0{n}-01", "C") for n in range(1, 8)],
+    steg("Avskriven fråga", "avskriven", "2026-04-14", "L"),
     steg("Gammal fråga", "anmald", "2019-08-13", "V"),
     steg("Svar utan anmälan", "besvarad", "2026-03-03", "KB"),
 ]
@@ -69,13 +74,18 @@ class TestAttFolja(unittest.TestCase):
         )
 
     def test_fragorna_har_en_egen_del_med_bara_svaret_som_avslutar(self):
-        fragor = [steg("Fråga", "anmald", "2026-03-03", "S")]
-        fragor += [steg("Besvarad", "besvarad", "2026-04-14", "MP")]
+        fragor = [
+            steg("Ny", "anmald", "2026-03-03", "S"),
+            steg("Bordlagd", "bordlagd", "2026-04-14", "MP"),
+            steg("Besvarad", "anmald", "2026-03-03", "KD"),
+            steg("Besvarad", "besvarad", "2026-04-14", "KD"),
+        ]
         underlag = Kommununderlag(range(2019, 2027), spar={"fragor": fragor})
-        html = att_folja(underlag, "kf")
-        self.assertIn('<h3><a href="kf/fragor.html">Frågor</a></h3>', html)
-        self.assertIn("<h4>Nya <small>1</small>", html)
-        self.assertEqual(FRAGOR.avslutande, ("besvarad",))
+        self.html = att_folja(underlag, "kf")
+        self.assertIn('<h3><a href="kf/fragor.html">Frågor</a></h3>', self.html)
+        self.assertIn("Ny</a>", self.kolumn("Nya"))
+        self.assertIn("Bordlagd</a>", self.kolumn("Pågående"))
+        self.assertIn("Besvarad</a>", self.kolumn("Avslutade"))
 
     def test_bara_de_senaste_avslutade_star_i_listan(self):
         avslutade = self.kolumn("Avslutade")
@@ -102,6 +112,18 @@ class TestAttFolja(unittest.TestCase):
         self.assertEqual(att_folja(underlag, "ks"), "")
 
 
+class TestAvsandaren(unittest.TestCase):
+    def test_ett_svar_utan_avsandare_stoppar_bygget(self):
+        rader = f"fsn,Parker,2026,besvarad,,om parker,{SVAR}#sida-1,\n"
+        texter = dokumenten({SVAR: "<!-- sida 1 -->\n\nSvar (S) om parker\n"}, "[ok]")
+        with (
+            tillfallig_pool(RUBRIK, rader, texter) as (fil, data),
+            self.assertRaises(Datafel) as fel,
+        ):
+            lasare(INTERPELLATIONER)(fil, exempelby(), data)
+        self.assertIn("en avsändare", str(fel.exception))
+
+
 class TestKungsbackasInterpellationer(unittest.TestCase):
     def test_varje_rad_star_pa_kallans_sida(self):
         kommun = las(ROT / "kommuner" / "kungsbacka.toml")
@@ -115,4 +137,4 @@ class TestKungsbackasFragor(unittest.TestCase):
         kommun = las(ROT / "kommuner" / "kungsbacka.toml")
         fil = ROT / "fragor" / "kungsbacka.csv"
         stegen = lasare(FRAGOR)(fil, kommun, ROT / "data" / "kungsbacka")
-        self.assertTrue(all(s.varde for s in stegen))
+        self.assertTrue(stegen)
