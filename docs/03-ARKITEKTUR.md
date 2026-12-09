@@ -2514,8 +2514,8 @@ En kommun med en fil `kalender/<kommun>.csv` får sidan
   månader utan sammanträden, med en ruta per sammanträde på sin dag, och en lista med en
   rad per sammanträde: datum, organ och tid. Rutan har organets id med
   versaler och tiden, och platsen som `title`. Rutan är aldrig bredare än
-  sin cell, och ett id som inte ryms bryts inne i rutan (K122,
-  `kalender.css`). Ett osäkert sammanträde har ett
+  sin cell, i månadsvyn som i listan, och ett id som inte ryms bryts inne
+  i rutan (K122, `kalender.css`). Ett osäkert sammanträde har ett
   frågetecken i rutan och i listan ordet "osäkert", som länkar till
   tabellen över de osäkra och har skälet som `title`. Ett sammanträde med en
   egen sida ([Sammanträdets sida](#sammanträdets-sida), K56) har rutan

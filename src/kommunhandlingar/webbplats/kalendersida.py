@@ -1,4 +1,4 @@
-"""Krav: K22, K32, K49, K51 och K58 i docs/02-KRAV.md, ADR-0032, ADR-0053,
+"""Krav: K22, K32, K49, K51, K58 och K122 i docs/02-KRAV.md, ADR-0032, ADR-0053,
 ADR-0072, ADR-0074 och ADR-0084. Test: tests/test_kalender.py,
 tests/test_kalenderkvalitet.py, tests/test_gruppmoten.py, tests/test_tema.py
 och tests/test_navigering.py.
