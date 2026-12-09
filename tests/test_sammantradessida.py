@@ -147,6 +147,24 @@ class TestSammantradessida(Index):
         self.assertEqual(kalendern.count('href="fsn/2024/2024-05-02.html"'), 2)
         self.assertNotIn('href="fsn/2024/2024-03-01.html"', kalendern)
 
+    def test_inspelningen_efter_dokumenten(self):
+        (self.rot / "inspelningar").mkdir()
+        rad = (
+            "fsn,2024-05-02,youtube,https://www.youtube.com/watch?v=a,,,https://e.se\n"
+        )
+        rubrik = "organ,datum,plattform,adress,langd,textning,kalla\n"
+        (self.rot / "inspelningar" / "exempelby.csv").write_text(rubrik + rad)
+        html = self.bygg()
+        self.assertIn('href="https://www.youtube.com/watch?v=a">Inspelningen', html)
+        self.assertLess(html.index("<h2>Inspelningen"), html.index("Dagordningen"))
+        self.assertIn("raw/main/inspelningar/exempelby.csv", self.llms_text())
+
+    def test_utan_inspelning_inget_avsnitt(self):
+        self.assertNotIn("<h2>Inspelningen", self.bygg())
+
+    def llms_text(self) -> str:
+        return (self.ut / "llms.txt").read_text(encoding="utf-8")
+
     def test_utan_kallelse_ingen_sida(self):
         self.spara("protokoll.md", dokument(text=PROTOKOLL))
         bygg(self.rot, self.ut, REPO, TID)

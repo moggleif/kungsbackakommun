@@ -1,4 +1,5 @@
-"""Krav: K54 i docs/02-KRAV.md, ADR-0078. Test: tests/test_sammantradessida.py.
+"""Krav: K54 och K123 i docs/02-KRAV.md, ADR-0078 och ADR-0147.
+Test: tests/test_sammantradessida.py.
 
 Ett sammanträde punkt för punkt: dagordningen ur kallelsen och, för varje
 punkt, diarienumret, handlingens sidor, sammanfattningen, beslutet och
@@ -8,7 +9,7 @@ med kallelsens, och annars kallelsens.
 """
 
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path, PurePosixPath
 
@@ -17,6 +18,7 @@ from kommunhandlingar.kandidat import TYPORDNING
 from kommunhandlingar.konfiguration import Kommun
 from kommunhandlingar.webbplats import adresser
 from kommunhandlingar.webbplats.dagordning import Punkt, dagordning
+from kommunhandlingar.webbplats.inspelningar import Inspelning
 from kommunhandlingar.webbplats.kortkoppling import Kortlank
 from kommunhandlingar.webbplats.punktsidor import (
     ar_punktens,
@@ -37,6 +39,8 @@ class Underlag:
     paragrafer: list[dict]
     per_nummer: dict[str, list[dict]]
     kort: dict[str, list[Kortlank]]
+    # Inspelningarna per organ och datum.
+    inspelningar: dict[tuple[str, str], Inspelning] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -48,6 +52,7 @@ class Mote:
     handlingar: dict[int, str]
     # Sammanträdets egna paragrafer, ur kommunens.
     egna: list[dict]
+    inspelning: Inspelning | None = None
 
     @cached_property
     def punkter(self) -> list[Punkt]:
@@ -67,14 +72,6 @@ class Arende:
     beslut: dict | None
     historik: list[dict]
     kort: list[Kortlank]
-
-
-def per_nummer(paragrafer: list[dict]) -> dict[str, list[dict]]:
-    index = defaultdict(list)
-    for p in paragrafer:
-        for nummer in p["diarienummer"]:
-            index[nummer].append(p)
-    return index
 
 
 def moten(underlag: Underlag) -> list[list[dict]]:

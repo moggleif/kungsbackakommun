@@ -1,8 +1,9 @@
-"""Krav: K54 och K118 i docs/02-KRAV.md, ADR-0078 och ADR-0141.
-Test: tests/test_sammantradessida.py.
+"""Krav: K54, K118 och K123 i docs/02-KRAV.md, ADR-0078, ADR-0141 och
+ADR-0147. Test: tests/test_sammantradessida.py.
 
-Sammanträdets sida: en rad per dokument från sammanträdet och sedan
-dagordningen, med en översikt och en punkt i taget i kallelsens avsnitt
+Sammanträdets sida: en rad per dokument från sammanträdet, inspelningen
+när det finns en (`inspelningsavsnitt.py`) och sedan dagordningen, med en
+översikt och en punkt i taget i kallelsens avsnitt
 (`punktoversikt.py`, `punktkort.py`). Sidan ligger bredvid sammanträdets
 katalog. Stilen är målkortens (`mal.css`) och `mote.css`.
 """
@@ -13,6 +14,7 @@ from html import escape
 from kommunhandlingar import frontmatter
 from kommunhandlingar.webbplats import adresser
 from kommunhandlingar.webbplats.inbaddning import stil
+from kommunhandlingar.webbplats.inspelningsavsnitt import avsnitt
 from kommunhandlingar.webbplats.luckor import motesnamn
 from kommunhandlingar.webbplats.mall import Mall, sida, stig
 from kommunhandlingar.webbplats.meny import oversiktsnamn
@@ -35,13 +37,13 @@ def sammantradessida(mall: Mall, mote: Mote, punkter: Punkterna) -> str:
     kommun, forsta = mote.kommun, mote.dokument[0]
     sidans = sidans_adress(kommun.id, mote.dokument)
     lankar = lankarna(mote, sidans, punkter)
-    arenden = punkter.arenden
     innehall = (
         stig(vagen(mall, mote, lankar))
         + stil("mal.css", "mote.css")
         + "<h2>Sammanträdets dokument</h2>"
         + dokumentlista(kommun.id, mote.dokument, lankar.rot)
-        + dagordningen(arenden, lankar, mote)
+        + avsnitt(mote.inspelning)
+        + dagordningen(punkter.arenden, lankar, mote)
     )
     organ = lankar.organnamn[forsta["organ"]]
     rubrik = f"{organ} {motesnamn(forsta['datum'], forsta['lopnr'])}"

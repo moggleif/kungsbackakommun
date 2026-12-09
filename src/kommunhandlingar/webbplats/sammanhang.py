@@ -1,4 +1,4 @@
-"""Krav: K26, K36, K37, K39, K46, K47, K60, K117 och K121 i docs/02-KRAV.md.
+"""Krav: K26, K36, K37, K39, K46, K47, K60, K117, K121 och K123 i docs/02-KRAV.md.
 Test: tests/test_navigering.py, tests/test_arspann.py, tests/test_mal.py och
 tests/test_lokalbehov_kommunen.py och tests/test_sammantradets_kopplingar.py.
 
@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 
 from kommunhandlingar.konfiguration import Kommun
 from kommunhandlingar.webbplats.detaljplansslag import DETALJPLANER
+from kommunhandlingar.webbplats.inspelningar import Inspelning
 from kommunhandlingar.webbplats.lokalbudget import Budgetpost
 from kommunhandlingar.webbplats.mal import Mal
 from kommunhandlingar.webbplats.mall import Mall
@@ -32,6 +33,8 @@ class Kommununderlag:
     projekt: dict[str, Projekt] = field(default_factory=dict)
     # Budgeten för nya lokaler (K117).
     lokalbudget: list[Budgetpost] = field(default_factory=list)
+    # Sammanträdenas inspelningar (K123).
+    inspelningar: list[Inspelning] = field(default_factory=list)
     # Katalogerna där kommunen har en fil skriven för hand, som "mal" (K47);
     # kalendern står i mallen, som menyn läser.
     filer: frozenset[str] = frozenset()

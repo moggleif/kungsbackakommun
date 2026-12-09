@@ -1,4 +1,4 @@
-"""Krav: K14, K22, K26, K36, K37, K46, K58, K60 och K117 i docs/02-KRAV.md.
+"""Krav: K14, K22, K26, K36, K37, K46, K58, K60, K117 och K123 i docs/02-KRAV.md.
 Test: tests/test_webbplats.py, tests/test_projekt.py, tests/test_kalender.py,
 tests/test_mal.py, tests/test_uppfoljningar.py, tests/test_lokalbehov.py,
 tests/test_initiativ.py och tests/test_lokalbehov_kommunen.py.
@@ -19,6 +19,7 @@ from kommunhandlingar import konfiguration
 from kommunhandlingar.fel import Datafel
 from kommunhandlingar.konfiguration import Kommun
 from kommunhandlingar.webbplats import (
+    inspelningar,
     kalender,
     lokalbudget,
     mal,
@@ -71,6 +72,7 @@ def las(
     lasta = {"mal": filer.las("mal", mal.las)}
     lasta["uppfoljningar"] = filer.las("uppfoljningar", uppfoljningar.las)
     lasta["lokalbudget"] = filer.las("lokalbudget", lokalbudget.las)
+    lasta["inspelningar"] = filer.las("inspelningar", inspelningar.las)
     lasta |= {s.id: filer.las(s.id, spar.lasare(s)) for s in SLAGEN}
     lasta["projekt"] = las_projekten(filer, lasta[DETALJPLANER.id])
     aren = {k.id: [*poolens_ar(rot / "data" / k.id), byggd.year] for k in kommuner}
@@ -92,9 +94,10 @@ def kommunens_underlag(
     malen, uppfoljda = egna.get("mal", []), egna.get("uppfoljningar", [])
     rader = [*malen, *uppfoljda, *(s for stegen in spar.values() for s in stegen)]
     projekten, budgeten = egna.get("projekt", {}), egna.get("lokalbudget", [])
+    inspelade = egna.get("inspelningar", [])
     aren = arspann([*ar, *(r.ar for r in rader)])
     return Kommununderlag(
-        aren, malen, uppfoljda, spar, projekten, budgeten, frozenset(egna)
+        aren, malen, uppfoljda, spar, projekten, budgeten, inspelade, frozenset(egna)
     )
 
 
