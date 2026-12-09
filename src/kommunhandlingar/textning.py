@@ -45,8 +45,7 @@ def skriv(k: Korning, i: Inspelning) -> Path | None:
     sokvag = k.rot / "textningar" / k.kommun.id / i.organ / i.datum[:4]
     sokvag /= f"{i.datum}.md"
     text = k.lasare.text(i.textning)
-    sha256 = hashlib.sha256(text.encode()).hexdigest()
-    if sokvag.exists() and samma(sokvag, i.textning, sha256):
+    if sokvag.exists() and samma(sokvag, i.textning, summa(text)):
         return None
     try:
         dokumentet = dokument(k, i, text)
@@ -78,17 +77,22 @@ def falt(k: Korning, i: Inspelning, text: str) -> dict:
         "datum": i.datum,
         "inspelning": i.adress,
         "kalla_url": i.textning,
-        "sha256": hashlib.sha256(text.encode()).hexdigest(),
+        "sha256": summa(text),
         "bytes": len(text.encode()),
         "hamtad": k.tid().isoformat(timespec="seconds"),
         "pipeline": f"kommunhandlingar {version('kommunhandlingar')}",
     }
 
 
+# Klienten ger texten avkodad, så summan och storleken är textens som UTF-8.
+def summa(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
 def stycke(r: vtt.Replik) -> str:
     timmar, resten = divmod(r.start, 3600)
     tid = f"{timmar:02}:{resten // 60:02}:{resten % 60:02}"
-    return f"\n**{tid}** {markdown.i_raden(r.text)}\n"
+    return f"\n**{tid}** {markdown.i_raden(r.text)}".rstrip() + "\n"
 
 
 def main(kommunfil: Path) -> list[Path]:

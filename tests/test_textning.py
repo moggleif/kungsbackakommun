@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from kommunhandlingar import frontmatter, textning, vtt
-from kommunhandlingar.fel import Datafel
+from kommunhandlingar.fel import Datafel, Hamtfel
 from kommunhandlingar.textning import Korning
 from kommunhandlingar.vtt import Replik
 from tests.poolfall import skriv
@@ -59,6 +59,10 @@ class TestWebVTT(unittest.TestCase):
     def test_flera_rader_blir_en_replik_och_crlf_tals(self):
         text = "WEBVTT\r\n\r\n00:01.000 --> 00:02.000\r\nEtt\r\ntvå\r\n"
         self.assertEqual(vtt.repliker(text), [Replik(1, "Ett två")])
+
+    def test_en_bom_forst_tas_bort(self):
+        text = "\ufeffWEBVTT\n\n00:01.000 --> 00:02.000\nEtt\n"
+        self.assertEqual(vtt.repliker(text), [Replik(1, "Ett")])
 
     def test_annat_an_webvtt_stoppas(self):
         with self.assertRaisesRegex(ValueError, "WEBVTT"):
@@ -120,4 +124,18 @@ class TestTextningen(unittest.TestCase):
     def test_annat_an_webvtt_stoppar_med_adressen(self):
         with self.assertRaisesRegex(Datafel, f"{TEXTNING}: .*WEBVTT"):
             self.kor("<html>")
+        self.assertFalse((self.rot / FIL).exists())
+
+    def test_en_tom_replik_far_bara_tiden(self):
+        self.kor("WEBVTT\n\n00:01.000 --> 00:02.000\n")
+        text = (self.rot / FIL).read_text(encoding="utf-8")
+        self.assertTrue(text.endswith("\n**00:00:01**\n"))
+
+    def test_en_adress_som_inte_gar_att_hamta_stoppar(self):
+        class Trasig:
+            def text(self, url: str) -> str:
+                raise Hamtfel("http-404", url)
+
+        with self.assertRaisesRegex(Hamtfel, "http-404"):
+            textning.skriv_alla(Korning(self.rot, exempelby(), Trasig(), lambda: TID))
         self.assertFalse((self.rot / FIL).exists())

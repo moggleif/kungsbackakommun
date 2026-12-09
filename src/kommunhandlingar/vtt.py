@@ -1,8 +1,8 @@
 """Krav: K124 i docs/02-KRAV.md, ADR-0148. Test: tests/test_textning.py.
 
 En textning i WebVTT läses som repliker: när repliken börjar i inspelningen
-och vad som sägs. Ett block utan tidsrad, som huvudet eller en anteckning,
-är ingen replik.
+och vad som sägs. En BOM först tas bort. Ett block utan tidsrad, som
+huvudet eller en anteckning, är ingen replik.
 """
 
 from dataclasses import dataclass
@@ -18,6 +18,7 @@ class Replik:
 
 
 def repliker(vtt: str) -> list[Replik]:
+    vtt = vtt.removeprefix("\ufeff")
     if not vtt.startswith("WEBVTT"):
         raise ValueError("textningen börjar inte med WEBVTT")
     block = vtt.replace("\r\n", "\n").split("\n\n")

@@ -119,8 +119,10 @@ Skriv aldrig om ett annat dokuments fakta – länka till dem.
   `data/` återger källan och är också undantaget; där maskas bara
   identifierare (ADR-0022). Det gäller också versionsloggen i
   `versioner/<kommun>.csv`, som citerar dokumentens front matter
-  (ADR-0077), och låsfilen `package-lock.json`, som återger
-  npm-paketens egen metadata (ADR-0117).
+  (ADR-0077), låsfilen `package-lock.json`, som återger
+  npm-paketens egen metadata (ADR-0117), och inspelningarnas textning
+  under `textningar/<kommun>/`, som återger vad som sägs och maskas som `data/`
+  (ADR-0148).
 
 ## Arbetsflöde
 

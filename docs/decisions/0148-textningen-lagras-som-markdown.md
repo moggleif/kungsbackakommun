@@ -27,6 +27,7 @@ maskas den (ADR-0022), hur upptäcks en ny version, och ger tidpunkterna
 * **Personuppgifter maskas** som i poolen (ADR-0022): det som sägs i
   talarstolen kan innehålla ett nummer eller en adress.
 * **Artig hämtning**: samma klient, robots.txt och intervall som poolen.
+* **Inga personnamn** i repot, utom där det återger källan.
 * **Ingen kod för säkerhets skull**: en textning i dag, några om året.
 * **Hellre märka än gissa**.
 
@@ -54,6 +55,13 @@ känna till en ny sorts dokument.
 * En ny version upptäcks när raden läses om för hand: Mediaflows adress
   slutar med textningens löpnummer, och spelarens `subtitles` ger den
   nya adressen. Att läsa den varje natt hör till adaptern (#581).
+* Namn står kvar, som i poolen: textningen återger källan, och det är
+  där ordföranden ger ordet. AGENTS.md undantar därför `textningar/`
+  från regeln om personnamn, som den undantar `data/` (ADR-0022),
+  versionsloggen (ADR-0077) och låsfilen (ADR-0117).
+* `sha256` och `bytes` räknas på texten som klienten avkodat, åter som
+  UTF-8, eftersom klienten ger text. För Mediaflows textning, UTF-8 utan
+  BOM, är de källans.
 * Ärendenas starttider läses inte ur textningen: den har inga kapitel,
   och att läsa "punkt 5" ur det som sägs vore att gissa.
 
