@@ -1,8 +1,8 @@
-"""Krav: K22, K26, K28, K36–K38 och K46 i docs/02-KRAV.md.
+"""Krav: K22, K26, K28, K36–K38, K46 och K123 i docs/02-KRAV.md.
 Test: tests/test_radfilerna.py.
 
 Läser en av webbplatsens radfiler – målen, spåren, uppföljningarna,
-kalendern och projekten – och stoppar bygget med filen och raden när
+kalendern, projekten och inspelningarna – och stoppar bygget med filen och raden när
 rubrikraden eller en rad inte går ihop. Filens egen funktion tolkar en
 rad och kastar ValueError med vad som är fel; kontrollerna som flera
 filer gör står här.
@@ -11,6 +11,7 @@ filer gör står här.
 import csv
 import re
 from collections.abc import Callable, Hashable
+from datetime import date
 from pathlib import Path
 
 from kommunhandlingar.fel import Datafel
@@ -59,6 +60,15 @@ def organen(kommun: Kommun) -> set[str]:
 def i_kommunfilen(organ: str, kommunens: set[str]) -> None:
     if organ not in kommunens:
         raise ValueError(f"organet {organ!r} står inte i kommunfilen")
+
+
+def datum(text: str) -> date:
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        raise ValueError(f"datumet {text!r} är inte ÅÅÅÅ-MM-DD")
+    try:
+        return date.fromisoformat(text)
+    except ValueError:
+        raise ValueError(f"datumet {text!r} finns inte") from None
 
 
 def ar(text: str) -> int:

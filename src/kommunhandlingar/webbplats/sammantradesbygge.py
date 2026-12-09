@@ -1,5 +1,5 @@
-"""Krav: K54, K118 och K121 i docs/02-KRAV.md, ADR-0078, ADR-0141 och
-ADR-0144.
+"""Krav: K54, K118, K121 och K123 i docs/02-KRAV.md, ADR-0078, ADR-0141,
+ADR-0144 och ADR-0147.
 Test: tests/test_sammantradessida.py och tests/test_sammantradets_kopplingar.py.
 
 Bygget av sammanträdenas sidor: kommunens paragrafer och kort per
@@ -8,12 +8,13 @@ handlingarna ur poolen.
 """
 
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import replace
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from kommunhandlingar import frontmatter
 from kommunhandlingar.webbplats import adresser, sammantrade
+from kommunhandlingar.webbplats.inspelningar import Inspelning
 from kommunhandlingar.webbplats.kortkoppling import (
     Spar,
     kortlankar,
@@ -24,7 +25,7 @@ from kommunhandlingar.webbplats.mall import Mall
 from kommunhandlingar.webbplats.punktlankar import Paragrafnyckel, nyckel
 from kommunhandlingar.webbplats.punktsidor import sidor
 from kommunhandlingar.webbplats.sammanhang import Sammanhang
-from kommunhandlingar.webbplats.sammantrade import Arende, Mote, Underlag, per_nummer
+from kommunhandlingar.webbplats.sammantrade import Arende, Mote, Underlag
 from kommunhandlingar.webbplats.sammantradessida import (
     Punkterna,
     sammantradessida,
@@ -38,12 +39,21 @@ def underlag(
     sammanhang: Sammanhang, katalog: Path, lasta: tuple[list[dict], list[str]]
 ) -> Underlag:
     dokument, rader = lasta
-    kommun = sammanhang.kommun
     paragraferna = [json.loads(rad) for rad in rader]
-    kort = kortlankar(kommun, sparen(sammanhang), sidindex(paragraferna))
+    kort = kortlankar(sammanhang.kommun, sparen(sammanhang), sidindex(paragraferna))
+    inspelade = {(i.organ, i.datum): i for i in sammanhang.underlag.inspelningar}
+    numren = per_nummer(paragraferna)
     return Underlag(
-        kommun, katalog, dokument, paragraferna, per_nummer(paragraferna), kort
+        sammanhang.kommun, katalog, dokument, paragraferna, numren, kort, inspelade
     )
+
+
+def per_nummer(paragrafer: list[dict]) -> dict[str, list[dict]]:
+    index = defaultdict(list)
+    for p in paragrafer:
+        for nummer in p["diarienummer"]:
+            index[nummer].append(p)
+    return index
 
 
 def sparen(sammanhang: Sammanhang) -> Spar:
@@ -85,6 +95,7 @@ def motet(underlag: Underlag, dokumenten: list[dict]) -> Mote:
         forsta_text(underlag.katalog, dokumenten, "kallelse"),
         sidor(forsta_text(underlag.katalog, dokumenten, "handlingar")),
         sammantrade.egna(underlag, dokumenten),
+        inspelning(underlag, dokumenten),
     )
 
 
@@ -101,6 +112,12 @@ def punktadresser(
     ]
     antal = Counter(n for n, _ in funna)
     return {n: adress for n, adress in funna if antal[n] == 1}
+
+
+# Filen har sammanträdets datum, och en mapp med löpnummer får ingen.
+def inspelning(underlag: Underlag, dokumenten: list[dict]) -> Inspelning | None:
+    mappen = PurePosixPath(sammantrade.mappen(dokumenten[0])).name
+    return underlag.inspelningar.get((dokumenten[0]["organ"], mappen))
 
 
 def forsta_text(katalog: Path, dokumenten: list[dict], typ: str) -> str:

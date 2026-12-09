@@ -1,4 +1,4 @@
-"""Krav: K47 och K48 i docs/02-KRAV.md, ADR-0070 och ADR-0071.
+"""Krav: K47, K48 och K123 i docs/02-KRAV.md, ADR-0070, ADR-0071 och ADR-0147.
 Test: tests/test_dokumentindex.py, tests/test_paragrafindex.py.
 
 `llms.txt` i webbplatsens rot, enligt https://llmstxt.org/: ingången för
@@ -65,6 +65,7 @@ def kommunavsnitt(sammanhang: Sammanhang) -> str:
 def handskrivna(filer: frozenset[str]) -> list[tuple[str, str]]:
     kataloger = [
         ("kalender", "Kalendern"),
+        ("inspelningar", "Inspelningarna"),
         ("mal", "Mål och direktiv"),
         ("uppfoljningar", "Uppföljningar av målen"),
     ]

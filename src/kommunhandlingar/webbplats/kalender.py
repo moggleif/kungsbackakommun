@@ -7,7 +7,6 @@ går ihop med kommunfilen och poolen (docs/03-ARKITEKTUR.md#kalendern), och
 lägger till sammanträdenas egna sidor.
 """
 
-import re
 from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
@@ -15,7 +14,6 @@ from pathlib import Path
 from kommunhandlingar.konfiguration import Kommun
 from kommunhandlingar.webbplats import adresser, radfil
 
-DATUM = re.compile(r"\d{4}-\d{2}-\d{2}")
 KOLUMNER = ["organ", "datum", "tid", "plats", "kalla", "osakert"]
 # Gruppmötet är inget organ; id:t är inget katalognamn och krockar inte.
 GRUPPMOTE = "gruppmöte"
@@ -44,9 +42,7 @@ def las(fil: Path, kommun: Kommun, data: Path) -> list[Sammantrade]:
 
 
 def tolka(rad: list[str], organ: set[str], data: Path) -> Sammantrade:
-    if not DATUM.fullmatch(rad[1]):
-        raise ValueError(f"datumet {rad[1]!r} är inte ÅÅÅÅ-MM-DD")
-    s = Sammantrade(rad[0], date.fromisoformat(rad[1]), *rad[2:])
+    s = Sammantrade(rad[0], radfil.datum(rad[1]), *rad[2:])
     radfil.i_kommunfilen(s.organ, organ)
     if not (s.kalla.startswith("https://") or i_poolen(s.kalla, data)):
         raise ValueError(f"källan {s.kalla!r} är inget dokument i poolen")

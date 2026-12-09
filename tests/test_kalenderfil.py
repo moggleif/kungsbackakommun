@@ -30,7 +30,8 @@ class TestLasning(unittest.TestCase):
         self.assertIn("'kun'", fel)
 
     def test_datum_som_inte_finns(self):
-        self.assertIn("rad 2", self.stoppas(f"fsn,2027-02-30,,,{PROTOKOLL},\n"))
+        fel = self.stoppas(f"fsn,2027-02-30,,,{PROTOKOLL},\n")
+        self.assertIn("rad 2: datumet '2027-02-30' finns inte", fel)
 
     def test_samma_organ_samma_dag(self):
         fel = self.stoppas(RADER + f"fsn,2027-01-14,,,{PROTOKOLL},\n")
