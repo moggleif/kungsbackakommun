@@ -70,5 +70,5 @@ def vem(slag: Slag, sak: Sak) -> list[str]:
 
 def avsandarna(slag: Slag, stegen: list[Steg]) -> list[str]:
     return list(
-        dict.fromkeys(s.varde for s in stegen if s.fas == slag.avsandare and s.varde)
+        dict.fromkeys(s.varde for s in stegen if s.fas in slag.avsandare and s.varde)
     )

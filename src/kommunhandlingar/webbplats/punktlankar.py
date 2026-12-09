@@ -1,4 +1,4 @@
-"""Krav: K118 i docs/02-KRAV.md, ADR-0141.
+"""Krav: K118 och K121 i docs/02-KRAV.md, ADR-0141 och ADR-0144.
 Test: tests/test_sammantradets_kopplingar.py.
 
 Länkarna från en punkt till punkten på ett annat sammanträdes sida, där
@@ -40,6 +40,12 @@ def punktens(p: dict, lankar: Lankar) -> str:
         return ""
     nummer = adress.rpartition("#punkt-")[2]
     return f' <small><a href="{escape(lankar.rot + adress)}">punkt {nummer}</a></small>'
+
+
+# Länken från ett steg på ett kort till punkten vars beslut steget är (K121).
+def stegets_punkt(adress: str) -> str:
+    nummer = adress.rpartition("#punkt-")[2]
+    return f', <a href="{escape(adress)}">punkt {nummer} på sammanträdets sida</a>'
 
 
 # Texten med varje hänvisning till en paragraf i historiken som länk,

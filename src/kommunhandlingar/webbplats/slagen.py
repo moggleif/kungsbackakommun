@@ -1,4 +1,4 @@
-"""Krav: K36–K38, K42–K44, K59 och K119 i docs/02-KRAV.md.
+"""Krav: K36–K38, K42–K44, K59, K119 och K121 i docs/02-KRAV.md.
 Test: tests/test_navigering.py.
 
 Alla slag av spår över tid, i flikarnas och kolumnernas ordning. Ett
@@ -7,6 +7,7 @@ organet (K39).
 """
 
 from kommunhandlingar.webbplats.detaljplansslag import DETALJPLANER
+from kommunhandlingar.webbplats.fragorslag import FRAGOR
 from kommunhandlingar.webbplats.granskningsslag import GRANSKNINGAR
 from kommunhandlingar.webbplats.handlingsplansslag import HANDLINGSPLANER
 from kommunhandlingar.webbplats.initiativslag import INITIATIV
@@ -22,6 +23,7 @@ SLAGEN = (
     INVESTERINGAR,
     INITIATIV,
     INTERPELLATIONER,
+    FRAGOR,
     HANDLINGSPLANER,
     REDOVISNINGAR,
     DETALJPLANER,

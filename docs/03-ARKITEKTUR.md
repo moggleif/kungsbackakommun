@@ -3112,13 +3112,31 @@ filen. Filen, kontrollen och sidan är initiativärendenas
 - **Faserna** är `anmald` (anmälan står i paragrafens rubrik),
   `bordlagd` (debatten skjuts till nästa sammanträde), `besvarad`
   (debatten förklaras avslutad) och `avskriven`.
-- **Avsändaren** är värdet i steget `anmald`: partiet som står inom
-  parentes efter ledamotens namn, eller `Partilös` för `(-)`. En
-  interpellation som anmäldes under en samlad punkt för nya motioner och
-  interpellationer har inget eget steg `anmald`.
+- **Avsändaren** är värdet i varje steg: partiet som står inom
+  parentes efter ledamotens namn i paragrafen, eller `Partilös` för
+  `(-)`. Värdet krävs i alla faser (K121), så att en interpellation som
+  anmäldes under en samlad punkt för nya motioner och interpellationer,
+  och därför saknar eget steg `anmald`, ändå har en avsändare.
 - **Texten** är ämnet som det står i paragrafens rubrik, utan
   ledamotens namn.
 - Slaget står i `interpellationsslag.py`.
+
+## Frågor
+
+Hur och varför står i
+[ADR-0144](decisions/0144-fragor-och-kortens-lank-till-punkten.md)
+(K121). Frågorna till fullmäktige följs som interpellationerna
+([Interpellationer](#interpellationer)), i filen `fragor/<kommun>.csv`
+och på sidan `<kommun>/<organ>/fragor.html`, med de här skillnaderna:
+
+- **Kolumnen** `fraga`: frågans ämne, det som står efter "om" i
+  paragrafens rubrik.
+- **Faserna** är `anmald`, `bordlagd` och `besvarad`; en fråga avskrivs
+  inte. En paragraf "Anmälan och svar på fråga" ger två steg med samma
+  källa, `anmald` och `besvarad`.
+- **Avslutande** är bara `besvarad`.
+- Slaget står i `fragorslag.py` och lånar interpellationernas faser och
+  krav på avsändare.
 
 ## Att följa
 
@@ -3127,7 +3145,8 @@ Hur och varför står i
 (K119). Organets sida har överst, efter flikarna, en ruta per slag vars
 `avslutande` faser är satta (`spar.Slag`): initiativen (`bifall`,
 `avslag`, `besvarat`, `uppfoljning`, `genomfort`; ett beslut som följs upp
-är avgjort) och interpellationerna (`besvarad`, `avskriven`).
+är avgjort), interpellationerna (`besvarad`, `avskriven`) och frågorna
+(`besvarad`).
 Sakerna är organets, i slagets sidas ordning, så att raden länkar till
 kortet med samma nummer (`#sak-N`).
 
@@ -3217,7 +3236,9 @@ kallelse, handlingar och protokoll och ur kommunens paragrafer
   tabell står först i handlingarna men har numren utan de orden, så den
   blir ingen punkts början. Punkten
   slutar sidan före nästa punkts början. En punkt utan en sådan sida har
-  ingen handling. Har sammanträdet flera handlingar delas den första,
+  ingen handling. Har den inte heller något förslag i kallelsens tabell,
+  säger kortet att punkter utan förslag, som val, anmälningar och
+  information, ofta inte har någon (K121); annars att ingen hittades. Har sammanträdet flera handlingar delas den första,
   den utan namn. Har det inga handlingar i poolen, som flera äldre
   sammanträden, eller gick de inte att hämta eller läsa, säger sidan
   det i stället för hur många som hittades. En kallelse som inte gick
@@ -3237,6 +3258,12 @@ kallelse, handlingar och protokoll och ur kommunens paragrafer
   täcker sidan, alltså de som börjar där eller annars den sista som
   börjat före. Har sidan paragrafer med andra diarienummer är kopplingen
   `tolkad`.
+- **Tillbaka från korten** (K121): ett steg vars källa bara en paragraf
+  täcker, när paragrafen är beslutet för en enda punkt, länkar efter
+  källan till punkten (`kortkoppling.punkterna`). Adresserna räknas när
+  sammanträdenas sidor byggts, och `sammantradesbygge.med_punkter` lägger
+  dem i kommunens sammanhang (`Sammanhang.punkter`), från kommunens
+  katalog, till sidorna över tid, som byggs efter.
 
 - **Avsnitten** (K118, [ADR-0141](decisions/0141-sammantradenas-sidor-lankas-till-varandra.md)):
   en rad i kallelsens tabell utan nummer, med text bara i ärendets cell

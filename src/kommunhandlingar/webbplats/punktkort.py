@@ -1,4 +1,5 @@
-"""Krav: K54 och K118 i docs/02-KRAV.md, ADR-0078 och ADR-0141.
+"""Krav: K54, K118 och K121 i docs/02-KRAV.md, ADR-0078, ADR-0141 och
+ADR-0144.
 Test: tests/test_sammantradessida.py.
 
 En punkt på dagordningen som ett kort: numret, diarienumret, rubriken,
@@ -23,7 +24,7 @@ def punktkort(arende: Arende, lankar: Lankar) -> str:
         f"<h3>{escape(rubriken(arende))}</h3>"
         + forslag(arende, lankar)
         + sammanfattning(arende.sammanfattning, arende.handling)
-        + handling(arende.handling, lankar)
+        + handling(arende, lankar)
         + utfall(arende, lankar)
         + "</article>"
     )
@@ -74,14 +75,27 @@ def sammanfattning(stycken: tuple[str, ...], omfang: range | None) -> str:
     return f"<details>{rubrik}{text}</details>"
 
 
-def handling(omfang: range | None, lankar: Lankar) -> str:
+def handling(arende: Arende, lankar: Lankar) -> str:
+    omfang = arende.handling
     if not omfang:
-        return "<p>Handlingen: ingen egen handling hittad för punkten.</p>"
+        return utan_handling(arende.punkt.forslag)
     adress = f"{lankar.rot}{lankar.handlingar}#sida-{omfang.start}"
     sidor = f"sidorna {omfang.start}–{omfang[-1]}"
     if len(omfang) == 1:
         sidor = f"sidan {omfang.start}"
     return f'<p>Handlingen: <a href="{escape(adress)}">{sidor} i handlingarna</a></p>'
+
+
+# En punkt utan förslag till beslut i kallelsen, som ett val, en anmälan
+# eller information, har ofta ingen egen handling (K121). Det sägs, men
+# inte att den saknas, eftersom en del sådana punkter har en.
+def utan_handling(forslag: tuple[str, ...] | None) -> str:
+    if forslag == ():
+        return (
+            "<p>Handlingen: ingen egen i handlingarna. Punkter utan förslag, "
+            "som val, anmälningar och information, har ofta ingen.</p>"
+        )
+    return "<p>Handlingen: ingen egen handling hittad för punkten.</p>"
 
 
 def beslut(paragraf: dict | None, lankar: Lankar) -> str:

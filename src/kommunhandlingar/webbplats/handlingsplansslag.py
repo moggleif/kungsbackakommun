@@ -57,6 +57,6 @@ HANDLINGSPLANER = Slag(
         "inte planerna.</p>"
     ),
     adr="0059-handlingsplanerna-foljs-som-initiativen.md",
-    avsandare="uppdrag",
+    avsandare=("uppdrag",),
     planen="plan",
 )

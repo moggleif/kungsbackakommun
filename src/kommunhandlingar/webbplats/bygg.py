@@ -1,5 +1,5 @@
 """Krav: K14, K18, K22, K26, K28, K36, K37, K39, K46, K47, K48, K54, K56, K58, K60,
-K62 och K96 i docs/02-KRAV.md.
+K62, K96 och K121 i docs/02-KRAV.md.
 Test: tests/test_webbplats.py, tests/test_projekt.py,
 tests/test_webbplats_dokument.py, tests/test_kalender.py, tests/test_mal.py,
 tests/test_uppfoljningar.py, tests/test_lokalbehov.py, tests/test_initiativ.py,
@@ -66,15 +66,15 @@ def bygg_kommun(bygge: Bygge, katalog: Path, kommun: Kommun) -> list[dict]:
     dokument, stycken = skriv_dokumenten(bygge, katalog, kommun)
     dokumentindex.skriv(bygge.ut, dokument, katalog)
     paragrafindex.skriv(bygge.ut, stycken, katalog)
-    underlag = sammantradesbygge.underlag(
-        bygge.sammanhang(kommun), katalog, (dokument, stycken)
-    )
-    sammantradesbygge.bygg(bygge.ut, bygge.mall, underlag)
+    sammanhang = bygge.sammanhang(kommun)
+    underlag = sammantradesbygge.underlag(sammanhang, katalog, (dokument, stycken))
+    alla = sammantradesbygge.bygg(bygge.ut, bygge.mall, underlag)
     bygge.skriv(
         adresser.status(kommun.id), sidor.statussida(bygge.mall, kommun, dokument)
     )
     bygg_oversikten(bygge, kommun, dokument)
-    bygg_organen(bygge, kommun, dokument)
+    sidornas = sammantradesbygge.med_punkter(sammanhang, underlag, alla)
+    bygg_organen(bygge, sidornas, dokument)
     return kommunens_sokgrupper(kommun, underlag.paragrafer, dokument)
 
 
@@ -112,8 +112,8 @@ def bygg_oversikten(bygge: Bygge, kommun: Kommun, dokument: list[dict]) -> None:
         bygge.skriv(adress, sida(mall, adress, rubrik, innehall))
 
 
-def bygg_organen(bygge: Bygge, kommun: Kommun, dokument: list[dict]) -> None:
-    sammanhang = bygge.sammanhang(kommun)
+def bygg_organen(bygge: Bygge, sammanhang: Sammanhang, dokument: list[dict]) -> None:
+    kommun = sammanhang.kommun
     for rad in rakna(kommun, dokument, bygge.mall.byggd.date()):
         organets = [d for d in dokument if d["organ"] == rad.id]
         html = organsida(sammanhang, rad, organets)

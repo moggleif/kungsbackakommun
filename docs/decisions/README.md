@@ -171,3 +171,4 @@ En ny ADR här tar numret efter det högsta i indexet och i tabellen.
 | 0141 | [Sammanträdenas sidor länkas till varandra genom beslutens paragrafer, och dagordningen följer kallelsens avsnitt](0141-sammantradenas-sidor-lankas-till-varandra.md) | accepted |
 | 0142 | [Interpellationerna följs som ett eget spår, och organets sida visar det som är nytt, pågår och är avslutat](0142-motioner-och-interpellationer-att-folja.md) | accepted |
 | 0143 | [Året lokalen ska vara klar läses ur lokalplanens PDF och blir ett eget steg i lokalbehoven](0143-aret-lokalen-ska-vara-klar.md) | accepted |
+| 0144 | [Korten länkar till punkten vars beslut steget är, och frågorna följs som interpellationerna](0144-fragor-och-kortens-lank-till-punkten.md) | accepted |
