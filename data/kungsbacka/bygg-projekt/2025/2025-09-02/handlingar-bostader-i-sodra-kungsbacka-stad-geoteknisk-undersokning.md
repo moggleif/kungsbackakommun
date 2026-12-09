@@ -8,7 +8,7 @@ namn: bostader-i-sodra-kungsbacka-stad-geoteknisk-undersokning
 kallnyckel: sitevision:18.2c51994a19907c76840df53
 tidigare_kallnycklar: []
 arenden: null
-kalla_url: https://kungsbacka.se/download/18.2c51994a19907c76840df53/1756802413254/Geoteknisk%20unders%C3%B6kning.pdf
+kalla_url: https://kungsbacka.se/download/18.2c51994a19907c76840df53/1756802413254/Geoteknisk%20unders%C3%B6kning%201989.pdf
 sha256: 15a59a8f1584eda8e508ccddac7b2c2eeec2ed2c542d50e21a3d03b4045ed9fc
 bytes: 3185431
 sidor: 34
