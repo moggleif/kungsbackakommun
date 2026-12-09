@@ -532,7 +532,13 @@ Budgetfilen har budgetarna 2017 och 2021–2026 (kontrollerat 2026-12-08);
 lokalplanens tabell och står som tolkade. Budgetarna 2017 och 2021 har
 avsnittet två gånger, i förslaget och i bilagan; filen har den första.
 Lokalplanens kryss för planåret står efter texten utan kolumn, så året
-för ett enskilt behov går inte att läsa ut.
+för ett enskilt behov (steget `klar`, K120,
+[ADR-0143](../decisions/0143-aret-lokalen-ska-vara-klar.md)) är läst ur
+PDF:en: budgetarna 2024–2026, 108 steg (kontrollerat 2026-12-09).
+Budgetarna 2021–2023 har sin källa i Wayback Machine och är inte lästa
+än. En rad kan ha markeringar flera år, som volymer i etapper; då står
+alla åren. Björkris boende (504) står i budgeten 2024 som utblicksår
+`(2030)` utanför tabellens år.
 
 Förskola & Grundskolas protokoll räknar upp behovsbeskrivningarna som
 bilagor, utan prioritering; 2026 står de bara i handlingarna. Lokalplanens

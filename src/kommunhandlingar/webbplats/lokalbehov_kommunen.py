@@ -1,8 +1,10 @@
-"""Krav: K117 i docs/02-KRAV.md, ADR-0140. Test: tests/test_lokalbehov_kommunen.py.
+"""Krav: K117 och K120 i docs/02-KRAV.md, ADR-0140 och ADR-0143.
+Test: tests/test_lokalbehov_kommunen.py.
 
 Sidan om lokalbehoven för hela kommunen: överst budgeten för nya lokaler
-(`lokalbudgetsida.py`), sedan alla organs behov organ för organ i
-kommunfilens ordning, med organets namn, i samma sammandrag, tidslinje och
+(`lokalbudgetsida.py`) och året varje behov ska vara klart enligt
+lokalplanen (`klartabell.py`), sedan alla organs behov organ för organ
+i kommunfilens ordning, med organets namn, i samma sammandrag, tidslinje och
 kort som på nämndens sida (`sparsida.py`). Urvalet har ett val per organ,
 och "senaste" gäller varje nämnds eget senaste lokalbehov.
 """
@@ -14,6 +16,7 @@ from kommunhandlingar.konfiguration import Kommun
 from kommunhandlingar.webbplats import adresser, ram
 from kommunhandlingar.webbplats.bygge import Bygge
 from kommunhandlingar.webbplats.inbaddning import skript, stil
+from kommunhandlingar.webbplats.klartabell import klartabell
 from kommunhandlingar.webbplats.lokalbehovsslag import LOKALBEHOV
 from kommunhandlingar.webbplats.lokalbudgetsida import budgeten
 from kommunhandlingar.webbplats.mall import sida
@@ -27,10 +30,12 @@ from kommunhandlingar.webbplats.sparsammandrag import per_fas, ruta
 from kommunhandlingar.webbplats.sparsida import tidslinje
 
 ADR = "0140-lokalbehoven-for-hela-kommunen.md"
+KLAR_ADR = "0143-aret-lokalen-ska-vara-klar.md"
 RUBRIK = "Lokalbehov för hela kommunen"
 INLEDNING = (
     "<p>Alla nämnders lokalbehov på en sida, nämnd för nämnd, med budgeten "
-    "för kommunens lokalplan överst. Varje behov står också på sin nämnds "
+    "för kommunens lokalplan överst och året varje lokal ska vara klar "
+    "enligt lokalplanen. Varje behov står också på sin nämnds "
     "sida, och varje ikon och belopp länkar till sidan i dokumentet som "
     "visar det.</p>"
 )
@@ -40,7 +45,8 @@ METOD = (
     "nämnds senaste lokalbehov, vilket år det än är. Budgetens belopp är "
     "lästa ur kommunens budget. Bygget prövar att posten, planåret och "
     "beloppet står på källans sida, men inte att de står i samma rad och "
-    "kolumn.</p>"
+    "kolumn. Året lokalen ska vara klar är läst ur lokalplanens tabell, "
+    "och bygget prövar bara att året står på källans sida.</p>"
 )
 
 
@@ -56,20 +62,21 @@ def skriv(bygge: Bygge, sammanhang: Sammanhang) -> None:
 
 def lokalbehov_kommunen(sammanhang: Sammanhang) -> str:
     kommun = sammanhang.kommun
+    sakerna = organ_for_organ(kommun, sammanhang.underlag.stegen(LOKALBEHOV.id))
     innehall = (
         stil("mal.css", "spar.css")
         + INLEDNING
-        + ram.om_sidan(METOD + AREN, LOKALBEHOV.adr, ADR)
+        + ram.om_sidan(METOD + AREN, LOKALBEHOV.adr, ADR, KLAR_ADR)
         + budgeten(sammanhang.underlag.lokalbudget, kommun)
-        + behoven(sammanhang.vy(LOKALBEHOV), sammanhang.underlag.stegen(LOKALBEHOV.id))
+        + klartabell(sakerna, kommun)
+        + behoven(sammanhang.vy(LOKALBEHOV), sakerna)
         + skript("mal.js")
     )
     rubrik = kommunens(sammanhang.mall.kommuner, RUBRIK, kommun)
     return sida(sammanhang.mall, adress(kommun), rubrik, innehall)
 
 
-def behoven(vy: Vy, stegen: list[Steg]) -> str:
-    sakerna = organ_for_organ(vy.kommun, stegen)
+def behoven(vy: Vy, sakerna: list[Sak]) -> str:
     return (
         '<h2 id="behoven">Nämndernas lokalbehov</h2>'
         + sammandrag(sakerna)

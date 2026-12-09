@@ -32,7 +32,8 @@ Plan 2027 Plan 2028
 51,3 62,2
 """
 BUN = f"bun,Ny förskola,2025,lokalplan,1412,1412 Idrottshall,{ANDRAS}#sida-1,\n"
-STEGEN = RADER + BUN
+KLAR = 'bun,Ny förskola,2026,klar,"2027, 2028",Plan 2027 Plan 2028,{}#sida-1,ja\n'
+STEGEN = RADER + BUN + KLAR.format(LOKALPLAN)
 BUDGETRUBRIK = "post,planar,mnkr,kalla,tolkad\n"
 BUDGETRADER = (
     f"Investeringsbudget,2027,755,{LOKALPLAN}#sida-1,\n"
@@ -108,7 +109,7 @@ class TestSidan(unittest.TestCase):
         self.assertIn('data-urval="organ-bun">Barn- och ungdomsnämnden', html)
         self.assertIn('data-urval="senaste">I nämndens senaste lokalbehov', html)
         self.assertIn('data-urval="lokalplan">I lokalplanen', html)
-        self.assertIn('data-slag="lokalplan organ-bun"', html)
+        self.assertIn('data-slag="lokalplan klar organ-bun"', html)
 
     def test_sammandraget_per_fas_och_organ(self):
         html = sidan()
@@ -134,6 +135,39 @@ class TestSidan(unittest.TestCase):
         )
         self.assertNotIn('id="budgeten"', html)
         self.assertIn("<script>", html)
+
+
+class TestKlar(unittest.TestCase):
+    def stoppas(self, rad: str) -> str:
+        with (
+            self.assertRaises(Datafel) as fel,
+            tillfallig_pool(RUBRIK, rad, POOL) as (
+                fil,
+                data,
+            ),
+        ):
+            spar.lasare(LOKALBEHOV)(fil, exempelby(), data)
+        return str(fel.exception)
+
+    def test_aren_provas_ett_och_ett_mot_sidan(self):
+        rad = KLAR.format(LOKALPLAN)
+        self.assertIn("värdet står inte", self.stoppas(rad.replace("2028", "2031", 1)))
+        self.assertIn(
+            "inte ett eller flera årtal",
+            self.stoppas(rad.replace('"2027, 2028"', "snart")),
+        )
+        self.assertIn(
+            "värdet '' för klar", self.stoppas(rad.replace('"2027, 2028"', ""))
+        )
+
+    def test_tabellen_med_aret_per_budget(self):
+        html = sidan()
+        tabell = html.split('<table class="klar">')[1].split("</table>")[0]
+        self.assertIn('<th scope="col">Budget 2026</th>', tabell)
+        self.assertIn("Ny förskola <small>Barn- och ungdomsnämnden</small>", tabell)
+        self.assertIn(">2027, 2028</a> <small>tolkad</small></td>", tabell)
+        self.assertNotIn("Idrottshall", tabell)
+        self.assertIn('class="fas klar"', html)
 
 
 class TestBygg(unittest.TestCase):
