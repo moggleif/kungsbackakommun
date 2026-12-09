@@ -258,6 +258,7 @@ namn (K74):
   varje kommunfil med `las` och stoppar med "Stoppad: ", filen och felet
   när en inte följer schemat (K110,
   [ADR-0133](decisions/0133-kommunfilen-provas-med-ett-kommando.md)).
+- `python -m kommunhandlingar.textning <kommunfil>`, som skriver inspelningarnas textning och stoppar med "Stoppad: " (K124).
 - `from kommunhandlingar.konfiguration import las`.
 - Katalogerna: kommunfilen ligger i en katalog i repots rot, och
   `hamtning.toml` och `data/` ligger i roten.
@@ -388,6 +389,9 @@ src/kommunhandlingar/
   kommando.py      läser `<data>` åt kommandona som tar en enda katalog, eller
                    stoppar med användningstexten
   tolkning.py      arbetslistan och renderingen av figurerna (K15)
+  textning.py      inspelningarnas textning som Markdown (K124); läser
+                   inspelningsfilen med webbplats/inspelningar.py
+  vtt.py           repliker ur en textning i WebVTT (K124)
   konvertering/    pdf → md: sidans väg, text, tabeller och kvalitet
   facit/           konverteringen mätt mot facit för ett urval (K20)
   webbplats/       startsidan, statussidorna, organens och dokumentens sidor,
@@ -399,6 +403,7 @@ src/kommunhandlingar/
 kommuner/<kommun>.toml
 kalender/<kommun>.csv  sammanträdena i kalendern, skrivna för hand (K22)
 inspelningar/<kommun>.csv  inspelade sammanträden, skrivna för hand (K123)
+textningar/<kommun>/<organ>/<år>/<datum>.md  en inspelnings textning, skriven av kommandot (K124)
 versioner/<kommun>.csv varje ny version från en levande källa, skriven av steg 2 (K53)
 mal/<kommun>.csv       nämndernas mål och direktiv, skrivna för hand (K26)
 uppfoljningar/<kommun>.csv  nämndernas uppföljningar av målen i protokollen (K28)
@@ -3233,6 +3238,57 @@ inspelningen på sammanträdets sida ([Sammanträdets sida](#sammanträdets-sida
   inget avsnitt, eftersom de flesta organ inte sänds. En rad för ett
   sammanträde utan egen sida syns inte.
 - **llms.txt** länkar filen bland filerna som skrivs för hand.
+
+## Textningarna
+
+Hur och varför står i
+[ADR-0148](decisions/0148-textningen-lagras-som-markdown.md) (K124).
+En rad i `inspelningar/<kommun>.csv` med en textning
+([Inspelningarna](#inspelningarna)) kan bli en textfil i datarepot.
+
+- **Kommandot** `python -m kommunhandlingar.textning <kommunfil>` körs för
+  hand när en rad fått en textning eller en ny adress. Det
+  läser inspelningsfilen med samma kontroll som bygget, hämtar varje
+  textning med klienten och `hamtning.toml` (robots.txt, User-Agent,
+  intervall) och skriver
+  `textningar/<kommun>/<organ>/<år>/<datum>.md`. Filen skrivs inte om när
+  adressen och sha256 är desamma, så `hamtad` står kvar. En rad som inte
+  går att hämta stoppar körningen, och raderna efter den väntar till nästa.
+- **Versionen.** Mediaflows adress slutar med textningens löpnummer
+  (`m.mediaflow.com/vtt/<id>/<löpnummer>`), och en ny version får en ny
+  adress i spelarens `subtitles`. Den upptäcks när raden läses om för
+  hand, som inspelningsfilen redan gör efter varje sammanträde.
+- **Front matter**, ett fält per rad som dokumentens:
+
+  | Fält         | Betyder                                                   |
+  | ------------ | --------------------------------------------------------- |
+  | `kommun`     | Kommunens id.                                             |
+  | `organ`      | Organets id i kommunfilen.                                |
+  | `datum`      | Sammanträdets datum, ÅÅÅÅ-MM-DD.                          |
+  | `inspelning` | Inspelningen, radens `adress`.                            |
+  | `kalla_url`  | Textningen, radens `textning`.                            |
+  | `sha256`     | Den avkodade textningens sha256 som UTF-8.                |
+  | `bytes`      | Den avkodade textningens storlek i byte som UTF-8.        |
+  | `hamtad`     | Tiden för hämtningen.                                     |
+  | `pipeline`   | Poolens version.                                          |
+  | `repliker`   | Antalet repliker i textningen.                            |
+
+- **Texten** har rubriken `# <organets namn> <datum>, textningen` och
+  sedan en replik per stycke: `**TT:MM:SS** text` (en tom replik bara
+  tiden), med tiden i
+  inspelningen då repliken börjar, avrundad nedåt till hela sekunder.
+  En replik på flera rader blir en rad. Texten escapas som PDF:ernas
+  (ADR-0021) och maskas som poolen ([Personuppgifter](#personuppgifter));
+  namn står kvar.
+- **Summan och storleken** räknas på texten som klienten avkodat, åter
+  som UTF-8. För Mediaflows textning, UTF-8 utan BOM, är de källans.
+- **Namn** står kvar, som i poolen: textningen återger källan, och
+  `textningar/` är undantagen från regeln om personnamn i AGENTS.md.
+- **WebVTT** (`vtt.py`): en BOM först tas bort, och bara block med en tidsrad (`start --> slut`) är
+  repliker; huvudet och anteckningar hoppas över. En fil som inte börjar
+  med `WEBVTT` stoppar kommandot med adressen.
+- **Ärendenas starttider** läses inte ur textningen. Textningen har inga
+  kapitel, och att läsa "punkt 5" ur det som sägs vore att gissa.
 
 ## Sammanträdets sida
 

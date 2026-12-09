@@ -13,7 +13,7 @@ from importlib import resources
 from pathlib import Path
 from unittest import mock
 
-from kommunhandlingar import hamta, upptack
+from kommunhandlingar import hamta, textning, upptack
 from kommunhandlingar.konfiguration import las
 from tests.test_konfiguration import FIXTURER, ROT
 
@@ -76,6 +76,34 @@ class Kommandona(unittest.TestCase):
         # Utskriften prövas i tests/test_konfiguration_kommando.py (K110).
         self.assertEqual(kontroll.returncode, 1, kontroll.stderr)
         self.assertIn(f"Stoppad: {trasig}: ", kontroll.stderr)
+
+    def test_textningen_som_datarepona_anropar_kommandot(self):
+        self.assertEqual(
+            tolkat(textning, "kommuner/k.toml").kommunfil, Path("kommuner/k.toml")
+        )
+        with tempfile.TemporaryDirectory() as katalog:
+            rot = Path(katalog)
+            (rot / "kommuner").mkdir()
+            shutil.copy(
+                FIXTURER / "exempelby.toml", rot / "kommuner" / "exempelby.toml"
+            )
+            shutil.copy(ROT / "hamtning.toml", rot / "hamtning.toml")
+            kontroll = subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "kommunhandlingar.textning",
+                    "kommuner/exempelby.toml",
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+                cwd=rot,
+            )
+        # Utan inspelningsfil stoppas kommandot; resten prövas i tests/test_textning.py.
+        self.assertEqual(kontroll.returncode, 1, kontroll.stderr)
+        self.assertIn("Stoppad: ", kontroll.stderr)
+        self.assertIn("exempelby.csv", kontroll.stderr)
 
     def test_webbplatsen_ar_ett_kommando(self):
         # Argumenten och hur kommandot körs låses i
