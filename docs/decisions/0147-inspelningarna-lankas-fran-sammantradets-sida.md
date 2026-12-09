@@ -104,7 +104,7 @@ regionfullmäktige, från 2025-04-23, nio inspelningar; Mediaflow har inga
 kapitel och textning bara för 2026-04-29. Att textningen ska lagras som
 text i poolen är [#579](https://github.com/moggleif/kungsbackakommun/issues/579).
 Agenten rekommenderade A, och att en adapter (B) får vänta tills fler
-inspelningar eller kommuner gör handarbetet tungt; det står som eget
-issue. Kungsbackas fullmäktige sänds på Screen9 med kapitel per ärende,
+inspelningar eller kommuner gör handarbetet tungt; det är
+[#581](https://github.com/moggleif/kungsbackakommun/issues/581). Kungsbackas fullmäktige sänds på Screen9 med kapitel per ärende,
 men spelarsidorna stängs av `robots.txt`, så Kungsbacka har ingen fil än.
 Projektägaren har bett att issuen körs enligt agentens rekommendationer.

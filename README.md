@@ -19,7 +19,7 @@ motioner, interpellationer och frågor, med det som är nytt, pågår och är
 avslutat överst på organets sida, detaljplanerna med kommunens projekt och deras dokument och
 revisionens granskningar år för år, för en region också lokaler och
 investeringar, remisser och överenskommelser, sammanträdena från 2026
-punkt för punkt i kallelsens avsnitt, länkade från kalendern och
+punkt för punkt i kallelsens avsnitt, med inspelningen där den finns, länkade från kalendern och
 korten över tid och till varandra genom besluten, och de fel i källan som ska meddelas
 kommunen går att läsa på webbplatsen:
 <https://moggleif.github.io/kungsbackakommun/>.

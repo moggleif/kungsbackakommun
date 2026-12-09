@@ -3227,8 +3227,7 @@ inspelningen på sammanträdets sida ([Sammanträdets sida](#sammanträdets-sida
   heltal eller ett sammanträde har två rader. Stommen är `radfil.py`, som
   för kalendern. En fil utan kommunfil stoppar också bygget.
 - **Sidan** (`webbplats/inspelningsavsnitt.py`): sammanträdets sida har
-  efter dokumenten rubriken Inspelningen med en länk "Inspelningen på
-  <plattform>", längden i timmar och minuter, länken till textningen och
+  efter dokumenten rubriken Inspelningen med en länk "Inspelningen på" och plattformens namn, längden i timmar och minuter, länken till textningen och
   källan. Ett sammanträde utan rad har inget avsnitt, eftersom de flesta
   organ inte sänds. En rad för ett sammanträde utan egen sida syns inte.
 - **llms.txt** länkar filen bland filerna som skrivs för hand.
