@@ -4,8 +4,8 @@ Läser `inspelningar/<kommun>.csv` och stoppar bygget med raden när den inte
 går ihop med kommunfilen och poolen (docs/03-ARKITEKTUR.md#inspelningarna).
 """
 
+import re
 from dataclasses import dataclass
-from datetime import date
 from pathlib import Path
 
 from kommunhandlingar.konfiguration import Kommun
@@ -45,25 +45,18 @@ def tolka(rad: list[str], organ: set[str], data: Path) -> Inspelning:
     if i.plattform not in PLATTFORMAR:
         raise ValueError(f"plattformen {i.plattform!r} är okänd")
     adresserna(i)
-    if i.langd and not i.langd.isdigit():
+    if i.langd and not re.fullmatch("[0-9]+", i.langd):
         raise ValueError(f"längden {i.langd!r} är inte hela sekunder")
     return i
 
 
-# Sammanträdets mapp är <organ>/<år>/<datum>/ (ADR-0003).
+# Sammanträdets mapp är <organ>/<år>/<datum>/ (ADR-0003). Ett sammanträde
+# med löpnummer, två samma dag, har mappen <datum>-<lopnr> och kan inte få
+# en rad (docs/03-ARKITEKTUR.md#inspelningarna).
 def i_poolen(i: Inspelning, data: Path) -> None:
-    giltigt(i.datum)
+    radfil.datum(i.datum)
     if not (data / i.organ / i.datum[:4] / i.datum).is_dir():
         raise ValueError(f"sammanträdet {i.organ} {i.datum} har ingen mapp i poolen")
-
-
-def giltigt(datum: str) -> None:
-    try:
-        ratt = date.fromisoformat(datum).isoformat() == datum
-    except ValueError:
-        ratt = False
-    if not ratt:
-        raise ValueError(f"datumet {datum!r} är inte ÅÅÅÅ-MM-DD")
 
 
 def adresserna(i: Inspelning) -> None:

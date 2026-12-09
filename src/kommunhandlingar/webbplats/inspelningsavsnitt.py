@@ -10,10 +10,9 @@ from kommunhandlingar.webbplats.inspelningar import PLATTFORMAR, Inspelning
 
 
 # De flesta organ sänds inte, så ett sammanträde utan inspelning får inget.
-def avsnitt(inspelning: Inspelning | None) -> str:
-    if inspelning is None:
+def avsnitt(i: Inspelning | None) -> str:
+    if i is None:
         return ""
-    i = inspelning
     lank = lankad(i.adress, f"Inspelningen på {PLATTFORMAR[i.plattform]}")
     langd = f", sändningen är {timmar(int(i.langd))}" if i.langd else ""
     kalla = f" Källa: {lankad(i.kalla, 'sidan som listar inspelningarna')}."
@@ -23,7 +22,7 @@ def avsnitt(inspelning: Inspelning | None) -> str:
 def textning(i: Inspelning) -> str:
     if not i.textning:
         return ""
-    return f" {lankad(i.textning, 'Textningen')} hos plattformen."
+    return f" {lankad(i.textning, 'Textningen')} finns hos plattformen som WebVTT."
 
 
 def lankad(adress: str, text: str) -> str:
@@ -31,4 +30,5 @@ def lankad(adress: str, text: str) -> str:
 
 
 def timmar(sekunder: int) -> str:
-    return f"{sekunder // 3600} h {sekunder % 3600 // 60} min"
+    h, minuter = divmod(sekunder // 60, 60)
+    return f"{h} h {minuter} min" if h else f"{minuter} min"

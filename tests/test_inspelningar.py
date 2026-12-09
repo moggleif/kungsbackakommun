@@ -44,10 +44,10 @@ class TestLasning(unittest.TestCase):
         self.assertIn("'kun'", self.stoppas(YOUTUBE.replace("fsn", "kun")))
 
     def test_datum_som_inte_finns_eller_har_fel_form(self):
-        for datum in ("2024-02-30", "20240502"):
-            fel = self.stoppas(YOUTUBE.replace("2024-05-02", datum))
-            self.assertIn("rad 2", fel)
-            self.assertIn("ÅÅÅÅ-MM-DD", fel)
+        fel = self.stoppas(YOUTUBE.replace("2024-05-02", "20240502"))
+        self.assertIn("ÅÅÅÅ-MM-DD", fel)
+        fel = self.stoppas(YOUTUBE.replace("2024-05-02", "2024-02-30"))
+        self.assertIn("rad 2: datumet '2024-02-30' finns inte", fel)
 
     def test_sammantrade_utan_mapp_i_poolen(self):
         fel = self.stoppas(YOUTUBE.replace("2024-05-02", "2024-05-03"))
@@ -65,7 +65,9 @@ class TestLasning(unittest.TestCase):
             self.assertIn("https://", self.stoppas(rad))
 
     def test_langd_som_inte_ar_hela_sekunder(self):
-        self.assertIn("sekunder", self.stoppas(MEDIAFLOW.replace("25605", "7:06")))
+        for langd in ("7:06", "²"):
+            fel = self.stoppas(MEDIAFLOW.replace("25605", langd))
+            self.assertIn("sekunder", fel)
 
     def test_samma_sammantrade_tva_ganger(self):
         self.assertIn("rad 3", self.stoppas(YOUTUBE + YOUTUBE))
@@ -84,7 +86,7 @@ class TestAvsnitt(unittest.TestCase):
             html,
         )
         self.assertIn("sändningen är 7 h 6 min", html)
-        self.assertIn('<a href="https://m.mediaflow.com/vtt/X1/1">Textningen</a>', html)
+        self.assertIn('/vtt/X1/1">Textningen</a> finns hos plattformen', html)
         self.assertIn(f'Källa: <a href="{KALLA}">', html)
 
     def test_utan_langd_och_textning_sags_inget_om_dem(self):
@@ -93,6 +95,10 @@ class TestAvsnitt(unittest.TestCase):
         self.assertIn("Inspelningen på YouTube</a>.", html)
         self.assertNotIn("sändningen är", html)
         self.assertNotIn("Textningen", html)
+
+    def test_kortare_an_en_timme_bara_minuter(self):
+        (mediaflow,) = las(MEDIAFLOW.replace("25605", "2700"))
+        self.assertIn("sändningen är 45 min.", avsnitt(mediaflow))
 
     def test_utan_inspelning_inget_avsnitt(self):
         self.assertEqual(avsnitt(None), "")

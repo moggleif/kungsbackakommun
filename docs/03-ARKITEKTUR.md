@@ -3206,7 +3206,7 @@ inspelningen på sammanträdets sida ([Sammanträdets sida](#sammanträdets-sida
   | Kolumn      | Betyder                                                      |
   | ----------- | ------------------------------------------------------------ |
   | `organ`     | Organets id i kommunfilen.                                   |
-  | `datum`     | Sammanträdets datum, ÅÅÅÅ-MM-DD, samma som mappen i poolen.  |
+  | `datum`     | Sammanträdets datum, ÅÅÅÅ-MM-DD, samma som mappen i poolen. Ett sammanträde med löpnummer, mappen `<datum>-<lopnr>`, kan inte få en rad. |
   | `plattform` | `youtube` eller `mediaflow`.                                 |
   | `adress`    | Inspelningen, som källan länkar den.                         |
   | `langd`     | Sändningens längd i hela sekunder, som plattformen anger den, eller tomt. |
@@ -3225,11 +3225,13 @@ inspelningen på sammanträdets sida ([Sammanträdets sida](#sammanträdets-sida
   saknar mappen `<organ>/<år>/<datum>/`, plattformen är okänd, adressen,
   textningen eller källan inte börjar med `https://`, längden inte är ett
   heltal eller ett sammanträde har två rader. Stommen är `radfil.py`, som
-  för kalendern. En fil utan kommunfil stoppar också bygget.
+  för kalendern, och datumet prövas av `radfil.datum`, som kalenderns. En fil utan kommunfil stoppar också bygget.
 - **Sidan** (`webbplats/inspelningsavsnitt.py`): sammanträdets sida har
-  efter dokumenten rubriken Inspelningen med en länk "Inspelningen på" och plattformens namn, längden i timmar och minuter, länken till textningen och
-  källan. Ett sammanträde utan rad har inget avsnitt, eftersom de flesta
-  organ inte sänds. En rad för ett sammanträde utan egen sida syns inte.
+  efter dokumenten rubriken Inspelningen med länken "Inspelningen på" och
+  plattformens namn, längden i timmar och minuter (bara minuter under en
+  timme), länken till textningen och källan. Ett sammanträde utan rad har
+  inget avsnitt, eftersom de flesta organ inte sänds. En rad för ett
+  sammanträde utan egen sida syns inte.
 - **llms.txt** länkar filen bland filerna som skrivs för hand.
 
 ## Sammanträdets sida

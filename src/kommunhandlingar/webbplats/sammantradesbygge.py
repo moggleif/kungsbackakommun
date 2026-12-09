@@ -114,7 +114,7 @@ def punktadresser(
     return {n: adress for n, adress in funna if antal[n] == 1}
 
 
-# Mappens namn är sammanträdets datum (ADR-0003).
+# Filen har sammanträdets datum, och en mapp med löpnummer får ingen.
 def inspelning(underlag: Underlag, dokumenten: list[dict]) -> Inspelning | None:
     mappen = PurePosixPath(sammantrade.mappen(dokumenten[0])).name
     return underlag.inspelningar.get((dokumenten[0]["organ"], mappen))

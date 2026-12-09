@@ -199,7 +199,7 @@ def mote(kallelse: str, handlingar: str | None, sidor: dict) -> Mote:
     dokument = [{"typ": "kallelse", "namn": "null", "kvalitet": kallelse}]
     if handlingar:
         dokument.append({"typ": "handlingar", "namn": "null", "kvalitet": handlingar})
-    return Mote(None, dokument, "", sidor, [])
+    return Mote(None, dokument, "", sidor, [], None)
 
 
 class TestDagordningen(unittest.TestCase):

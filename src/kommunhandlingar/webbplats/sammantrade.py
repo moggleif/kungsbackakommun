@@ -9,7 +9,7 @@ med kallelsens, och annars kallelsens.
 """
 
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path, PurePosixPath
 
@@ -39,8 +39,7 @@ class Underlag:
     paragrafer: list[dict]
     per_nummer: dict[str, list[dict]]
     kort: dict[str, list[Kortlank]]
-    # Inspelningarna per organ och datum.
-    inspelningar: dict[tuple[str, str], Inspelning] = field(default_factory=dict)
+    inspelningar: dict[tuple[str, str], Inspelning]
 
 
 @dataclass(frozen=True)
@@ -52,7 +51,7 @@ class Mote:
     handlingar: dict[int, str]
     # Sammanträdets egna paragrafer, ur kommunens.
     egna: list[dict]
-    inspelning: Inspelning | None = None
+    inspelning: Inspelning | None
 
     @cached_property
     def punkter(self) -> list[Punkt]:
