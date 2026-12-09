@@ -112,9 +112,19 @@ def kallans_sida(steg: Steg, underlag: Underlag) -> str:
 def kontrollera_sidan(steg: Steg, slag: Slag, sidan: str) -> None:
     if provbar(steg.text) not in sidan:
         raise ValueError(f"texten står inte på {steg.kalla}")
-    avsandare = steg.fas == slag.avsandare
-    if not (star_pa(steg.varde, sidan) if avsandare else provbar(steg.varde) in sidan):
+    if not (
+        star_pa(steg.varde, sidan) if avsandare(steg, slag) else delar_pa(steg, sidan)
+    ):
         raise ValueError(f"värdet står inte på {steg.kalla}")
+
+
+def avsandare(steg: Steg, slag: Slag) -> bool:
+    return steg.fas == slag.avsandare
+
+
+# Ett värde med flera delar, som årtalen "2027, 2029", prövas del för del.
+def delar_pa(steg: Steg, sidan: str) -> bool:
+    return all(provbar(d) in sidan for d in steg.varde.split(", "))
 
 
 def kontrollera_varde(steg: Steg, slag: Slag) -> None:

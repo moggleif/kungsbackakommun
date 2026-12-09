@@ -12,7 +12,8 @@ Vad poolen innehåller just nu, vilka sammanträden som saknar kallelse
 och handlingar eller protokoll, varje dokument med sina tabeller, en
 kalender med kommunens sammanträden och partiernas gruppmöten,
 nämndernas och fullmäktiges mål och direktiv, nämndernas lokalbehov,
-också för hela kommunen med budgeten för nya lokaler,
+också för hela kommunen med budgeten för nya lokaler och året de ska
+vara klara,
 initiativärenden, handlingsplaner och redovisningar, fullmäktiges
 motioner och interpellationer, med det som är nytt, pågår och är
 avslutat överst på organets sida, detaljplanerna med kommunens projekt och deras dokument och

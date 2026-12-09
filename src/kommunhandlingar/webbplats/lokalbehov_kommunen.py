@@ -1,8 +1,10 @@
-"""Krav: K117 i docs/02-KRAV.md, ADR-0140. Test: tests/test_lokalbehov_kommunen.py.
+"""Krav: K117 och K120 i docs/02-KRAV.md, ADR-0140 och ADR-0143.
+Test: tests/test_lokalbehov_kommunen.py.
 
 Sidan om lokalbehoven för hela kommunen: överst budgeten för nya lokaler
-(`lokalbudgetsida.py`), sedan alla organs behov organ för organ i
-kommunfilens ordning, med organets namn, i samma sammandrag, tidslinje och
+(`lokalbudgetsida.py`) och året varje behov ska vara klart enligt
+lokalplanen (`klartabell.py`), sedan alla organs behov organ för organ
+i kommunfilens ordning, med organets namn, i samma sammandrag, tidslinje och
 kort som på nämndens sida (`sparsida.py`). Urvalet har ett val per organ,
 och "senaste" gäller varje nämnds eget senaste lokalbehov.
 """
@@ -14,6 +16,7 @@ from kommunhandlingar.konfiguration import Kommun
 from kommunhandlingar.webbplats import adresser, ram
 from kommunhandlingar.webbplats.bygge import Bygge
 from kommunhandlingar.webbplats.inbaddning import skript, stil
+from kommunhandlingar.webbplats.klartabell import klartabell
 from kommunhandlingar.webbplats.lokalbehovsslag import LOKALBEHOV
 from kommunhandlingar.webbplats.lokalbudgetsida import budgeten
 from kommunhandlingar.webbplats.mall import sida
@@ -71,7 +74,8 @@ def lokalbehov_kommunen(sammanhang: Sammanhang) -> str:
 def behoven(vy: Vy, stegen: list[Steg]) -> str:
     sakerna = organ_for_organ(vy.kommun, stegen)
     return (
-        '<h2 id="behoven">Nämndernas lokalbehov</h2>'
+        klartabell(sakerna, vy.kommun)
+        + '<h2 id="behoven">Nämndernas lokalbehov</h2>'
         + sammandrag(sakerna)
         + urval(vy.kommun, sakerna)
         + tidslinje(vy, sakerna)
