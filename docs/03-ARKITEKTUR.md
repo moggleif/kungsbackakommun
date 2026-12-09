@@ -398,6 +398,7 @@ src/kommunhandlingar/
                    indexet, paragraferna och llms.txt (steg 3)
 kommuner/<kommun>.toml
 kalender/<kommun>.csv  sammanträdena i kalendern, skrivna för hand (K22)
+inspelningar/<kommun>.csv  inspelade sammanträden, skrivna för hand (K123)
 versioner/<kommun>.csv varje ny version från en levande källa, skriven av steg 2 (K53)
 mal/<kommun>.csv       nämndernas mål och direktiv, skrivna för hand (K26)
 uppfoljningar/<kommun>.csv  nämndernas uppföljningar av målen i protokollen (K28)
@@ -3192,6 +3193,46 @@ en kommun, så att de går att jämföra.
   kommunens underlag (`Kommununderlag.aren`); målsidan och spårsidornas
   `Vy` tar det därifrån.
 
+## Inspelningarna
+
+Hur och varför står i
+[ADR-0147](decisions/0147-inspelningarna-lankas-fran-sammantradets-sida.md)
+(K123). En kommun med en fil `inspelningar/<kommun>.csv` får en länk till
+inspelningen på sammanträdets sida ([Sammanträdets sida](#sammanträdets-sida)).
+
+- **Filen** är CSV som kalenderns, en rad per inspelning, sorterad på
+  datum och organ:
+
+  | Kolumn      | Betyder                                                      |
+  | ----------- | ------------------------------------------------------------ |
+  | `organ`     | Organets id i kommunfilen.                                   |
+  | `datum`     | Sammanträdets datum, ÅÅÅÅ-MM-DD, samma som mappen i poolen.  |
+  | `plattform` | `youtube` eller `mediaflow`.                                 |
+  | `adress`    | Inspelningen, som källan länkar den.                         |
+  | `langd`     | Sändningens längd i hela sekunder, som plattformen anger den, eller tomt. |
+  | `textning`  | Textningen hos plattformen, eller tomt.                      |
+  | `kalla`     | Sidan där kommunen listar inspelningen.                      |
+
+- **Källorna** läses av AI-agenten för hand. Mediaflows spelare har
+  längden (`duration`, strömmen och inte mötet) och textningen
+  (`subtitles`) i `https://m.mediaflow.com/json/<id>`. YouTube läses inte:
+  `robots.txt` stänger textningen och spelarens data, och villkoren
+  tillåter inte automatisk hämtning. En sändning som inte ägt rum skrivs
+  inte in.
+- **Kontrollen** (`webbplats/inspelningar.py`) stoppar bygget med raden
+  om rubrikerna inte är kolumnerna ovan, ett organ inte står i
+  kommunfilen, ett datum inte är ÅÅÅÅ-MM-DD eller inte finns, poolen
+  saknar mappen `<organ>/<år>/<datum>/`, plattformen är okänd, adressen,
+  textningen eller källan inte börjar med `https://`, längden inte är ett
+  heltal eller ett sammanträde har två rader. Stommen är `radfil.py`, som
+  för kalendern. En fil utan kommunfil stoppar också bygget.
+- **Sidan** (`webbplats/inspelningsavsnitt.py`): sammanträdets sida har
+  efter dokumenten rubriken Inspelningen med en länk "Inspelningen på
+  <plattform>", längden i timmar och minuter, länken till textningen och
+  källan. Ett sammanträde utan rad har inget avsnitt, eftersom de flesta
+  organ inte sänds. En rad för ett sammanträde utan egen sida syns inte.
+- **llms.txt** länkar filen bland filerna som skrivs för hand.
+
 ## Sammanträdets sida
 
 Hur och varför står i
@@ -3209,6 +3250,8 @@ kallelse, handlingar och protokoll och ur kommunens paragrafer
   sammanträdets rubrik på organets sida länkar dit ("punkt för punkt").
 - **Överst** står en rad per dokument från sammanträdet, i
   organsidans ordning (kallelse, handlingar, protokoll), med antalet sidor.
+- **Inspelningen** står efter dokumenten, när kommunens fil har en rad för
+  sammanträdet ([Inspelningarna](#inspelningarna), K123).
 - **Förslaget** är kallelsens. En punkt utan förslag i tabellen säger att
   kallelsen inte har något; en punkt ur löptext säger att det inte gick
   att läsa.

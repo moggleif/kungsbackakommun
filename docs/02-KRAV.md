@@ -3268,3 +3268,27 @@ då över dagen bredvid.
 - **Så** ryms rutan i sin cell, i månadsvyn som i listan, och texten
   bryts inne i rutan i stället för att gå över i cellen bredvid. En
   förkortning som ryms i cellen bryts inte.
+
+## K123 — Sammanträdets sida länkar inspelningen
+
+Hur står i [Inspelningarna](03-ARKITEKTUR.md#inspelningarna).
+Issue [#578](https://github.com/moggleif/kungsbackakommun/issues/578).
+Region Halland sänder regionfullmäktige och lägger inspelningarna på en
+egen sida, och datarepot har en rad per inspelning i en fil skriven för
+hand ([ADR-0146](https://github.com/moggleif/regionhalland/pull/102)).
+
+- **Givet** en kommun med en fil `inspelningar/<kommun>.csv` som har en
+  rad för ett sammanträde med en egen sida (K54)
+- **När** webbplatsen byggs
+- **Så** har sammanträdets sida, efter dokumenten, en länk till
+  inspelningen med plattformens namn, sändningens längd när filen har
+  den, en länk till textningen när filen har den, och källan. Ett
+  sammanträde utan rad har inget om inspelningar.
+
+- **Givet** en rad i filen med ett organ som inte står i kommunfilen, ett
+  datum som inte är ÅÅÅÅ-MM-DD, ett sammanträde utan mapp i poolen, en
+  okänd plattform, en adress, textning eller källa som inte börjar med
+  `https://`, en längd som inte är ett heltal i sekunder, eller ett
+  sammanträde som redan har en rad
+- **När** webbplatsen byggs
+- **Så** stoppas bygget med filen, raden och vad som är fel.
