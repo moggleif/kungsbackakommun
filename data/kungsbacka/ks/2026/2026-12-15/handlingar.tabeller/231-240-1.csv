@@ -1,0 +1,178 @@
+Processnummer,Process,Processbeskrivning
+2,Ge verksamhetsstöd,
+2.0,Samordnat verksamhetsstöd,
+2.0.0,Ledning,
+2.0.0.1,Leda - Styra - Organisera,"Ledning, styrning och organisering inom verksamhetsområdet samordnat
+verksamhetsstöd."
+2.0.1,Samordnat verksamhetsstöd,
+2.0.1.0,Leda - Styra - Organisera,"Ledning, styrning och organisering inom processgruppen samordnat
+verksamhetsstöd."
+2.0.1.1,"Planering och budgetering av
+verksamhetsstöd",Planering och budgetering av verksamhetsstöd.
+2.0.1.2,Leverans av verksamhetsstöd,Leveranser inom verksamhetsstöd.
+2.1,Informationsförvaltning,
+2.1.0,Ledning,
+2.1.0.0,Leda - Styra - Organisera,"Ledning, styrning och organisering inom verksamhetsområdet
+informationsförvaltning."
+2.1.1,Informationssäkerhet,
+2.1.1.0,Leda - Styra - Organisera,"Ledning, styrning och organisering inom processgruppen
+informationssäkerhet."
+2.1.1.1,Hantera informationssäkerhet,Hantering av arbetet kring informationssäkerhet.
+2.1.1.2,Hantera personuppgifter,Hantering av arbetet kring dataskydd.
+2.1.2,Registratur,
+2.1.2.0,Leda - Styra - Organisera,"Ledning, styrning och organisering inom processgruppen registratur."
+2.1.2.1,"Hantera och registrera inkommande
+handlingar","Hantering av postöppning, skanning och registrering av inkomna
+handlingar."
+2.1.2.2,Hantera och registrera ärenden,Hantering och registrering av ärenden i diarium.
+2.1.3,"Dokumentation &
+dokumenthantering",
+2.1.3.0,Leda - Styra - Organisera,"Ledning, styrning och organisering inom processgruppen dokumentation
+& dokumenthantering."
+2.1.3.1,"Utreda och besluta om bevarande och
+gallring","Initiering av gallring, genomförande av gallringsutredning och fattande av
+gallringsbeslut."
+2.1.3.2,Planera och hantera dokumentation,Framtagande av informationsbeskrivning och klassificeringsstruktur.
+2.1.3.3,"Hantera strategi för bevarande av e-
+handlingar",Hantera strategi för bevarande i e-arkiv.
+2.1.4,Arkivering,
+2.1.4.0,Leda - Styra - Organisera,"Ledning, styrning och organisering inom processgruppen arkivering."
+2.1.4.1,Analog arkivering,Hantering av leveranser till kommunarkivet.
+2.1.4.2,Överföra e-handlingar till mellanarkiv,Hantering av leveranser till digitalt mellanarkiv.
+2.1.4.3,"Överföra e-handlingar till system för
+bevarande",Hantering av leveranser till digitalt slutarkiv.
+2.1.5,Arkivförvaltning,
+2.1.5.0,Leda - Styra - Organisera,"Ledning, styrning och organisering inom processgruppen arkivförvaltning."
+2.1.5.1,Beskriva och redovisa arkiv,Hantering av arkivförteckning för kommunarkivet.
+2.1.5.2,Hantera arkiv,Hantering handlingar i kommunarkivet.
+2.2,"Systemförvaltning och
+arkitektur",
+2.2.0,Ledning,
+2.2.0.1,Leda - styra - organisera,"Ledning, styrning och organisering inom verksamhetsområdet
+systemförvaltning och arkitektur."
+2.2.1,Hantera systemförvaltning,
+2.2.1.1,Administrera systemförvaltning,Administration av systemförvaltning.
+2.2.2,Systemförvaltning,
+2.2.2.0,Leda - Styra - Organisera,"Ledning, styrning och organisering inom processgruppen
+systemförvaltning."
+2.2.2.1,Äga system,Hantering av ägande av system.
+2.2.2.2,Utveckla system,Hantering av systemutveckling.
+2.2.2.3,Förvalta system,Hantering systemförvaltning.
+2.3,HR/Personal,
+2.3.0,Ledning,
+2.3.0.1,Leda - Styra - Organisera,"Ledning, styrning och organisering inom verksamhetsområdet
+HR/Personal."
+2.3.1,Samverkan och förhandling,
+2.3.1.0,Leda - Styra - Organisera,"Ledning, styrning och organisering inom processgruppen samverkan och
+förhandling."
+2.3.1.1,Hantera samverkan enligt avtal,"Initiering, genomförande och avslut av samverkan."
+2.3.1.2,Hantera LAS,Hantering av ärenden gällande LAS.
+2.3.1.3,Hantera lönerevision,Hantering av lönerevision.
+2.3.1.4,Hantera personalsamtal,Hantering av personalsamtal.
+2.3.2,Kompetensförsörjning,
+2.3.2.1,Rekrytera,"I processen ingår att analysera och ta fram kravprofil, besluta om
+rekrytering och val av rekryteringskanal, annonsera, registrera inkomna
+ansökningar, göra urval, intervjua kandidater, ta referenser, MBL-
+förhandla, erbjuda anställning samt introducera nyanställd."
+2.3.2.2,Kompetensutveckla,Hantering av kompetensutveckling.
+2.3.2.3,Utbilda i ledarskap,Hantering av utbildning i ledarskap.
+2.3.2.5,Hantera omställning,Hantering av ärenden gällande omställning.
+2.3.3,Bemanning,
+2.3.3.0,Leda - Styra - Organisera,"Ledning, styrning och organisering inom processgruppen bemanning."
+2.3.3.1,Hantera jourtjänstgöring,Hantering av journtjänstgöring.
+2.3.3.2,Hantera schemaläggning,Hantering av schemaläggning.
+2.3.3.3,Semesterplanera,Hantering av semesterplanering.
+2.3.3.4,Hantera särskilda anställningsformer,Hantering av ärenden gällande särskilda anställningsformer.
+2.3.4,Arbetsmiljö allmänt,
+2.3.4.0,Leda - Styra - Organisera,"Ledning, styrning och organisering inom processgruppen arbetsmiljö
+allmänt."
+2.3.4.1,Bedriva systematiskt arbetsmiljöarbete,"I processen ingår att fördela arbetsuppgifter, undersöka och utreda
+arbetsmiljö, bedöma risker, upprätta handlingsplan, vidta åtgärder,
+kontrollera och följa upp åtgärder, hantera årlig uppföljning."
+2.3.4.2,Göra arbetsmiljöutredningar,"I processen ingår att initiera och planera, samla in och sammanställ
+underlag, utred och analysera, rapportera."
+2.3.4.4,Hantera krisstöd,Hantering av krisstöd.
+2.3.5,Personalhälsa,
+2.3.5.1,Bedriva friskvård,Hantering av friskvårdsersättning.
+2.3.5.2,Utföra medicinska kontroller,Hantering av medicinska kontroller.
+2.3.5.4,Hantera tillbud,"I processen ingår att utreda tillbud, anmäla tillbud, bedöma risker,
+åtgärda risker, upprätta handlingsplan, kontrollera och följa upp åtgärder,
+rapportera tillbudssamanställning."
+2.3.5.5,Hantera olycksfall,"I processen ingår att utreda olycksfall, hantera anmälan,
+arbetsplatsutredning, bedöma risker, upprätta handlingsplan, åtgärda
+risker, kontrollera och följa upp, rapportera sammanställning av
+olyckstillbud och arbetsskador."
+2.3.5.6,Rehabilitera,"I processen ingår att planera rehabilitering, genomföra
+rehabiliteringsutredning, upprätta handlingsplan, genomföra åtgärder,
+följa upp rehabilitering, avsluta rehabilitering."
+2.3.6,PA,
+2.3.6.0,Leda - Styra - Organisera,"Ledning, styrning och organisering inom processgruppen PA."
+2.3.6.1,Beräkna och betala ut lön,Hantering av beräkning och utbetalning av lön.
+2.3.6.2,Hantera personalförsäkring,Hantering av personalförsäkring.
+2.3.8,Övriga personalåtgärder,
+2.3.8.1,Hantering av bisysslor,Hantering av ärenden gällande bisysslor.
+2.3.8.2,Hantering av disciplinåtgärder,Hantering av ärenden gällande disciplinåtgärder.
+2.3.9,Upphörande av anställning,
+2.3.9.0,Leda - Styra - Organisera,"Ledning, styrning och organisering inom processgruppen upphörande av
+anställning."
+2.3.9.1,Hantera egen uppsägning,Hantering av ärenden gällande egen uppsägning.
+2.3.9.2,Hantera uppsägning från arbetsgivaren,Hantering av ärenden gällande uppsägning från arbetsgivaren.
+2.3.9.3,"Hantera upphörande av tidsbegränsad
+anställning",Hantering av ärenden gällande upphörande av tidsbegränsad anställning.
+2.3.9.4,Hantera tjänstepension,Hantering av tjänstepension.
+2.3.9.6,Hantera rätt att fortsätta till 67,Hantering av rätten att fortsätta att arbetat till 67 års ålder.
+2.3.9.7,Hantera dödsfall,Hantering av dödsfall.
+2.4,Ekonomi,
+2.4.0,Ledning,
+2.4.0.1,Leda - Styra - Organisera,"Ledning, styrning och organisering inom verksamhetsområdet ekonomi."
+2.4.1,Redovisning,
+2.4.1.0,Leda - Styra - Organisera,"Ledning, styrning och organisering inom processgruppen redovisning."
+2.4.1.1,Fakturera kunder,Hantering av fakturering till kunder.
+2.4.1.2,Hantera leverantörsfakturor,Hantering av leverantörsfakturor.
+2.4.1.3,Redovisa inkomstskatt och moms,Hantering av redovisning av inkomstskatt och moms.
+2.4.1.4,Bokföra och redovisa,Hantering av bokföring och redovisning.
+2.4.2,Kapitalförvaltning,
+2.4.2.1,Hantera upplån,Hantering av upplån.
+2.4.2.2,Hantera utlån,Hantering av utlån.
+2.4.2.5,Hantera kommunal borgen,Hantering av kommunal borgen.
+2.4.3,Bidragshantering,
+2.4.3.1,Hantera statsbidrag,Hantering av ärenden gällande statsbidrag.
+2.5,Inköp,
+2.5.0,Ledning,
+2.5.0.1,Leda - Styra - Organisera,"Ledning, styrning och organisering inom verksamhetsområdet inköp."
+2.5.1,Inköp,
+2.5.1.0,Leda - Styra - Organisera,"Ledning, styrning och organisering inom organisera processgruppen
+inköp."
+2.5.1.1,"Hantera upphandling över
+direktupphandlingsgräns",Hantering av upphandling över direktupphandlingsgränsen.
+2.5.1.2,Hantera direktupphandling,Hantering av direktupphandling.
+2.5.1.3,Avropa på befintliga avtal,Hantering av avropa på befintliga avtal.
+2.8,Kris och säkerhet,
+2.8.1,Intern krisledning,
+2.8.1.0,Leda - Styra - Organisera,"Ledning, styrning och organisering inom verksamhetsområdet kris och
+säkerhet."
+2.8.1.1,Utöva intern krisledning,Utövande av intern krisledning.
+2.8.2,Kris och säkerhetsarbete,
+2.8.2.0,Leda - Styra - Organisera,"Ledning, styrning och organisering inom processgruppen kris och
+säkerhetsarbete."
+2.8.2.1,"Bedriva systematiskt
+riskhanteringsarbete",Bedrivande av systematiskt riskhanteringsarbete.
+2.8.2.4,Hantera brandskydd,Hantering av brandskydd.
+2.8.2.5,Säkerhetsskydd,Hantering av säkerhetsskydd.
+2.9,"Information och
+marknadsföring",
+2.9.0,Ledning,
+2.9.0.1,Leda - Styra - Organisera,"Ledning, styrning och organisering inom verksamhetsområdet information
+och marknadsföring."
+2.9.1,Profilarbete,
+2.9.1.1,Leda - Styra - Organisera,"Ledning, styrning och organisering inom processgruppen profilarbete."
+2.9.1.2,Hantera grafisk profil och varumärke,Hantering av grafisk profil och varumärke.
+2.9.1.3,Hantera profilprodukter,Hantering av profilprodukter.
+2.9.1.4,Göra marknadsundersökningar,Hantering av marknadsundersökningar.
+2.9.2,Informationsförsörjning,
+2.9.2.1,Publicera på extern webb,Publicering på extern webb.
+2.9.2.2,Publicera på intern webb,Publicering på intern webb.
+2.9.2.3,Publicera på sociala medier,Publicering på sociala medier.
+2.9.2.4,Hantera releaser och presskontakter,Hantering av releaser och presskontakter.
+2.9.2.5,Hantera broschyrer,Hantering av broschyrer.
+2.9.2.6,Annonsera,Hantering av annonsering.
