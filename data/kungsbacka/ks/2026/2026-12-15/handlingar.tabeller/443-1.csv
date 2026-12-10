@@ -1,0 +1,12 @@
+Verksamhetstyp:,2. Ge verksamhetsstöd,,,,
+Verksamhetsområde:,2.2. Systemförvaltning och arkitektur,,,,
+Processgrupp:,2.2.2. Systemförvaltning,,,,
+Process:,2.2.2.2 Utveckla system,,,,
+Aktivitet,Handling,Förvaring,Format,Bevara/Gallra,Anmärkning
+"Dokumentera
+processer",Processbeskrivning,Insidan,Digitalt,Vid inaktualitet,"Beskrivning av processer som stöds av
+verksamhetssystemet."
+Stödja förvaltning,Mall,Insidan,Digitalt,Vid inaktualitet,
+"Dokumentera
+ändringar",Ändringslogg,Insidan,Digitalt,10 år,"Dokumentation av ändringar som genomförs i
+verksamhetssystemet."

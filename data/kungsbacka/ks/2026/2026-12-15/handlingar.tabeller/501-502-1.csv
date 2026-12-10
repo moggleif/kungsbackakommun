@@ -1,0 +1,48 @@
+Verksamhetstyp:,2. Ge verksamhetsstöd,,,,
+Verksamhetsområde:,2.3. HR/Personal,,,,
+Processgrupp:,2.3.9. Upphörande av anställning,,,,
+Process:,2.3.9.2 Hantera uppsägning från arbetsgivaren,,,,
+Aktivitet,Handling,Förvaring,Format,Bevara/Gallra,Anmärkning
+Informera,"Kopia på varsel om
+uppsägning",Se anmärkning,Papper,Se anmärkning,"Original skickas till fack. Varsel som resulterar
+i avslut bevaras i Novi.
+Varsel som inte resulterar i avslut e-postas till
+personalarkiv och gallras efter 2 år.
+(e-post borttagen)"
+,"Kopia på underättelse
+om uppsägning",Se anmärkning,Digitalt,Se anmärkning,"Original skickas till medarbetare. Underättelse
+som resulterar i avslut bevaras i Novi.
+Underrättelse som inte resulterar i avslut e-
+postas till personalarkiv och gallras efter 2 år.
+(e-post borttagen)"
+,"Kopia på varsel om
+avsked",Se anmärkning,Papper,Se anmärkning,"Original skickas till berörd. Varsel som
+resulterar i avslut bevaras i Novi.
+Varsel som inte resulterar i avslut e-postas till
+personalarkiv och gallras efter 2 år.
+(e-post borttagen)"
+,"Kopia på underättelse
+om avsked",Se anmärkning,Papper,Se anmärkning,"Original skickas till berörd. Underättelse som
+resulterar i avslut bevaras i Novi."
+Besluta,"Besked om avslut av
+anställning","Personakt
+Personalakt",Papper,Bevaras,
+,"Beslut om varaktig
+sjukersättning",Personakt,Papper,Bevaras,
+,"Beslut om varaktig
+socialförsäkringsförmån",Personalakt,Papper,Bevaras,"Besked om hel sjukersättning (upprättas av
+kommunen), med tillhörande bilaga (beslut
+från Försäkringskassan)"
+,"Beslut rörande
+anställningsavtal",Personalakt,Papper,Bevaras,"Hävning, ogiltigförklaring eller andra
+beslut/ställningstaganden rörande
+anställningsavtal."
+,"Skriftlig grund för
+uppsägning/avsked","Personakt
+Personalakt",Papper,Bevaras,Kan begäras av berörd medarbetare.
+,"Överenskommelse om
+arbetsbefrielse","Personakt
+Personalakt",Papper,Bevaras,
+,"Överenskommelse om
+avslutad anställning","Personakt
+Personalakt",Papper,Bevaras,Med eller utan avgångsvederlag.

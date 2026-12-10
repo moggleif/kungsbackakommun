@@ -1,0 +1,33 @@
+Verksamhetstyp:,1. Ledning av kommunal myndighet,,,,
+Verksamhetsområde:,1.4. Demokrati och insyn,,,,
+Processgrupp:,1.4.2. Offentlig dialog,,,,
+Process:,1.4.2.6 Hanteras synpunkter,,,,
+Aktivitet,Handling,Förvaring,Format,Bevara/Gallra,Anmärkning
+Ta emot synpunkt,"Inkommen synpunkt
+av betydelse för
+verksamheten",Se anm.,Digitalt,Bevaras,"Avser synpunkt oavsett vilken kanal den
+inkommer via.
+Om synpunkten hör till ett ärende registreras
+den i ärendet i aktuellt verksamhetssystem
+eller diarium.
+Om synpunkten inte hör till ett ärende
+registreras den i ett nytt ärende i diarium."
+,"Inkommen synpunkt
+av tillfällig eller ringa
+betydelse för
+verksamheten",Se anm.,Digitalt,2 år,"Avser synpunkt oavsett vilken kanal den
+inkommer via. Förvaras i den kanal den
+inkommit."
+"Lämna svar på
+synpunkt","Svar på synpunkt av
+betydelse för
+verksamheten",Se anm.,Digitalt,Bevaras,"Svaret registreras i samma ärende som
+synpunkten i aktuellt verksamhetssystem eller
+diarium."
+,"Svar på synpunkt av
+tillfällig eller ringa
+betydelse för
+verksamheten",Se anm.,Digitalt,2 år,"Avser synpunkt oavsett vilken kanal de
+inkommer via. Svaret hanteras i samma
+ärende eller samma förvaringsplats som
+synpunkten."
