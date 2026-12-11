@@ -5,21 +5,21 @@ datum: 2026-12-16
 lopnr: null
 typ: handlingar
 namn: null
-kallnyckel: sitevision:18.1bfbe0351a24fb8136834e87
-tidigare_kallnycklar: []
+kallnyckel: sitevision:18.1bfbe0351a24fb813683c7cd
+tidigare_kallnycklar: [sitevision:18.1bfbe0351a24fb8136834e87]
 arenden: null
-kalla_url: https://kungsbacka.se/download/18.1bfbe0351a24fb8136834e87/1796931020682/N%C3%A4mnden%20f%C3%B6r%20Kultur%20&%20Fritid%20handlingar%202026-12-16.pdf
-sha256: 27c60c8e4c765422d6c19fc17de7243373673cf6ee6ffd52bc3729b341ef07cf
-bytes: 16284700
-sidor: 215
-hamtad: 2026-12-11T06:56:41+00:00
-konverterad: 2026-12-11T06:59:06+00:00
+kalla_url: https://kungsbacka.se/download/18.1bfbe0351a24fb813683c7cd/1796976012204/N%C3%A4mnden%20f%C3%B6r%20Kultur%20&%20Fritid%20handlingar%202026-12-16.pdf
+sha256: 0e17ef006a71490d21709ba0911075d57c631a173775b9e580ea026d8d8d4b45
+bytes: 16525384
+sidor: 223
+hamtad: 2026-12-11T16:48:54+00:00
+konverterad: 2026-12-11T16:51:01+00:00
 pipeline: kommunhandlingar 0.22.0 / pdfplumber 0.11.10 / pdfminer.six 20260107 / pypdfium2 5.15.2 / tesseract 5.5.0 swe 4.1.0 / rapidocr 3.10.0 / onnxruntime 1.32.0
 kvalitet: ocr
 fel: null
-kvalitet_per_sida: [ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ocr, ocr, ocr, ocr, ocr, ocr, ocr, ocr, ocr, ocr, ocr, ocr, ocr, ocr, ocr, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, tabell-osaker, ok, ok, ok, tabell-osaker, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, tabell-osaker, ok, ok, ok, ok, ok, ok, tabell-osaker, tabell-osaker, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok]
-tal_obekraftade: [124, 127, 172, 175, 177, 180, 183]
-figurer: [4, 5, 6, 7, 8, 9, 11, 13, 15, 18, 34, 45, 50, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 163, 176]
+kvalitet_per_sida: [ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ocr, ocr, ocr, ocr, ocr, ocr, ocr, ocr, ocr, ocr, ocr, ocr, ocr, ocr, ocr, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, tabell-osaker, ok, ok, ok, tabell-osaker, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, tabell-osaker, ok, ok, ok, ok, ok, ok, tabell-osaker, tabell-osaker, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok]
+tal_obekraftade: [132, 135, 180, 183, 185, 188, 191]
+figurer: [4, 5, 6, 7, 8, 9, 11, 13, 15, 18, 34, 45, 50, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 171, 184]
 tolkade: []
 granskad: null
 ---
@@ -4577,6 +4577,252 @@ www.kungsbacka.se
 
 <!-- sida 116 -->
 
+YTTRANDE
+Nämnden för Förskola & Grundskola
+Till                                                  Datum
+Nämnden för Kultur & Fritid                      2026-12-11
+
+Diarienummer
+Ert diarienummer
+FG-2026-00630
+KFT-2026-00253
+Yttrande över Kultur & Fritids remiss: BRÅ: strategisk inriktning, KFT-2026-00253
+
+Sammanfattande inställning
+
+Lokala BRÅ med styrgrupp har sammanställt årslägesbild för 2026 samt strategisk inriktning för 2027
+och 2028. Årslägesbild och inriktning har remitterats till samtliga nämnder för yttrande. Nämnden för
+Förskola & Grundskola anser att förslaget till strategisk inriktning är väl avvägt och relevant.
+Nämnden ställer sig positiva till förslaget till strategisk inriktning.
+
+Nämndens inställning i detalj
+Förslaget anger tre prioriterade mål för trygghetsskapande och brottförebyggande arbete i Kungsbacka
+kommun 2027 och 2028. De prioriterade målen är framskrivna utifrån årslägesbilden 2026. Det
+förebyggande arbetet mot alkohol, narkotika, droger, tobak och spel (ANDTS) finns som ett viktigt
+perspektiv som löper som en röd tråd genom alla tre prioriterade mål.
+
+1.1 Stärka barn och ungas motståndskraft mot kriminalitet och destruktiva normbrytande
+beteenden.
+Nämnden för Förskola & Grundskola instämmer i vikten av att tidigt upptäcka, förebygga och
+motverka att barn och unga involveras i kriminalitet, normalisering av våld, tystnadskultur och andra
+destruktiva normbrytande beteenden, i både fysiska och digitala miljöer.
+
+Nämnden instämmer i vikten av att tidigt arbeta med skyddsfaktorer så som god hälsa, skolgång,
+trygga vuxenrelationer, meningsfull fritid, demokratiska värderingar, delaktighet och tillit till
+samhällets institutioner.
+
+Vidare ställer sig nämnden positiva till ytterligare samverkan och delaktighet bland invånare som ska
+leda till bättre förutsättningar för att tidigt upptäcka risker och bidra till det brottsförebyggande arbetet.
+Målet är att minska riskerna för att barn och unga hamnar i destruktiva miljöer och beteenden som får
+negativa konsekvenser för dem och för samhället.
+
+1 (2)
+Nämnden för Förskola & Grundskola                         Kungsbacka kommun
+434 81 Kungsbacka
+Besöksadress
+Stadshuset, Storgatan 37
+Telefon 0300-83 40 00
+www.kungsbacka.se
+
+<!-- sida 117 -->
+
+KUNGSBACKA  KOMMUN
+2 (2)
+
+1.2 Motverka välfärdsbrott och otillåten påverkan samt säkerställa sund konkurrens.
+
+Nämnden för Förskola & Grundskola instämmer i förslaget till strategisk inriktning med fokus på att
+förvaltningar genom kunskapsbaserade arbetssätt, riskmedvetenhet och samverkan ska förebygga
+välfärdsbrott, korruption, ekonomisk brottslighet och otillåten påverkan. Nämnden är mån om att
+kommunens resurser används korrekt, att oseriösa aktörer motverkas och att invånare, företag och
+medarbetare känner tillit till kommunens verksamhet.
+
+1.3 Förebygga våld, utsatthet och brott i nära relationer.
+
+Nämnden för Förskola & Grundskola ställer sig bakom arbetet med att förebygga våld i nära relationer
+samt annan utsatthet som drabbar barn, vuxna och äldre. Nämnden anser också att särskild
+uppmärksamhet ska riktas mot barn som utsätts för eller bevittnar våld samt personer som på grund av
+ålder, funktionsnedsättning eller annan utsatthet löper ökad risk att utsättas för våld.
+
+Nämnden anser också att stärkt samverkan mellan olika parter ska öka förutsättningarna för att
+samordnade effektiva insatser ska kunna ges till de utsatta. Insatserna ska också bidra till att förebygga
+våld och öka tryggheten i Kungsbacka.
+
+Nämnden för Förskola & Grundskola ställer sig positiva till förslaget till strategisk inriktning.
+
+<!-- sida 118 -->
+
+KUNGSBACKA KOMMUN                  SAMMANTRÄDESPROTOKOLL
+Nämnden för Förskola & Grundskola
+Datum
+2026-12-10
+
+Plats och tid för Gåsevadholm, Storgatan 37 Klockan 16:00
+sammanträde
+Beslutande    Ledamöter                     Tjänstgörande ersättare
+Emanuel Forsell (M), Ordförande Ulrika Nyhlén (M) ersätter Per
+Jan Eric Knutas (L), 1:e vice ordförande Stenberg (M)
+Johan Tolinsson (S), 2:e vice ordförande
+Paul Blomdahl (M)
+Mia Sundvall (M)
+Sofia Hansen (M)
+
+Helen Thylin (S)
+Anna-Karin Granberg (SD)
+Susanne Andersson (SD)
+Peter Lundin (C)
+Jenny Thorbjörnsson (KD)
+Jan-Christer Jansson (V)
+
+Övriga närvarande Ersättare                 Tjänstepersoner
+Marie-Louise Alfvegren (M)    Stigert Pettersson, förvaltningschef
+Sissi Johansson (S)           Lars Sundbom, utvecklare
+Ann-Louise Lundqvist (S)      Britta Ryding, nämndsekreterare
+Marie Wadström (KD)
+Personalföreträdare           Övriga
+
+Plats och tid för justering Direktjustering.
+
+Sekreterare   Lars Sundbom                  Paragrafer § 145
+
+Ordförande    Emanuel Forsell (M)
+
+Protokolljusterare Jan Eric Knutas (L)
+
+<!-- sida 119 -->
+
+KUNGSBACKA KOMMUN                  SAMMANTRÄDESPROTOKOLL           2 (4)
+Nämnden för Förskola & Grundskola
+Datum
+2026-12-10
+
+Innehåll
+
+§ 145 Dnr FG-2026-00630
+BRÅ – Remiss av strategisk inriktning till berörda nämnder för yttrande ... 3
+
+Det här dokumentet är digitalt signerat
+Transaktionsidentitet: D61FE9072B0410DDA51B66FC08D72F7B60194306EE
+Transaktionsidentitet: D07C987FEDE416A8CA46AF2073E979117D5E729221
+
+<!-- sida 120 -->
+
+KUNGSBACKA KOMMUN                  SAMMANTRÄDESPROTOKOLL           3 (4)
+Nämnden för Förskola & Grundskola
+Datum
+2026-12-10
+
+§ 145                      Dnr FG-2026-00630
+BRÅ – Remiss av strategisk inriktning till berörda nämnder för yttrande
+
+Beslut
+
+Nämnden för Förskola & Grundskola antar yttrande, daterat 2026-11-19, och
+översänder det som sitt svar till nämnden för Kultur & Fritid.
+
+Nämnden för Förskola & Grundskola beslutar att omedelbart justera ärendet.
+
+Sammanfattning av ärendet
+
+Lokala BRÅ med styrgrupp har upprättat en årslägesbild och strategisk inriktning.
+Nämnden för Förskola & Grundskola är utsedd som en av flera remissinstanser och
+ska inkomma med yttrande senast 30 november 2026. Nämnden för Förskola och
+Grundskola har fått dispens på svarstiden för att kunna hantera ärendet vid nämndens
+decembersammanträde.
+Kungsbacka kommun har, i enlighet med lag (2023:196) om kommuners ansvar för
+brottsförebyggande arbete, tagit fram ett förslag till strategisk inriktning för det
+
+trygghetsskapande och brottsförebyggande arbetet under 2027–2028. Inriktningen
+utgår från kommunens brottsförebyggande lägesbild 2026 och har arbetats fram
+genom förvaltningsövergripande dialoger och samverkan med berörda myndigheter
+och aktörer.
+Den strategiska inriktningen omfattar tre prioriterade målområden:
+
+1\. Stärka barn och ungas motståndskraft mot kriminalitet och destruktiva beteenden.
+Genom tidiga och samordnade insatser ska kommunen förebygga att barn och unga
+involveras i kriminalitet, våld och andra normbrytande beteenden. Arbetet ska stärka
+skyddsfaktorer såsom trygg skolgång, goda vuxenrelationer, meningsfull fritid och
+tillit till samhället.
+
+2\. Motverka välfärdsbrott och otillåten påverkan samt säkerställa sund konkurrens.
+Kommunen ska utveckla kunskapsbaserade arbetssätt, stärka riskmedvetenheten och
+förbättra samverkan för att förebygga ekonomisk brottslighet, korruption och
+otillåten påverkan. Arbetet ska bidra till rättssäker resursanvändning, ökad tillit och
+ett sunt näringslivsklimat.
+
+3\. Förebygga våld, utsatthet och brott i nära relationer. Genom tidig upptäckt, ökad
+kunskap och stärkt samverkan ska kommunen förebygga våld och utsatthet samt
+säkerställa att personer i behov av stöd och skydd uppmärksammas i ett tidigt skede.
+Särskilt fokus riktas mot barn och andra särskilt utsatta grupper.
+Den strategiska inriktningen ska ligga till grund för kommunens fortsatta
+brottsförebyggande arbete. Konkreta åtgärder för att uppnå de prioriterade målen ska
+
+tas fram av tjänsteorganisationen under 2027 och 2028.
+
+Det här dokumentet är digitalt signerat
+Transaktionsidentitet: D61FE9072B0410DDA51B66FC08D72F7B60194306EE
+Transaktionsidentitet: D07C987FEDE416A8CA46AF2073E979117D5E729221
+
+<!-- sida 121 -->
+
+KUNGSBACKA KOMMUN                  SAMMANTRÄDESPROTOKOLL           4 (4)
+Nämnden för Förskola & Grundskola
+Datum
+2026-12-10
+
+Beslutsunderlag
+Förvaltningen för Förskola & Grundskolas tjänsteskrivelse, 2026-11-19. BRÅ –
+Remiss av strategisk inriktning till berörda nämnder för yttrande.
+Förvaltningen för Förskola & Grundskolas yttrande – Lokala BRÅ strategisk
+inriktning, 2026-11-19.
+
+Förvaltningen för Kultur & Fritid tjänsteskrivelse, 2026-10-13.
+Lokala BRÅ - Brottsförebyggande Lägesbild 2026.
+Lokala BRÅ - Brottsförebyggande strategisk inriktning och övergripande plan 2026.
+
+Beslutsgång
+
+Ordföranden konstaterar att det finns ett förslag till beslut, det liggande förslaget och
+finner att nämnden för Förskola & Grundskola beslutar enligt förslaget.
+
+Beslutet skickas till
+
+Nämnden för Kultur & Fritid.
+
+Det här dokumentet är digitalt signerat
+Transaktionsidentitet: D61FE9072B0410DDA51B66FC08D72F7B60194306EE
+Transaktionsidentitet: D07C987FEDE416A8CA46AF2073E979117D5E729221
+
+<!-- sida 122 -->
+
+Undertecknat    av följande personer
+
+EMANUEL FORSELL
+Datum:                  2026-12-10 18:43:37
+Transaktionsidentitet:  D61FE9072B0410DDA51B66FC08D72F7B60194306EE
+
+JAN ERIC ROBERT KNUTAS
+Datum:                  2026-12-10 18:45:15
+Transaktionsidentitet:  D07C987FEDE416A8CA46AF2073E979117D5E729221
+
+Underskriftstjänst:     twoday Underskriftstjänst
+
+© twoday
+
+<!-- sida 123 -->
+
+Dokumentet   är signerat av Ciceron DoÄ
+
+Organisation
+
+Organisation: Kungsbacka kommun
+Organisationsnr: 212000-1256
+E-post:   (e-post borttagen)
+
+© twoday
+
+<!-- sida 124 -->
+
 TJÄNSTESKRIVELSE
 
 Datum
@@ -4630,7 +4876,7 @@ Utvecklingsledare                                        Stadshuset, Storgatan 3
 Telefon 0300-83 40 00
 www.kungsbacka.se
 
-<!-- sida 117 -->
+<!-- sida 125 -->
 
 KUNGSBACKA  KOMMUN
 2 (3)
@@ -4678,7 +4924,7 @@ För att kunna få kommunalt stöd ska studieförbundet:
 •  Vara godkänt som statsbidragsmottagare av Folkbildningsrådet
 •  Bedriva och redovisa folkbildningsverksamhet i Kungsbacka kommun
 
-<!-- sida 118 -->
+<!-- sida 126 -->
 
 KUNGSBACKA  KOMMUN
 3 (3)
@@ -4713,7 +4959,7 @@ Karl Persson
 
 Förvaltningschef
 
-<!-- sida 119 -->
+<!-- sida 127 -->
 
 2026-03-10 Diarienr 26/00361 1 (18)
 
@@ -4754,7 +5000,7 @@ myndighetsutövning.
 Ringvägen 100 BESÖKSADRESS: TEL: 08-412 48 00 www.folkbildningsradet.se
 118 60 Stockholm Ringvägen 100 ORG-NR: 802015-8690 infodafolkbildningsradet.se
 
-<!-- sida 120 -->
+<!-- sida 128 -->
 
 2 (18)
 
@@ -4791,7 +5037,7 @@ ett annat sätt att fördela går det bra att endast använda rapportfunktionern
 
 Folkbildningsrådet
 
-<!-- sida 121 -->
+<!-- sida 129 -->
 
 3 (18)
 
@@ -4843,7 +5089,7 @@ Verksamhetsår: 60 procent på senaste året och 40 procent på året före.
 
 Folkbildningsrådet
 
-<!-- sida 122 -->
+<!-- sida 130 -->
 
 4 (18)
 
@@ -4894,7 +5140,7 @@ En mer utförlig beskrivning av indikatorerna finns i bilaga 1.
 
 Folkbildningsrådet
 
-<!-- sida 123 -->
+<!-- sida 131 -->
 
 5 (18)
 
@@ -4942,7 +5188,7 @@ anonymitet för enskilda deltagare i verksamheten.
 
 Folkbildningsrådet
 
-<!-- sida 124 -->
+<!-- sida 132 -->
 
 6 (18)
 
@@ -4987,7 +5233,7 @@ handläggare Annika Stigmark på telefon 08-412 48 09.
 
 Folkbildningsrådet
 
-<!-- sida 125 -->
+<!-- sida 133 -->
 
 7 (18)
 
@@ -5004,7 +5250,7 @@ Enhetschef
 
 Folkbildningsrådet
 
-<!-- sida 126 -->
+<!-- sida 134 -->
 
 8 (18)
 
@@ -5049,7 +5295,7 @@ deltagarnas bildningsprocesser styrs av deras egna intressen och ambitioner
 
 Folkbildningsrådet
 
-<!-- sida 127 -->
+<!-- sida 135 -->
 
 9 (18)
 
@@ -5098,7 +5344,7 @@ per studieförbund.
 
 Folkbildningsrådet
 
-<!-- sida 128 -->
+<!-- sida 136 -->
 
 10 (18)
 
@@ -5149,7 +5395,7 @@ sekretessregler om anonymitet i verksamheten.
 
 Folkbildningsrådet
 
-<!-- sida 129 -->
+<!-- sida 137 -->
 
 11 (18)
 
@@ -5198,7 +5444,7 @@ valideras av studieförbunden.
 
 Folkbildningsrådet
 
-<!-- sida 130 -->
+<!-- sida 138 -->
 
 12 (18)
 
@@ -5248,7 +5494,7 @@ folkbildningsverksamhet) inom varje studieförbund med utbildad
 
 Folkbildningsrådet
 
-<!-- sida 131 -->
+<!-- sida 139 -->
 
 13 (18)
 
@@ -5299,7 +5545,7 @@ ranking 8, annars ges ranking 4.
 
 Folkbildningsrådet
 
-<!-- sida 132 -->
+<!-- sida 140 -->
 
 14 (18)
 
@@ -5349,7 +5595,7 @@ De olika verksamhetsformerna tillgodoräknas på följande vis:
 
 Folkbildningsrådet
 
-<!-- sida 133 -->
+<!-- sida 141 -->
 
 15 (18)
 
@@ -5389,7 +5635,7 @@ till SCB:s sekretessregler för anonymitet i verksamheten.
 
 Folkbildningsrådet
 
-<!-- sida 134 -->
+<!-- sida 142 -->
 
 KUNGSBACKA KOMMUN                  SAMMANTRÄDESPROTOKOLL           1 (1)
 Nämnden för Kultur & Fritid
@@ -5433,7 +5679,7 @@ Det här dokumentet är digitalt signerat
 Transaktionsidentitet: 02F731550481529D252A8AD5E368D42AC9876E08D1
 Transaktionsidentitet: 80FA7A40F36F06B2769E76AD2C0F827525B2CC1205
 
-<!-- sida 135 -->
+<!-- sida 143 -->
 
 TJÄNSTESKRIVELSE
 
@@ -5478,7 +5724,7 @@ Utvecklingsledare                                        Stadshuset, Storgatan 3
 Telefon 0300-83 40 00
 www.kungsbacka.se
 
-[Tabell 135-1](handlingar.tabeller/135-1.csv)
+[Tabell 143-1](handlingar.tabeller/143-1.csv)
 
 | Kulturskolan | 2026 (beslutade 2025-10-14) | 2027 |
 | --- | --- | --- |
@@ -5486,14 +5732,14 @@ www.kungsbacka.se
 | Halv avgift | 574 kr | 591 kr |
 | Fördjupningslinje | 2 296 kr | 2 364 kr |
 
-<!-- sida 136 -->
+<!-- sida 144 -->
 
 KUNGSBACKA  KOMMUN
 2 (2)
 
 Förvaltningschef
 
-<!-- sida 137 -->
+<!-- sida 145 -->
 
 KUNGSBACKA KOMMUN                  SAMMANTRÄDESPROTOKOLL           1 (1)
 Nämnden för Kultur & Fritid
@@ -5525,7 +5771,7 @@ Det här dokumentet är digitalt signerat
 Transaktionsidentitet: 6236A2B24DFB76834C2131B682745882DAB6F664DD
 Transaktionsidentitet: 69B8C4547462760F2723F7B3741CFB0FFB583589F2
 
-<!-- sida 138 -->
+<!-- sida 146 -->
 
 Kungsbacka                    kulturskola
 
@@ -5542,7 +5788,7 @@ www.kungsbacka.se
 
 Kungsbacka kommun | 0300-83 40 00 | (e-post borttagen) | www.kungsbacka.se
 
-<!-- sida 139 -->
+<!-- sida 147 -->
 
 Denna taxa är beslutad med stöd av kommunallagen (2017:900), 2 kap. 5-6 §§.
 
@@ -5577,7 +5823,7 @@ körer utan att betala extra avgift för det.
 
 Kungsbacka kommun             Kungsbacka kulturskola            2 (3)
 
-[Tabell 139-1](handlingar.tabeller/139-1.csv)
+[Tabell 147-1](handlingar.tabeller/147-1.csv)
 
 | Terminsavgifter | 2025 |
 | --- | --- |
@@ -5585,7 +5831,7 @@ Kungsbacka kommun             Kungsbacka kulturskola            2 (3)
 | Fördjupningslinje | 2 280 kr |
 | Orkester, kör och musiklek-ämnen | 570 kr |
 
-[Tabell 139-2](handlingar.tabeller/139-2.csv)
+[Tabell 147-2](handlingar.tabeller/147-2.csv)
 
 | Övriga avgifter | 2025 |
 | --- | --- |
@@ -5596,7 +5842,7 @@ Kungsbacka kommun             Kungsbacka kulturskola            2 (3)
 | Lovverksamhet | 0 kr |
 | Instrumentlån | 0 kr |
 
-<!-- sida 140 -->
+<!-- sida 148 -->
 
 4.3 Syskonrabatt
 Om tre barn från samma hushåll går på kulturskolan betalas halva priset för det
@@ -5617,7 +5863,7 @@ indexreglering får inte tillgodoräknas retroaktivt.
 
 Kungsbacka kommun             Kungsbacka kulturskola            3 (3)
 
-<!-- sida 141 -->
+<!-- sida 149 -->
 
 TJÄNSTESKRIVELSE
 
@@ -5658,7 +5904,7 @@ Utvecklingsledare                                        Stadshuset, Storgatan 3
 Telefon 0300-83 40 00
 www.kungsbacka.se
 
-[Tabell 141-1](handlingar.tabeller/141-1.csv)
+[Tabell 149-1](handlingar.tabeller/149-1.csv)
 
 | Kungsbacka konsthall | 2025<br>kommersiell<br>verksamhet | 2027 kommersiell<br>verksamhet (+3 %) | 2025 ideell<br>verksamhet | 2027 ideell<br>verksamhet (+3<br>%) | Moms / kommentar |
 | --- | --- | --- | --- | --- | --- |
@@ -5667,7 +5913,7 @@ www.kungsbacka.se
 | Skapande verkstad, förskole-<br>och skolelever | 0 kr | 0 kr | 0 kr | 0 kr | Ca 2–3 timmar; 4–12<br>personer/grupp |
 | Övrig programverksamhet | Offereras<br>enligt<br>självkostnad | Offereras enligt<br>självkostnad | Offereras enligt<br>självkostnad | Offereras enligt<br>självkostnad |  |
 
-<!-- sida 142 -->
+<!-- sida 150 -->
 
 KUNGSBACKA  KOMMUN
 2 (2)
@@ -5676,7 +5922,7 @@ Karl Persson
 
 Förvaltningschef
 
-<!-- sida 143 -->
+<!-- sida 151 -->
 
 Kungsbacka                    konsthall
 
@@ -5693,7 +5939,7 @@ www.kungsbacka.se
 
 Kungsbacka kommun | 0300-83 40 00 | (e-post borttagen) | www.kungsbacka.se
 
-<!-- sida 144 -->
+<!-- sida 152 -->
 
 1\. Inledande bestämmelser
 Denna taxa gäller avgifter för verksamhet som drivs gentemot organisationer och
@@ -5728,7 +5974,7 @@ taxan. Outnyttjad indexreglering får inte tillgodoräknas retroaktivt.
 
 Kungsbacka kommun             Kungsbacka konsthall              2 (2)
 
-[Tabell 144-1](handlingar.tabeller/144-1.csv)
+[Tabell 152-1](handlingar.tabeller/152-1.csv)
 
 | Vad | Avgift ideell 2025<br>moms tillkommer | Avgift kommersiell<br>2025<br>moms tillkommer | Anmärkning |
 | --- | --- | --- | --- |
@@ -5737,7 +5983,7 @@ Kungsbacka kommun             Kungsbacka konsthall              2 (2)
 | Skapande verkstad,<br>förskole- & skolelever | 0 kr | 0 kr | Ca 2-3 timmar inkl. visning, 4-12<br>personer per grupp. |
 | Övrig<br>programverksamhet |  |  | Offereras enligt självkostnad |
 
-<!-- sida 145 -->
+<!-- sida 153 -->
 
 TJÄNSTESKRIVELSE
 
@@ -5800,7 +6046,7 @@ Utvecklingsledare                                        Stadshuset, Storgatan 3
 Telefon 0300-83 40 00
 www.kungsbacka.se
 
-<!-- sida 146 -->
+<!-- sida 154 -->
 
 KUNGSBACKA  KOMMUN
 2 (2)
@@ -5817,7 +6063,7 @@ Kommunfullmäktige
 Karl Persson
 Förvaltningschef
 
-<!-- sida 147 -->
+<!-- sida 155 -->
 
 Naturum              Fjärås          Bräcka
 
@@ -5836,7 +6082,7 @@ www.kungsbacka.se
 
 Kungsbacka kommun | 0300-83 40 00 | (e-post borttagen) | www.kungsbacka.se
 
-<!-- sida 148 -->
+<!-- sida 156 -->
 
 Taxan är beslutad med stöd av kommunallagen (2017:900), 2 kap. 5-6 §§.
 
@@ -5871,7 +6117,7 @@ gäller 25 procent moms förutom vid naturguidning där moms utgår med 6 procen
 
 Kungsbacka kommun         Naturum Fjärås Bräcka och Äskhults by 2 (4)
 
-[Tabell 148-1](handlingar.tabeller/148-1.csv)
+[Tabell 156-1](handlingar.tabeller/156-1.csv)
 
 | Naturum Fjärås Bräcka | Taxa 2025<br>kommersiell | Taxa 2025<br>ideell | Moms<br>Tillkommer<br>med | Kommentar |
 | --- | --- | --- | --- | --- |
@@ -5883,7 +6129,7 @@ Kungsbacka kommun         Naturum Fjärås Bräcka och Äskhults by 2 (4)
 | inte ingår i ”Kulturträdet” |  |  |  |  |
 | Konferenspaket heldag. Hyra<br>heldag, 8 timmar kl 9(8) -17 | Hyra 2 000 kr<br>+ 425 kr/person | 480<br>kr/person<br>inkl. hyra | 25 % moms | Företag,<br>privatpersoner och |
 
-<!-- sida 149 -->
+<!-- sida 157 -->
 
 föreningar. Frukost,
 lunch, fika ingår.
@@ -5900,7 +6146,7 @@ plats.
 
 Kungsbacka kommun         Naturum Fjärås Bräcka och Äskhults by 3 (4)
 
-[Tabell 149-1](handlingar.tabeller/149-1.csv)
+[Tabell 157-1](handlingar.tabeller/157-1.csv)
 
 | Äskhults By | Taxa 2025<br>Kommersiell | Taxa 2025<br>Ideell | Moms | Kommentar |
 | --- | --- | --- | --- | --- |
@@ -5914,7 +6160,7 @@ Kungsbacka kommun         Naturum Fjärås Bräcka och Äskhults by 3 (4)
 | Fördjupat skolprogram för<br>elever, per grupp, max 30<br>elever, program med<br>materialkostnader |  | 1 000 kr |  | Fritt för åk 6 inom<br>”Kulturträdet” |
 | Hyra för kommersiell<br>fotografering | 1 500 kr/t<br>2 500 kr per<br>halvdag (4 t)<br>5 000 kr per<br>heldag (8 t) |  |  |  |
 
-<!-- sida 150 -->
+<!-- sida 158 -->
 
 För offerter beräknas en självkostnad utifrån tid och övriga verksamhetskostnader.
 Priset ska vara marknadsmässigt.
@@ -5939,7 +6185,7 @@ gällde när besöket avtalades.
 
 Kungsbacka kommun         Naturum Fjärås Bräcka och Äskhults by 4 (4)
 
-<!-- sida 151 -->
+<!-- sida 159 -->
 
 KUNGSBACKA KOMMUN                  SAMMANTRÄDESPROTOKOLL           1 (1)
 Kommunfullmäktige
@@ -5999,7 +6245,7 @@ Transaktionsidentitet: 30DA038132AC57AFCF56F1085E3B24E028525372D7
 Transaktionsidentitet: 66598FB49B049F6CF2C7492CC2681BBC4DCF6D163F
 Transaktionsidentitet: 90B835F9D2967D900604975C6ECAD54C10C5E1CE14
 
-<!-- sida 152 -->
+<!-- sida 160 -->
 
 TJÄNSTESKRIVELSE
 
@@ -6032,7 +6278,7 @@ Utvecklingsledare                                        Stadshuset, Storgatan 3
 Telefon 0300-83 40 00
 www.kungsbacka.se
 
-[Tabell 152-1](handlingar.tabeller/152-1.csv)
+[Tabell 160-1](handlingar.tabeller/160-1.csv)
 
 | Äskhults by | 2025<br>kommersiell | 2027<br>kommersiell<br>(+3 %) | 2025 ideell | 2027 ideell (+3<br>%) | Moms / kommentar |
 | --- | --- | --- | --- | --- | --- |
@@ -6048,7 +6294,7 @@ www.kungsbacka.se
 | Kommersiell fotografering,<br>halvdag (4 tim) | 2 500 kr | 2 575 kr | – | – |  |
 | Kommersiell fotografering,<br>heldag (8 tim) | 5 000 kr | 5 150 kr | – | – |  |
 
-<!-- sida 153 -->
+<!-- sida 161 -->
 
 KUNGSBACKA  KOMMUN
 2 (2)
@@ -6065,7 +6311,7 @@ Kommunfullmäktige
 Karl Persson
 Förvaltningschef
 
-<!-- sida 154 -->
+<!-- sida 162 -->
 
 TJÄNSTESKRIVELSE
 
@@ -6115,7 +6361,7 @@ Utvecklingsledare                                        Stadshuset, Storgatan 3
 Telefon 0300-83 40 00
 www.kungsbacka.se
 
-<!-- sida 155 -->
+<!-- sida 163 -->
 
 KUNGSBACKA  KOMMUN
 2 (3)
@@ -6124,7 +6370,7 @@ Beskrivning av ärendet
 
 Följande taxor föreslås justeras:
 
-[Tabell 155-156-1](handlingar.tabeller/155-156-1.csv)
+[Tabell 163-164-1](handlingar.tabeller/163-164-1.csv)
 
 | Lokal eller anläggning Taxeklass | 2026<br>(kr/timme) | 2027<br>(kr/timme) |
 | --- | --- | --- |
@@ -6173,7 +6419,7 @@ Följande taxor föreslås justeras:
 | Ishall med is Taxa 2 | 600 | 660 |
 | Ishall med is Taxa 3\* | 3 655 | 3 770 |
 
-<!-- sida 156 -->
+<!-- sida 164 -->
 
 KUNGSBACKA  KOMMUN
 3 (3)
@@ -6184,7 +6430,7 @@ subvention inte är applicerbar.
 Karl Persson
 Förvaltningschef
 
-<!-- sida 157 -->
+<!-- sida 165 -->
 
 KUNGSBACKA KOMMUN                  SAMMANTRÄDESPROTOKOLL           1 (2)
 Kommunfullmäktige
@@ -6245,7 +6491,7 @@ Transaktionsidentitet: 0C4F04CA8BDF0B07D37DB0106D66FB8866A1AAE437
 Transaktionsidentitet: B57845C4A2E538D084E836403407514A7BCC52D6D9
 Transaktionsidentitet: 76C414ED970BBC85ED5312F97B35559A2B698840FD
 
-<!-- sida 158 -->
+<!-- sida 166 -->
 
 KUNGSBACKA KOMMUN                  SAMMANTRÄDESPROTOKOLL           2 (2)
 Kommunfullmäktige
@@ -6265,7 +6511,7 @@ Transaktionsidentitet: 0C4F04CA8BDF0B07D37DB0106D66FB8866A1AAE437
 Transaktionsidentitet: B57845C4A2E538D084E836403407514A7BCC52D6D9
 Transaktionsidentitet: 76C414ED970BBC85ED5312F97B35559A2B698840FD
 
-<!-- sida 159 -->
+<!-- sida 167 -->
 
 Uthyrning               av     lokaler         och
 
@@ -6286,7 +6532,7 @@ www.kungsbacka.se
 
 Kungsbacka kommun | 0300-83 40 00 | (e-post borttagen) | www.kungsbacka.se
 
-<!-- sida 160 -->
+<!-- sida 168 -->
 
 1\. Inledande bestämmelser
 
@@ -6338,7 +6584,7 @@ anläggningstyp som ska hyras.
 
 Kungsbacka kommun        Uthyrning av lokaler och anläggningar - taxa 2 (8)
 
-<!-- sida 161 -->
+<!-- sida 169 -->
 
 Taxan har följande indelning
 Taxa 1: Ideella föreningar som uppfyller grundvillkoren för stöd från Kultur
@@ -6385,7 +6631,7 @@ redovisas till kommunfullmäktige.
 
 Kungsbacka kommun        Uthyrning av lokaler och anläggningar - taxa 3 (8)
 
-<!-- sida 162 -->
+<!-- sida 170 -->
 
 8\. Avgiftstabeller
 
@@ -6401,7 +6647,7 @@ Idrottshall, ej Kungsbacka sporthall
 
 Kungsbacka kommun        Uthyrning av lokaler och anläggningar - taxa 4 (8)
 
-[Tabell 162-1](handlingar.tabeller/162-1.csv)
+[Tabell 170-1](handlingar.tabeller/170-1.csv)
 
 |  | Avgift |
 | --- | --- |
@@ -6409,7 +6655,7 @@ Kungsbacka kommun        Uthyrning av lokaler och anläggningar - taxa 4 (8)
 | Avbokning tre till sex dagar innan bokad tid | Halva hyreskostnaden |
 | Avbokning samma dag till två dagar innan bokad<br>tid | Hela hyreskostnaden |
 
-[Tabell 162-2](handlingar.tabeller/162-2.csv)
+[Tabell 170-2](handlingar.tabeller/170-2.csv)
 
 | \*Gäller även logi | Avgift |
 | --- | --- |
@@ -6417,7 +6663,7 @@ Kungsbacka kommun        Uthyrning av lokaler och anläggningar - taxa 4 (8)
 | Avbokning två veckor till en månad innan bokad<br>tid | Halva hyreskostnaden |
 | Avbokning samma dag till två veckor innan bokad<br>tid | Hela hyreskostnaden |
 
-[Tabell 162-3](handlingar.tabeller/162-3.csv)
+[Tabell 170-3](handlingar.tabeller/170-3.csv)
 
 |  | Taxa 1 | Taxa 2 | Taxa 3 |
 | --- | --- | --- | --- |
@@ -6427,14 +6673,14 @@ Kungsbacka kommun        Uthyrning av lokaler och anläggningar - taxa 4 (8)
 | C-hall | 83 | 166 | Offert |
 | D-hall | 83 | 166 | Offert |
 
-[Tabell 162-4](handlingar.tabeller/162-4.csv)
+[Tabell 170-4](handlingar.tabeller/170-4.csv)
 
 |  | Taxa 1 | Taxa 2 | Taxa 3 |
 | --- | --- | --- | --- |
 | Hel hall | 165 | 330 | 802 |
 | Delad hall | 83 | 166 | 401 |
 
-<!-- sida 163 -->
+<!-- sida 171 -->
 
 Idrottssal
 Taxa 1     Taxa 2    Taxa 3
@@ -6470,13 +6716,13 @@ Gräsplaner
 
 Kungsbacka kommun        Uthyrning av lokaler och anläggningar - taxa 5 (8)
 
-[Tabell 163-1](handlingar.tabeller/163-1.csv)
+[Tabell 171-1](handlingar.tabeller/171-1.csv)
 
 |  | Taxa 1 | Taxa 2 | Taxa 3 |
 | --- | --- | --- | --- |
 | Gymnastiksal | 83 | 166 | 203 |
 
-[Tabell 163-2](handlingar.tabeller/163-2.csv)
+[Tabell 171-2](handlingar.tabeller/171-2.csv)
 
 |  | Taxa 1\* | Taxa 2\*\* | Taxa 3\*\* |
 | --- | --- | --- | --- |
@@ -6485,7 +6731,7 @@ Kungsbacka kommun        Uthyrning av lokaler och anläggningar - taxa 5 (8)
 | 7 mot 7 | 60 | 120 | 270 |
 | 5 mot 5 | 60 | 120 | 270 |
 
-<!-- sida 164 -->
+<!-- sida 172 -->
 
 Friidrottsanläggning
 
@@ -6502,14 +6748,14 @@ Mötesrum (klassrum och samlingslokaler med mera)
 
 Kungsbacka kommun        Uthyrning av lokaler och anläggningar - taxa 6 (8)
 
-[Tabell 164-1](handlingar.tabeller/164-1.csv)
+[Tabell 172-1](handlingar.tabeller/172-1.csv)
 
 |  | Taxa 1 | Taxa 2 | Taxa 3 |
 | --- | --- | --- | --- |
 | Friidrottsanläggning | 110 | 220 | 743 |
 | Löparbanor | 83 | 166 | Offert |
 
-[Tabell 164-2](handlingar.tabeller/164-2.csv)
+[Tabell 172-2](handlingar.tabeller/172-2.csv)
 
 |  | Taxa 1 | Taxa 2 | Taxa 3 |
 | --- | --- | --- | --- |
@@ -6521,7 +6767,7 @@ Kungsbacka kommun        Uthyrning av lokaler och anläggningar - taxa 6 (8)
 | Entré per tillfälle | 30 | 30 | 30 |
 | Hyra av skridskor per tillfälle | 30 | 30 | 30 |
 
-[Tabell 164-3](handlingar.tabeller/164-3.csv)
+[Tabell 172-3](handlingar.tabeller/172-3.csv)
 
 |  | Taxa 1 | Taxa 2 | Taxa 3 |
 | --- | --- | --- | --- |
@@ -6530,7 +6776,7 @@ Kungsbacka kommun        Uthyrning av lokaler och anläggningar - taxa 6 (8)
 | Omklädningsrum\* | 45 | 45 | 45 |
 |  |  |  |  |
 
-[Tabell 164-4](handlingar.tabeller/164-4.csv)
+[Tabell 172-4](handlingar.tabeller/172-4.csv)
 
 | Mötesrum (per timma) |  |  | Taxa |
 | --- | --- | --- | --- |
@@ -6540,7 +6786,7 @@ Kungsbacka kommun        Uthyrning av lokaler och anläggningar - taxa 6 (8)
 | Samlingssal 300+ personer\* |  |  | Offert |
 | Specialsalar i skolbyggnad\*\* |  |  | Offert |
 
-<!-- sida 165 -->
+<!-- sida 173 -->
 
 IP Skogen - mobil utrustning
 Samtliga priser är inklusive moms
@@ -6548,7 +6794,7 @@ För mer information se kungsbacka.se - Hyr evenemangsutrustning | Kungsbacka ko
 
 Kungsbacka kommun        Uthyrning av lokaler och anläggningar - taxa 7 (8)
 
-[Tabell 165-1](handlingar.tabeller/165-1.csv)
+[Tabell 173-1](handlingar.tabeller/173-1.csv)
 
 |  | Information | Taxa 1/dygn |
 | --- | --- | --- |
@@ -6575,13 +6821,13 @@ Kungsbacka kommun        Uthyrning av lokaler och anläggningar - taxa 7 (8)
 | Scenmoduler | 1x2 meter | 100 kr/modul |
 | Ståplatsläktare på kärra |  | 1500 kr |
 
-<!-- sida 166 -->
+<!-- sida 174 -->
 
 Övriga tilläggstjänster
 
 Kungsbacka kommun        Uthyrning av lokaler och anläggningar - taxa 8 (8)
 
-[Tabell 166-1](handlingar.tabeller/166-1.csv)
+[Tabell 174-1](handlingar.tabeller/174-1.csv)
 
 | Skadegörelse | Hela skadekostnaden |
 | --- | --- |
@@ -6596,7 +6842,7 @@ Kungsbacka kommun        Uthyrning av lokaler och anläggningar - taxa 8 (8)
 | Extra linjering | Faktisk kostnad |
 | Beträdande på avstängda/snötäckta planer | 2 000 kr |
 
-<!-- sida 167 -->
+<!-- sida 175 -->
 
 TJÄNSTESKRIVELSE
 
@@ -6632,7 +6878,7 @@ Utvecklingsledare                                        Stadshuset, Storgatan 3
 Telefon 0300-83 40 00
 www.kungsbacka.se
 
-<!-- sida 168 -->
+<!-- sida 176 -->
 
 TJÄNSTESKRIVELSE
 
@@ -6688,7 +6934,7 @@ Utvecklingsledare                                        Stadshuset, Storgatan 3
 Telefon 0300-83 40 00
 www.kungsbacka.se
 
-<!-- sida 169 -->
+<!-- sida 177 -->
 
 KUNGSBACKA  KOMMUN
 2 (2)
@@ -6702,7 +6948,7 @@ Karl Persson                  Malin Fjellström
 
 Förvaltningschef              Controller
 
-<!-- sida 170 -->
+<!-- sida 178 -->
 
 Version 1 2026-11-17
 
@@ -6729,7 +6975,7 @@ Summa Övriga investeringar       17 000 5 000 5 000 13 000 5 000 5 000 5 000 5 
 Lokaler Konst 1% -Fördelas till KFT från lokalbudget
 S.A INVESTERINGAR                29 000 16 300 19 500 24 400 16 500 16 500 16 500 16 500 17 000 16 500 16 500
 
-<!-- sida 171 -->
+<!-- sida 179 -->
 
 B14 Nämndbesl avskrivningspl, nya inv sammandrag MALIN.FJELLSTROM                              2026-11-25 17:33:24
 
@@ -6788,7 +7034,7 @@ Summa 2037         16 500 0 0   0  0   0   0  0   0   0  0   0  0   0  0   0   0
 TOTALT             205 200 1 744 437 3 778 877 5 558 1 279 7 650 1 680 9 796 2 036 11 488 2 197 13 242 2 311 14 922 2 377 16 120 2 397 17 062 2 413 16 494 2 397
 1 / 1
 
-<!-- sida 172 -->
+<!-- sida 180 -->
 
 BEHOVSBESKRIVNING
 Övriga Investeringar
@@ -6850,7 +7096,7 @@ Fax
 
 KUB6000, 2.0, 2012-05-23
 
-<!-- sida 173 -->
+<!-- sida 181 -->
 
 KUNGSBACKA  KOMMUN
 
@@ -6899,7 +7145,7 @@ platsen också beaktas. Det finns därför behov av en tydlig ansvarsfördelning
 drift och underhåll, samt noggrant genomtänkta avtal och tillstånd för att säkerställa att det kan bevaras
 och uppskattas långsiktigt.
 
-<!-- sida 174 -->
+<!-- sida 182 -->
 
 KUNGSBACKA  KOMMUN
 
@@ -6925,13 +7171,13 @@ Underskrift
 
 Blanketten sparas som bilaga i Stratsys
 
-[Tabell 174-1](handlingar.tabeller/174-1.csv)
+[Tabell 182-1](handlingar.tabeller/182-1.csv)
 
 | Datum | Namnförtydligande<br>Sofia Rosén | Datum | Namnförtydligande<br>Peter Rudvall |
 | --- | --- | --- | --- |
 | Underskrift |  | Underskrift |  |
 
-<!-- sida 175 -->
+<!-- sida 183 -->
 
 BEHOVSBESKRIVNING
 
@@ -6986,7 +7232,7 @@ C:\Users\erik.norinder\AppData\Local\Ciceron\1071941\Motionsspår, behovsbeskriv
 
 uniForm KUB671 v 2.0, 2010-10-06
 
-<!-- sida 176 -->
+<!-- sida 184 -->
 
 KUNGSBACKA  KOMMUN
 2 (2)
@@ -7010,7 +7256,7 @@ INVESTERINGSSVOLYM
 TIDPLAN
 2029-2030
 
-<!-- sida 177 -->
+<!-- sida 185 -->
 
 BEHOVSBESKRIVNING
 Övriga Investeringar
@@ -7069,7 +7315,7 @@ Fax
 
 KUB6000, 2.0, 2012-05-23
 
-<!-- sida 178 -->
+<!-- sida 186 -->
 
 KUNGSBACKA  KOMMUN
 
@@ -7121,14 +7367,14 @@ besiktning,
 Underskrift
 Datum    Namnförtydligande         Datum    Namnförtydligande
 
-<!-- sida 179 -->
+<!-- sida 187 -->
 
 KUNGSBACKA  KOMMUN
 
 Underskrift                        Underskrift
 3 (3)
 
-<!-- sida 180 -->
+<!-- sida 188 -->
 
 BEHOVSBESKRIVNING
 Övriga Investeringar
@@ -7188,7 +7434,7 @@ F0ax 300-83 47 04 w ww.kungsbacka.se
 
 KUB6000, 2.0, 2012-05-23
 
-<!-- sida 181 -->
+<!-- sida 189 -->
 
 Kungsbacka kommun
 
@@ -7237,19 +7483,19 @@ Den totala projekttiden beräknas till cirka 24 månader.
 
 Underskrift
 
-[Tabell 181-1](handlingar.tabeller/181-1.csv)
+[Tabell 189-1](handlingar.tabeller/189-1.csv)
 
 | D atum | N amnförtydliga nde | D atum | N amnförtydliga nde |
 | --- | --- | --- | --- |
 | U nderskrift |  | U nderskrift |  |
 
-<!-- sida 182 -->
+<!-- sida 190 -->
 
 Kungsbacka kommun
 
 3 (3)
 
-<!-- sida 183 -->
+<!-- sida 191 -->
 
 BEHOVSBESKRIVNING
 Övriga Investeringar
@@ -7308,7 +7554,7 @@ Fax
 
 KUB6000, 2.0, 2012-05-23
 
-<!-- sida 184 -->
+<!-- sida 192 -->
 
 KUNGSBACKA  KOMMUN
 
@@ -7324,13 +7570,13 @@ Påbörja upphandling året innan för att kunna lägga om under sommarperioden
 
 Underskrift
 
-[Tabell 184-1](handlingar.tabeller/184-1.csv)
+[Tabell 192-1](handlingar.tabeller/192-1.csv)
 
 | Datum | Namnförtydligande | Datum | Namnförtydligande |
 | --- | --- | --- | --- |
 | Underskrift |  | Underskrift |  |
 
-<!-- sida 185 -->
+<!-- sida 193 -->
 
 TJÄNSTESKRIVELSE
 
@@ -7377,7 +7623,7 @@ Utvecklingsledare                                        Stadshuset, Storgatan 3
 Telefon 0300-83 40 00
 www.kungsbacka.se
 
-<!-- sida 186 -->
+<!-- sida 194 -->
 
 Nämnden för Kultur & Fritid                      Kungsbacka kommun
 Underlag till kommunbudget 2028
@@ -7388,7 +7634,7 @@ Nämnden     för Kultur  & Fritid
 
 1
 
-<!-- sida 187 -->
+<!-- sida 195 -->
 
 Nämnden för Kultur & Fritid                      Kungsbacka kommun
 Underlag till kommunbudget 2028
@@ -7403,7 +7649,7 @@ Innehållsförteckning
 
 2
 
-<!-- sida 188 -->
+<!-- sida 196 -->
 
 Nämnden för Kultur & Fritid                      Kungsbacka kommun
 Underlag till kommunbudget 2028
@@ -7460,7 +7706,7 @@ och offentlig konst.
 
 3
 
-<!-- sida 189 -->
+<!-- sida 197 -->
 
 Nämnden för Kultur & Fritid                      Kungsbacka kommun
 Underlag till kommunbudget 2028
@@ -7520,7 +7766,7 @@ stöd på de platser där de befinner sig.
 
 4
 
-<!-- sida 190 -->
+<!-- sida 198 -->
 
 Nämnden för Kultur & Fritid                      Kungsbacka kommun
 Underlag till kommunbudget 2028
@@ -7555,7 +7801,7 @@ möjligheterna för nationella och lokala kulturella och kreativa näringar.
 
 5
 
-<!-- sida 191 -->
+<!-- sida 199 -->
 
 Nämnden för Kultur & Fritid                      Kungsbacka kommun
 Underlag till kommunbudget 2028
@@ -7591,7 +7837,7 @@ linjära samband.
 
 6
 
-<!-- sida 192 -->
+<!-- sida 200 -->
 
 TJÄNSTESKRIVELSE
 
@@ -7646,7 +7892,7 @@ Utvecklingsledare                                        Stadshuset, Storgatan 3
 Telefon 0300-83 40 00
 www.kungsbacka.se
 
-<!-- sida 193 -->
+<!-- sida 201 -->
 
 KUNGSBACKA  KOMMUN
 2 (3)
@@ -7696,7 +7942,7 @@ hanteringen.
 Förvaltningen bedömer att det i första hand är angeläget att synliggöra och utveckla befintliga
 utställningsmöjligheter. Om efterfrågan över tid visar sig vara större än vad som kan tillgodoses inom
 
-<!-- sida 194 -->
+<!-- sida 202 -->
 
 KUNGSBACKA  KOMMUN
 3 (3)
@@ -7723,7 +7969,7 @@ och utställningsverksamhet.
 "[Klicka här och skriv namn på förvaltningschef]" "[Klicka här och skriv namn på avdelningschef]"
 "[Klicka här och skriv titel]"     "[Klicka här och skriv titel]"
 
-<!-- sida 195 -->
+<!-- sida 203 -->
 
 KUNGSBACKA KOMMUN                  SAMMANTRÄDESPROTOKOLL           1 (1)
 Nämnden för Kultur & Fritid
@@ -7761,7 +8007,7 @@ Det här dokumentet är digitalt signerat
 Transaktionsidentitet: 613CE92CA9A619556FD3938E92BD87D5BE08DFD040
 Transaktionsidentitet: 41B72C95CE7D9A8FF959701C44BA59580481E70A0D
 
-<!-- sida 196 -->
+<!-- sida 204 -->
 
 Initiativ från Alliansen - Ge fler möjligheter att ställa ut konst i kommunens lokaler
 
@@ -7798,7 +8044,7 @@ Annika Hedman (C)
 Helene Engstrand (KD)
 Birgitta Gustafsson (L)
 
-<!-- sida 197 -->
+<!-- sida 205 -->
 
 TJÄNSTESKRIVELSE
 
@@ -7854,7 +8100,7 @@ Utvecklingsledare                                        Stadshuset, Storgatan 3
 Telefon 0300-83 40 00
 www.kungsbacka.se
 
-<!-- sida 198 -->
+<!-- sida 206 -->
 
 KUNGSBACKA  KOMMUN
 2 (2)
@@ -7868,7 +8114,7 @@ nämnden anser initiativet vara besvarat.
 Karl Persson
 Förvaltningschef
 
-<!-- sida 199 -->
+<!-- sida 207 -->
 
 KUNGSBACKA KOMMUN                  SAMMANTRÄDESPROTOKOLL           1 (1)
 Nämnden för Kultur & Fritid
@@ -7905,7 +8151,7 @@ Det här dokumentet är digitalt signerat
 Transaktionsidentitet: 613CE92CA9A619556FD3938E92BD87D5BE08DFD040
 Transaktionsidentitet: 41B72C95CE7D9A8FF959701C44BA59580481E70A0D
 
-<!-- sida 200 -->
+<!-- sida 208 -->
 
 INITIATIVÄRENDE
 
@@ -7936,7 +8182,7 @@ Magnus Calén
 
 Alireza Sherzad
 
-<!-- sida 201 -->
+<!-- sida 209 -->
 
 TJÄNSTESKRIVELSE
 
@@ -7978,7 +8224,7 @@ Utvecklingsledare                                        Stadshuset, Storgatan 3
 Telefon 0300-83 40 00
 www.kungsbacka.se
 
-<!-- sida 202 -->
+<!-- sida 210 -->
 
 Initiativ från Alliansen – Ansökan   om  medel  för Trygg  uppväxt
 
@@ -8011,7 +8257,7 @@ Annika Hedman     Maria Gathendahl  Helene Engstrand  Birgitta Gustafsson
 
 Centerpartiet     Moderaterna       Kristdemokraterna Liberalerna
 
-<!-- sida 203 -->
+<!-- sida 211 -->
 
 TJÄNSTESKRIVELSE
 
@@ -8057,7 +8303,7 @@ Utvecklingsledare                                        Stadshuset, Storgatan 3
 Telefon 0300-83 40 00
 www.kungsbacka.se
 
-<!-- sida 204 -->
+<!-- sida 212 -->
 
 Initiativ från Alliansen – Ansökan   om  medel  ur den
 
@@ -8085,7 +8331,7 @@ Annika Hedman     Maria Gathendahl  Helene Engstrand  Birgitta Gustafsson
 
 Centerpartiet     Moderaterna       Kristdemokraterna Liberalerna
 
-<!-- sida 205 -->
+<!-- sida 213 -->
 
 TJÄNSTESKRIVELSE
 
@@ -8133,7 +8379,7 @@ Utvecklingsledare                                        Stadshuset, Storgatan 3
 Telefon 0300-83 40 00
 www.kungsbacka.se
 
-<!-- sida 206 -->
+<!-- sida 214 -->
 
 Initiativ från Alliansen – Främja  välmående   och  motverka   psykisk
 
@@ -8172,7 +8418,7 @@ Annika Hedman     Maria Gathendahl  Helene Engstrand  Birgitta Gustafsson
 
 Centerpartiet     Moderaterna       Kristdemokraterna Liberalerna
 
-<!-- sida 207 -->
+<!-- sida 215 -->
 
 TJÄNSTESKRIVELSE
 
@@ -8213,16 +8459,16 @@ Utvecklingsledare                                        Stadshuset, Storgatan 3
 Telefon 0300-83 40 00
 www.kungsbacka.se
 
-<!-- sida 208 -->
+<!-- sida 216 -->
 
-[Tabell 208-1](handlingar.tabeller/208-1.csv)
+[Tabell 216-1](handlingar.tabeller/216-1.csv)
 
 | Ärende/ärendegrupp enligt<br>delegationslistan | Delegeringsbeslut, insats samt ev. omfattning | Beslutsfattare |
 | --- | --- | --- |
 | 2.3.3 LAS, kollektivavtal,<br>lönestruktur mm | Övriga medarbetare<br>Tillsvidareanställning och tidsbegränsade<br>anställningar längre än 6 månader. | Malin Svarfvar |
 | 2.3.3 LAS, kollektivavtal,<br>lönestruktur mm | Övriga medarbetare<br>Tillsvidareanställning och tidsbegränsade<br>anställningar längre än 6 månader. | Nina Björkman |
 
-<!-- sida 209 -->
+<!-- sida 217 -->
 
 Kund                 Beskrivning          Belopp Skapad
 
@@ -8239,7 +8485,7 @@ ansökan
 HK Aranäs            Lägga golv på Seniormässan 4000,00 2026-11-30 08:44
 Särö Kullavik IF     Föreningsuppdrag utbetalning 31500,00 2026-11-13 15:11
 
-<!-- sida 210 -->
+<!-- sida 218 -->
 
 TJÄNSTESKRIVELSE
 
@@ -8273,7 +8519,7 @@ Utvecklingsledare                                        Stadshuset, Storgatan 3
 Telefon 0300-83 40 00
 www.kungsbacka.se
 
-<!-- sida 211 -->
+<!-- sida 219 -->
 
 Ankom      Namn           Beskrivning              Diarienr
 
@@ -8330,7 +8576,7 @@ omdirigering av Åsa kustpromenad
 kontoret       handlingar Åsa kustpromenad från
 Samhällsbyggnadskontoret
 
-<!-- sida 212 -->
+<!-- sida 220 -->
 
 2026-11-25 Nämnden för    Begäran om yttrande BRÅ strategisk KFT-2026-002530
 
@@ -8384,7 +8630,7 @@ strategisk inriktning
 Familjeomsorg  Yttrande över remiss Lokala BRÅs
 strategiska inriktning
 
-<!-- sida 213 -->
+<!-- sida 221 -->
 
 2026-11-20 Nämnden för Service (Nämnden för Service) (Tjänsteskrivelse) KFT-2026-002530
 
@@ -8439,7 +8685,7 @@ bestämmelser om omställningsstöd,
 pension och familjeskydd för
 förtroendevalda (OPF-KR26)
 
-<!-- sida 214 -->
+<!-- sida 222 -->
 
 2026-11-12 Kommunfullmäktige (Kommunfullmäktige) (protokollsutdrag) KFT-2026-002770
 
@@ -8470,7 +8716,7 @@ kommun
 
 2026-11-10 Nordhallands Ridklubb NHRK skrivelse till nämnden KFT-2026-002110
 
-<!-- sida 215 -->
+<!-- sida 223 -->
 
 TJÄNSTESKRIVELSE
 
