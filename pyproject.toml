@@ -9,7 +9,7 @@ requires-python = ">=3.12"
 # Konverteringen (ADR-0005, ADR-0014). pdfminer.six och Pillow används också
 # direkt och låses därför här, på de versioner pdfplumber drar in.
 dependencies = [
-  "pdfplumber==0.11.10",
+  "pdfplumber==0.11.11",
   "pdfminer.six==20260107",
   "pypdfium2==5.15.2",
   "pillow==13.0.0",
