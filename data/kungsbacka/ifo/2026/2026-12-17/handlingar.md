@@ -5,19 +5,19 @@ datum: 2026-12-17
 lopnr: null
 typ: handlingar
 namn: null
-kallnyckel: sitevision:18.10e8795f1a24fc9463a3ba0e
-tidigare_kallnycklar: []
+kallnyckel: sitevision:18.10e8795f1a24fc9463a3c6ef
+tidigare_kallnycklar: [sitevision:18.10e8795f1a24fc9463a3ba0e]
 arenden: null
-kalla_url: https://kungsbacka.se/download/18.10e8795f1a24fc9463a3ba0e/1797258208455/N%C3%A4mnden%20f%C3%B6r%20Individ%20&%20Familjeomsorg%20handlingar%202026-12-17.pdf
-sha256: f1e32aeca1ab69b3dc9ed88523dc709eeff08930ec0e151a0abb2b79f05e748a
-bytes: 2136297
+kalla_url: https://kungsbacka.se/download/18.10e8795f1a24fc9463a3c6ef/1797268343367/N%C3%A4mnden%20f%C3%B6r%20Individ%20&%20Familjeomsorg%20handlingar%202026-12-17.pdf
+sha256: 99db9142bf2eff47f3e5bf41a3d7c957b95b4f0d4b97c3bd51763d37956b015b
+bytes: 2155488
 sidor: 83
-hamtad: 2026-12-14T16:07:44+00:00
-konverterad: 2026-12-14T16:08:04+00:00
+hamtad: 2026-12-15T11:11:35+00:00
+konverterad: 2026-12-15T11:11:52+00:00
 pipeline: kommunhandlingar 0.22.0 / pdfplumber 0.11.10 / pdfminer.six 20260107
 kvalitet: text-utan-tabeller
 fel: null
-kvalitet_per_sida: [ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, tabell-osaker, ok, tabell-osaker, tabell-osaker, ok, ok, tabell-osaker, tabell-osaker, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok]
+kvalitet_per_sida: [ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, tabell-osaker, ok, tabell-osaker, tabell-osaker, ok, ok, tabell-osaker, tabell-osaker, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok, ok]
 tal_obekraftade: [61]
 figurer: [46, 48, 62]
 tolkade: []
@@ -228,13 +228,75 @@ Förvaltningschef    Enhetschef Ekonomi & Administration
 
 <!-- sida 6 -->
 
+TJÄNSTESKRIVELSE
+
+Datum
+2026-11-30
+Diarienummer
+IF-2026-00305
+
+Förvaltningsbudget 2027
+
+Förslag till beslut
+
+Nämnden för Individ & Familjeomsorg noterar informationen till protokollet.
+
+Sammanfattning av ärendet
+
+Nämnden för Individ & Familjeomsorg gav den 22 oktober 2026 förvaltningschefen i uppdrag att ta
+fram en förvaltningsbudget. Förvaltningsbudgeten beskriver vad förvaltningen kommer att göra under
+nästkommande år för att förflytta oss mot kommunövergripande mål och direktiv samt nämndens
+fokusområden och direktiv.
+
+Arbetet följs upp två gånger per år och återredovisas till nämnden i delårsrapportering och
+årsredovisning.
+Förvaltningsbudgeten inkluderar även en fördelning av de ekonomiska anslagen till budgetansvariga.
+
+1 (2)
+Kungsbacka kommun
+434 81 Kungsbacka
+Kamilla Julin
+(mobilnummer borttaget)                                                  Besöksadress
+Enhetschef                                               Stadshuset, Storgatan 37
+Telefon 0300-83 40 00
+www.kungsbacka.se
+
+[Tabell 6-1](handlingar.tabeller/6-1.csv)
+
+| Ramfördelning/<br>anslagsbindningsnivå | Bokslut 2025 | Budget 2026 | Budget 2027 |
+| --- | --- | --- | --- |
+| Nämnd | -1 718 | -2 181 | -2 246 |
+| Stödfunktioner och<br>central verksamhet | -69 875 | -72 855 | -75 289 |
+| Myndighet, stöd och<br>behandling | -274 505 | -290 819 | -306 988 |
+| Bostad med särskild<br>service och personlig<br>assistans | -324 747 | -344 401 | -362 955 |
+| Stöd i hemmet och<br>sysselsättning | -113 188 | -116 921 | -123 183 |
+| Privat assistans | -52 169 | -55 166 | -51 637 |
+|  |  |  |  |
+| Summa | -836 202 | -882 343 | -922 298 |
+
+<!-- sida 7 -->
+
+KUNGSBACKA  KOMMUN
+2 (2)
+
+Beslutsunderlag
+
+Förvaltningen för Individ & Familjeomsorgs tjänsteskrivelse, 2026-11-30
+Förvaltningsbudget 2027
+
+Göran Hjertstrand                  Kamilla Julin
+
+Förvaltningschef                   Enhetschef Kansli & stöd
+
+<!-- sida 8 -->
+
 Förvaltningsbudget              2027
 
 Nämnden     för Individ &  Familjeomsorg
 
 0
 
-<!-- sida 7 -->
+<!-- sida 9 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Förvaltningsbudget 2027
@@ -249,7 +311,7 @@ Innehållsförteckning
 
 1
 
-<!-- sida 8 -->
+<!-- sida 10 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Förvaltningsbudget 2027
@@ -264,7 +326,7 @@ Förvaltningsbudgeten omfattar:
 
 2
 
-<!-- sida 9 -->
+<!-- sida 11 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Förvaltningsbudget 2027
@@ -294,7 +356,7 @@ samt tekniska lösningar.
 
 3
 
-[Tabell 9-1](handlingar.tabeller/9-1.csv)
+[Tabell 11-1](handlingar.tabeller/11-1.csv)
 
 | Ramfördelning/<br>anslagsbindningsnivå | Bokslut 2025 | Budget 2026 | Budget 2027 |
 | --- | --- | --- | --- |
@@ -307,14 +369,14 @@ samt tekniska lösningar.
 |  |  |  |  |
 | Summa | -836 202 | -882 343 | -922 298 |
 
-[Tabell 9-2](handlingar.tabeller/9-2.csv)
+[Tabell 11-2](handlingar.tabeller/11-2.csv)
 
 | Investeringar | Bokslut 2025 | Budget 2026 | Budget 2027 | Plan 2028 | Plan 2029-31 |
 | --- | --- | --- | --- | --- | --- |
 |  | -1 451 | -2 500 | -2 500 | -2 500 | -7 500 |
 | Summa | -1 451 | -2 500 | -2 500 | -2 500 | -7 500 |
 
-<!-- sida 10 -->
+<!-- sida 12 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Förvaltningsbudget 2027
@@ -323,14 +385,14 @@ Förvaltningens fördelning av investeringsbudget
 
 4
 
-[Tabell 10-1](handlingar.tabeller/10-1.csv)
+[Tabell 12-1](handlingar.tabeller/12-1.csv)
 
 | Investeringar | Budget 2026 | Budget 2027 |
 | --- | --- | --- |
 |  |  |  |
 | Summa |  |  |
 
-<!-- sida 11 -->
+<!-- sida 13 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Förvaltningsbudget 2027
@@ -399,14 +461,14 @@ brottslighet
 e arbete.
 5
 
-<!-- sida 12 -->
+<!-- sida 14 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Förvaltningsbudget 2027
 
 6
 
-[Tabell 12-1](handlingar.tabeller/12-1.csv)
+[Tabell 14-1](handlingar.tabeller/14-1.csv)
 
 | Kommunövergrip<br>ande mål | Fokusområden | Nämndmål | Aktiviteter | Förväntad effekt |
 | --- | --- | --- | --- | --- |
@@ -414,7 +476,7 @@ Förvaltningsbudget 2027
 |  |  |  | Genomlysning av<br>boendestödets<br>uppdrag, innehåll<br>och organisering | Genomlysningen<br>ska ge ett tydligare,<br>mer tillgängligt och<br>träffsäkert<br>boendestöd som<br>bättre möter<br>invånarnas behov<br>och använder<br>resurser och<br>kompetens på<br>bästa sätt. |
 |  |  |  | Vidareutveckla<br>arbetet med<br>individbaserad<br>systematisk<br>uppföljning (ISU)<br>som underlag för<br>kvalitetsutvecklin<br>g och<br>prioriteringar. | Ökad kunskap om<br>vilka insatser som<br>ger önskade<br>resultat stärker<br>verksamhetens<br>kvalitet, stärker den<br>enskildes<br>möjligheter att få<br>rätt stöd och bidrar<br>till en mer effektiv<br>användning av<br>resurser. |
 
-<!-- sida 13 -->
+<!-- sida 15 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Förvaltningsbudget 2027
@@ -492,7 +554,7 @@ rättssäkerhet i
 dokumentationen.
 7
 
-<!-- sida 14 -->
+<!-- sida 16 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Förvaltningsbudget 2027
@@ -572,14 +634,14 @@ samt
 funktionsstöd.
 8
 
-<!-- sida 15 -->
+<!-- sida 17 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Förvaltningsbudget 2027
 
 9
 
-[Tabell 15-16-1](handlingar.tabeller/15-16-1.csv)
+[Tabell 17-18-1](handlingar.tabeller/17-18-1.csv)
 
 | Kommunövergrip<br>ande mål | Fokusområden | Nämndmål | Aktiviteter | Förväntad effekt |
 | --- | --- | --- | --- | --- |
@@ -591,14 +653,14 @@ Förvaltningsbudget 2027
 |  |  |  | Stärkt stöd till<br>barn i risk för<br>kriminalitet.<br>Utveckla ett mer<br>anpassat<br>förebyggande<br>stöd kring<br>målgruppen barn<br>och unga i lägre<br>åldrar. | Genom att tidigt<br>identifiera risker,<br>anpassa insatser<br>och erbjuda ett<br>sammanhållet stöd<br>till barnet och<br>familjen stärks<br>skyddsfaktorerna<br>kring barnet och<br>därmed minska<br>risken för<br>kriminalitet och<br>exploatering senare<br>i livet |
 | Bästa<br>företagsklimatet i<br>Västsverige | Kommunen är en<br>möjliggörare för<br>entreprenörer och<br>företagsamma<br>människor. |  | Genomföra<br>utredning kring<br>konkurrensutsättn<br>ing av daglig<br>verksamhet | Förbättrad kunskap<br>om hur<br>konkurrensutsättnin<br>g av daglig<br>verksamhet skulle<br>kunna komplettera<br>verksamhet i egen<br>regi och vilka<br>vinster som skulle<br>kunna följa av en<br>sådan utveckling. |
 
-<!-- sida 16 -->
+<!-- sida 18 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Förvaltningsbudget 2027
 
 10
 
-<!-- sida 17 -->
+<!-- sida 19 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Förvaltningsbudget 2027
@@ -679,7 +741,7 @@ för externa
 placeringslösningar.
 11
 
-<!-- sida 18 -->
+<!-- sida 20 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Förvaltningsbudget 2027
@@ -773,14 +835,14 @@ tillgänglig  och bidrar till att rätt
 stöd ges i rätt tid.
 12
 
-<!-- sida 19 -->
+<!-- sida 21 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Förvaltningsbudget 2027
 
 13
 
-[Tabell 19-21-1](handlingar.tabeller/19-21-1.csv)
+[Tabell 21-23-1](handlingar.tabeller/21-23-1.csv)
 
 | Kommunövergrip<br>ande mål | Fokusområden | Nämndmål | Aktiviteter | Förväntad effekt |
 | --- | --- | --- | --- | --- |
@@ -800,47 +862,61 @@ Förvaltningsbudget 2027
 |  | Identifiera och<br>avveckla<br>regelverk, rutiner<br>och arbetssätt<br>som skapar<br>onödigt krångel |  | Använda antipilot<br>som arbetssätt<br>inom fler<br>verksamhetsområ<br>den | Onödiga<br>arbetsuppgifter<br>förenklas eller tas<br>bort för att skapa<br>mer tid för<br>kärnuppdraget. |
 |  |  |  | Digitalisera våra<br>processer där så<br>är möjligt | Mer enhetliga<br>processer, minskad<br>administration och<br>dubbelregistrering |
 
-<!-- sida 20 -->
+<!-- sida 22 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Förvaltningsbudget 2027
 
 14
 
-<!-- sida 21 -->
+<!-- sida 23 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Förvaltningsbudget 2027
 
 15
 
-<!-- sida 22 -->
+<!-- sida 24 -->
 
 TJÄNSTESKRIVELSE
 
 Datum
-2026-11-30
+2026-11-12
 Diarienummer
-IF-2026-00305
+IF-2026-00296
 
-Förvaltningsbudget 2027
+Underlag till kommunbudget 2028, plan 2029- 2030
 
 Förslag till beslut
 
-Nämnden för Individ & Familjeomsorg noterar informationen till protokollet.
+Nämnden för Individ & Familjeomsorg godkänner underlag till kommunbudget 2028, plan 2029 -
+2030\.
 
 Sammanfattning av ärendet
 
-Nämnden för Individ & Familjeomsorg gav den 22 oktober 2026 förvaltningschefen i uppdrag att ta
-fram en förvaltningsbudget. Förvaltningsbudgeten beskriver vad förvaltningen kommer att göra under
-nästkommande år för att förflytta oss mot kommunövergripande mål och direktiv samt nämndens
-fokusområden och direktiv.
+I enlighet med anvisningar för kommunbudget ska nämnden godkänna underlag för kommunbudget
+2028, plan 2029 - 2030.
 
-Arbetet följs upp två gånger per år och återredovisas till nämnden i delårsrapportering och
-årsredovisning.
-Förvaltningsbudgeten inkluderar även en fördelning av de ekonomiska anslagen till budgetansvariga.
+Nämnderna uppmanas att inkomma med underlag som beskriver de utmaningar och möjligheter de har
+framför sig under perioden. Nämnden ska beskriva hur arbetet för att nå de kommunövergripande
+målen ser ut och hur nämndens specifikt arbetar med att förbättra bemötande och företagsklimatet.
+Vidare har nämnden möjlighet att kommentera de trender som lyfts i den kommungemensamma
+analysen eller lägga till trender som påverkar nämndens ansvarsområde. Nämnden kan föreslå nya
+eller förändrade fokusområden.
 
-1 (2)
+Beslutsunderlag
+
+Förvaltningen för Individ & Familjeomsorgs tjänsteskrivelse, 2026-11-12.
+Underlag till Kommunbudget 2028, plan 2029 – 2030 Individ & Familjeomsorg
+
+Beslutet skickas till
+Kommunfullmäktige
+
+Göran Hjertstrand                  Kamilla Julin
+
+Förvaltningschef                   Enhetschef Kansli & stöd
+
+1 (1)
 Kungsbacka kommun
 434 81 Kungsbacka
 Kamilla Julin
@@ -849,34 +925,7 @@ Enhetschef                                               Stadshuset, Storgatan 3
 Telefon 0300-83 40 00
 www.kungsbacka.se
 
-[Tabell 22-1](handlingar.tabeller/22-1.csv)
-
-| Ramfördelning/<br>anslagsbindningsnivå | Bokslut 2025 | Budget 2026 | Budget 2027 |
-| --- | --- | --- | --- |
-| Nämnd | -1 718 | -2 181 | -2 246 |
-| Stödfunktioner och<br>central verksamhet | -69 875 | -72 855 | -75 289 |
-| Myndighet, stöd och<br>behandling | -274 505 | -290 819 | -306 988 |
-| Bostad med särskild<br>service och personlig<br>assistans | -324 747 | -344 401 | -362 955 |
-| Stöd i hemmet och<br>sysselsättning | -113 188 | -116 921 | -123 183 |
-| Privat assistans | -52 169 | -55 166 | -51 637 |
-|  |  |  |  |
-| Summa | -836 202 | -882 343 | -922 298 |
-
-<!-- sida 23 -->
-
-KUNGSBACKA  KOMMUN
-2 (2)
-
-Beslutsunderlag
-
-Förvaltningen för Individ & Familjeomsorgs tjänsteskrivelse, 2026-11-30
-Förvaltningsbudget 2027
-
-Göran Hjertstrand                  Kamilla Julin
-
-Förvaltningschef                   Enhetschef Kansli & stöd
-
-<!-- sida 24 -->
+<!-- sida 25 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Underlag till kommunbudget 2028
@@ -887,7 +936,7 @@ Nämnden     för Individ &  Familjeomsorg
 
 1
 
-<!-- sida 25 -->
+<!-- sida 26 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Underlag till kommunbudget 2028
@@ -902,7 +951,7 @@ Innehållsförteckning
 
 2
 
-<!-- sida 26 -->
+<!-- sida 27 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Underlag till kommunbudget 2028
@@ -962,7 +1011,7 @@ lösningar för digitala insatser, trygghetsskapande teknik och digitala kontakt
 
 3
 
-<!-- sida 27 -->
+<!-- sida 28 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Underlag till kommunbudget 2028
@@ -1022,7 +1071,7 @@ förutsättningarna för tvångsvården har upphört.
 
 4
 
-<!-- sida 28 -->
+<!-- sida 29 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Underlag till kommunbudget 2028
@@ -1080,7 +1129,7 @@ Områden av särskild vikt bedöms vara:
 
 5
 
-<!-- sida 29 -->
+<!-- sida 30 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Underlag till kommunbudget 2028
@@ -1103,7 +1152,7 @@ arbetslivet för företagen. DV bidrar även med att utföra flertalet arbetsupp
 
 6
 
-<!-- sida 30 -->
+<!-- sida 31 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Underlag till kommunbudget 2028
@@ -1119,7 +1168,7 @@ EN HÅLLBAR UTVECKLING OCH EN HÄLSOSAM MILJÖ - FOKUSOMRÅDEN
 
 7
 
-[Tabell 30-1](handlingar.tabeller/30-1.csv)
+[Tabell 31-1](handlingar.tabeller/31-1.csv)
 
 | Förslag till nya fokusområden | Ta bort fokusområden |
 | --- | --- |
@@ -1128,7 +1177,7 @@ EN HÅLLBAR UTVECKLING OCH EN HÄLSOSAM MILJÖ - FOKUSOMRÅDEN
 |  |  |
 |  |  |
 
-[Tabell 30-2](handlingar.tabeller/30-2.csv)
+[Tabell 31-2](handlingar.tabeller/31-2.csv)
 
 | Indikator | Utvärde<br>ra A,<br>B, C | Målsättning<br>2027<br>(öka/minsk<br>a) | Kommentar nya förslag |
 | --- | --- | --- | --- |
@@ -1145,7 +1194,7 @@ EN HÅLLBAR UTVECKLING OCH EN HÄLSOSAM MILJÖ - FOKUSOMRÅDEN
 |  |  |  |  |
 |  |  |  |  |
 
-[Tabell 30-3](handlingar.tabeller/30-3.csv)
+[Tabell 31-3](handlingar.tabeller/31-3.csv)
 
 | Förslag till nya fokusområden | Ta bort fokusområden |
 | --- | --- |
@@ -1154,7 +1203,7 @@ EN HÅLLBAR UTVECKLING OCH EN HÄLSOSAM MILJÖ - FOKUSOMRÅDEN
 |  |  |
 |  |  |
 
-<!-- sida 31 -->
+<!-- sida 32 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Underlag till kommunbudget 2028
@@ -1162,7 +1211,7 @@ EN HÅLLBAR UTVECKLING OCH EN HÄLSOSAM MILJÖ - INDIKATORER
 
 8
 
-[Tabell 31-1](handlingar.tabeller/31-1.csv)
+[Tabell 32-1](handlingar.tabeller/32-1.csv)
 
 | Indikator | Utvärde<br>ra A, B,<br>C | Målsättning<br>2027<br>(öka/minsk<br>a) | Kommentar nya förslag |
 | --- | --- | --- | --- |
@@ -1181,7 +1230,7 @@ EN HÅLLBAR UTVECKLING OCH EN HÄLSOSAM MILJÖ - INDIKATORER
 | Andelen återbrukade möbler |  |  |  |
 | Vattenförbrukning för hushåll anslutna till<br>vattenledningsnätet. Liter/person och dygn |  |  |  |
 
-<!-- sida 32 -->
+<!-- sida 33 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Underlag till kommunbudget 2028
@@ -1194,56 +1243,6 @@ I KUNGSBACKA UTVECKLAS VI HELA LIVET- FOKUSOMRÅDEN
 I KUNGSBACKA UTVECKLAS VI HELA LIVET - INDIKATORER
 
 9
-
-[Tabell 32-1](handlingar.tabeller/32-1.csv)
-
-| Förslag till nya fokusområden | Ta bort fokusområden |
-| --- | --- |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-
-[Tabell 32-2](handlingar.tabeller/32-2.csv)
-
-| Indikator | Utvärde<br>ra A, B,<br>C | Målsättning<br>2027<br>(öka/minsk<br>a) | Kommentar nya förslag |
-| --- | --- | --- | --- |
-| Insikt, SKRs servicemätning av kommunernas<br>myndighetsutövning för företag. Nöjd-kund-index<br>utifrån sammanvägt betygsindex 0-100, för hur<br>företag i kommunen bedömer Kungsbacka<br>kommuns myndighetsutövning, vilket är en viktig<br>del av företagsklimatet. |  |  |  |
-| Svenskt Näringslivs attitydundersökning av<br>kommuners företagsklimat. Medelvärde utifrån<br>skala 1-6, där företag bedömer företagsklimatet i<br>Kungsbacka kommun. |  |  |  |
-| Sysselsatt dagbefolkning, antal |  |  |  |
-| Andel av sysselsatt dagbefolkning inom<br>Göteborgsregionen |  |  |  |
-| Företagsamhet, andel av invånare 16–74 år |  |  |  |
-| Småföretagarindex, ranking utifrån nio olika<br>dimensioner av företagande (Källa:<br>Småföretagarnas riksförbund) |  |  |  |
-
-[Tabell 32-3](handlingar.tabeller/32-3.csv)
-
-| Förslag till nya fokusområden | Ta bort fokusområden |
-| --- | --- |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-
-[Tabell 32-33-4](handlingar.tabeller/32-33-4.csv)
-
-| Indikator | Utvärde<br>ra A, B,<br>C | Målsättning<br>2027<br>(öka/minsk<br>a) | Kommentar nya förslag |
-| --- | --- | --- | --- |
-| Genomsnittligt meritvärde för grundskolans i<br>årskurs 9 (hemkommun). Meritvärdet utgörs av<br>summan av de 17 bästa betygen i elevens<br>slutbetyg och kan max vara 340. |  |  |  |
-| Genomsnittlig betygspoäng gymnasieelever med<br>examen (hemkommun) som kan vara max 20. |  |  |  |
-| Arbetslöshet för ungdomar 16–24 år i kommunen.<br>(Källa: Arbetsförmedlingen och SCB) |  |  |  |
-| Arbetslösa av befolkningen, 18–65 år (Källa:<br>Kolada) |  |  |  |
-| Kostnad utbetalt ekonomiskt bistånd, kr/invånare<br>(Kolada) |  |  |  |
-
-<!-- sida 33 -->
-
-Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
-Underlag till kommunbudget 2028
-
-ETT MEDSKAPANDE SAMHÄLLE OCH EN ÖPPEN ATTITYD- FOKUSOMRÅDEN
-
-ETT MEDSKAPANDE SAMHÄLLE OCH EN ÖPPEN ATTITYD - INDIKATORER
-
-10
 
 [Tabell 33-1](handlingar.tabeller/33-1.csv)
 
@@ -1258,6 +1257,56 @@ ETT MEDSKAPANDE SAMHÄLLE OCH EN ÖPPEN ATTITYD - INDIKATORER
 
 | Indikator | Utvärde<br>ra A, B,<br>C | Målsättning<br>2027<br>(öka/minsk<br>a) | Kommentar nya förslag |
 | --- | --- | --- | --- |
+| Insikt, SKRs servicemätning av kommunernas<br>myndighetsutövning för företag. Nöjd-kund-index<br>utifrån sammanvägt betygsindex 0-100, för hur<br>företag i kommunen bedömer Kungsbacka<br>kommuns myndighetsutövning, vilket är en viktig<br>del av företagsklimatet. |  |  |  |
+| Svenskt Näringslivs attitydundersökning av<br>kommuners företagsklimat. Medelvärde utifrån<br>skala 1-6, där företag bedömer företagsklimatet i<br>Kungsbacka kommun. |  |  |  |
+| Sysselsatt dagbefolkning, antal |  |  |  |
+| Andel av sysselsatt dagbefolkning inom<br>Göteborgsregionen |  |  |  |
+| Företagsamhet, andel av invånare 16–74 år |  |  |  |
+| Småföretagarindex, ranking utifrån nio olika<br>dimensioner av företagande (Källa:<br>Småföretagarnas riksförbund) |  |  |  |
+
+[Tabell 33-3](handlingar.tabeller/33-3.csv)
+
+| Förslag till nya fokusområden | Ta bort fokusområden |
+| --- | --- |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+
+[Tabell 33-34-4](handlingar.tabeller/33-34-4.csv)
+
+| Indikator | Utvärde<br>ra A, B,<br>C | Målsättning<br>2027<br>(öka/minsk<br>a) | Kommentar nya förslag |
+| --- | --- | --- | --- |
+| Genomsnittligt meritvärde för grundskolans i<br>årskurs 9 (hemkommun). Meritvärdet utgörs av<br>summan av de 17 bästa betygen i elevens<br>slutbetyg och kan max vara 340. |  |  |  |
+| Genomsnittlig betygspoäng gymnasieelever med<br>examen (hemkommun) som kan vara max 20. |  |  |  |
+| Arbetslöshet för ungdomar 16–24 år i kommunen.<br>(Källa: Arbetsförmedlingen och SCB) |  |  |  |
+| Arbetslösa av befolkningen, 18–65 år (Källa:<br>Kolada) |  |  |  |
+| Kostnad utbetalt ekonomiskt bistånd, kr/invånare<br>(Kolada) |  |  |  |
+
+<!-- sida 34 -->
+
+Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
+Underlag till kommunbudget 2028
+
+ETT MEDSKAPANDE SAMHÄLLE OCH EN ÖPPEN ATTITYD- FOKUSOMRÅDEN
+
+ETT MEDSKAPANDE SAMHÄLLE OCH EN ÖPPEN ATTITYD - INDIKATORER
+
+10
+
+[Tabell 34-1](handlingar.tabeller/34-1.csv)
+
+| Förslag till nya fokusområden | Ta bort fokusområden |
+| --- | --- |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+
+[Tabell 34-2](handlingar.tabeller/34-2.csv)
+
+| Indikator | Utvärde<br>ra A, B,<br>C | Målsättning<br>2027<br>(öka/minsk<br>a) | Kommentar nya förslag |
+| --- | --- | --- | --- |
 | Antal engagerade i Go Kungsbacka |  |  |  |
 | Antal föreningar som ansöker om bidrag för<br>medskapandeprojekt |  |  |  |
 | Andelen invånare som upplever ett gott<br>bemötande i kontakt med tjänsteperson i<br>kommunen (SCB medborgarundersökning) |  |  |  |
@@ -1265,7 +1314,7 @@ ETT MEDSKAPANDE SAMHÄLLE OCH EN ÖPPEN ATTITYD - INDIKATORER
 | Andel företagare som upplever att kommunen är<br>lyhörd och tillgänglig (SKR Insikt) |  |  |  |
 | Hållbart medarbetarengagemang, ett index för<br>medarbetarnas samlade uppfattning om<br>områdena motivation, ledarskap och styrning,<br>skala 1-100 enligt Medarbetarenkäten. Mätningen<br>görs vartannat år. |  |  |  |
 
-<!-- sida 34 -->
+<!-- sida 35 -->
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Underlag till kommunbudget 2028
@@ -1277,47 +1326,17 @@ Förslag på Nytt mål 2 - Fokusområden
 
 11
 
-[Tabell 34-1](handlingar.tabeller/34-1.csv)
-
-| Förslag på nytt mål | Förslag på nya fokusområden |
-| --- | --- |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-
-[Tabell 34-2](handlingar.tabeller/34-2.csv)
-
-| Indikator | Målsättning 2027<br>(öka/minska) | Kommentar nya förslag |
-| --- | --- | --- |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-
-[Tabell 34-3](handlingar.tabeller/34-3.csv)
-
-| Förslag på nytt mål | Förslag på nya fokusområden |
-| --- | --- |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-
-<!-- sida 35 -->
-
-Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
-Underlag till kommunbudget 2028
-Förslag på Nytt mål 2 - Indikatorer
-
-Förslag på Nytt mål 3 - Fokusområden
-
-12
-
 [Tabell 35-1](handlingar.tabeller/35-1.csv)
 
+| Förslag på nytt mål | Förslag på nya fokusområden |
+| --- | --- |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+
+[Tabell 35-2](handlingar.tabeller/35-2.csv)
+
 | Indikator | Målsättning 2027<br>(öka/minska) | Kommentar nya förslag |
 | --- | --- | --- |
 |  |  |  |
@@ -1327,7 +1346,7 @@ Förslag på Nytt mål 3 - Fokusområden
 |  |  |  |
 |  |  |  |
 
-[Tabell 35-2](handlingar.tabeller/35-2.csv)
+[Tabell 35-3](handlingar.tabeller/35-3.csv)
 
 | Förslag på nytt mål | Förslag på nya fokusområden |
 | --- | --- |
@@ -1340,17 +1359,15 @@ Förslag på Nytt mål 3 - Fokusområden
 
 Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
 Underlag till kommunbudget 2028
-Förslag på Nytt mål 3 - Indikatorer
+Förslag på Nytt mål 2 - Indikatorer
 
-Förslag på Nytt mål 4 - Fokusområden
+Förslag på Nytt mål 3 - Fokusområden
 
-Förslag på Nytt mål 4 - Indikatorer
-
-0
+12
 
 [Tabell 36-1](handlingar.tabeller/36-1.csv)
 
-| Indikator | Målsättning<br>2027<br>(öka/minsk<br>a) | Kommentar nya förslag |
+| Indikator | Målsättning 2027<br>(öka/minska) | Kommentar nya förslag |
 | --- | --- | --- |
 |  |  |  |
 |  |  |  |
@@ -1368,7 +1385,19 @@ Förslag på Nytt mål 4 - Indikatorer
 |  |  |
 |  |  |
 
-[Tabell 36-3](handlingar.tabeller/36-3.csv)
+<!-- sida 37 -->
+
+Nämnden för Individ & Familjeomsorg              Kungsbacka kommun
+Underlag till kommunbudget 2028
+Förslag på Nytt mål 3 - Indikatorer
+
+Förslag på Nytt mål 4 - Fokusområden
+
+Förslag på Nytt mål 4 - Indikatorer
+
+0
+
+[Tabell 37-1](handlingar.tabeller/37-1.csv)
 
 | Indikator | Målsättning<br>2027<br>(öka/minsk<br>a) | Kommentar nya förslag |
 | --- | --- | --- |
@@ -1379,54 +1408,25 @@ Förslag på Nytt mål 4 - Indikatorer
 |  |  |  |
 |  |  |  |
 
-<!-- sida 37 -->
+[Tabell 37-2](handlingar.tabeller/37-2.csv)
 
-TJÄNSTESKRIVELSE
+| Förslag på nytt mål | Förslag på nya fokusområden |
+| --- | --- |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
 
-Datum
-2026-11-12
-Diarienummer
-IF-2026-00296
+[Tabell 37-3](handlingar.tabeller/37-3.csv)
 
-Underlag till kommunbudget 2028, plan 2029- 2030
-
-Förslag till beslut
-
-Nämnden för Individ & Familjeomsorg godkänner underlag till kommunbudget 2028, plan 2029 -
-2030\.
-
-Sammanfattning av ärendet
-
-I enlighet med anvisningar för kommunbudget ska nämnden godkänna underlag för kommunbudget
-2028, plan 2029 - 2030.
-
-Nämnderna uppmanas att inkomma med underlag som beskriver de utmaningar och möjligheter de har
-framför sig under perioden. Nämnden ska beskriva hur arbetet för att nå de kommunövergripande
-målen ser ut och hur nämndens specifikt arbetar med att förbättra bemötande och företagsklimatet.
-Vidare har nämnden möjlighet att kommentera de trender som lyfts i den kommungemensamma
-analysen eller lägga till trender som påverkar nämndens ansvarsområde. Nämnden kan föreslå nya
-eller förändrade fokusområden.
-
-Beslutsunderlag
-
-Förvaltningen för Individ & Familjeomsorgs tjänsteskrivelse, 2026-11-12.
-Underlag till Kommunbudget 2028, plan 2029 – 2030 Individ & Familjeomsorg
-
-Beslutet skickas till
-Kommunfullmäktige
-
-Göran Hjertstrand                  Kamilla Julin
-
-Förvaltningschef                   Enhetschef Kansli & stöd
-
-1 (1)
-Kungsbacka kommun
-434 81 Kungsbacka
-Kamilla Julin
-(mobilnummer borttaget)                                                  Besöksadress
-Enhetschef                                               Stadshuset, Storgatan 37
-Telefon 0300-83 40 00
-www.kungsbacka.se
+| Indikator | Målsättning<br>2027<br>(öka/minsk<br>a) | Kommentar nya förslag |
+| --- | --- | --- |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
 
 <!-- sida 38 -->
 
@@ -1445,11 +1445,9 @@ kunna garantera goda förutsättningar inom bland annat boenden och i dagliga ve
 En av kommunens ekonomiskt utsatta grupper är några av dem med vissa
 funktionsnedsättningar. De har drabbats extra hårt av inflationen. Många av dessa har daglig
 verksamhet i kommunens regi. De har en dagersättning som idag är 108,50 kronor. Av denna
-summa betalar kommunen 36 kronor per dag. Resten betalas genom ett tidsbegränsat
+summa betalar kommunen 75 procent per dag. Resten betalas genom ett tidsbegränsat
 
-statsbidrag.
-
-Socialdemokraterna vill se ökade satsningar för målgruppen 2028.
+statsbidrag. Socialdemokraterna vill se ökade satsningar för målgruppen 2028.
 
 Personaltäthet ska höjas
 
@@ -1462,13 +1460,13 @@ Färdtjänst
 
 Färdtjänst är till för dem som har en funktionsnedsättning som inte är tillfällig, som har
 svårigheter att förflytta sig på egen hand eller att resa med allmänna kommunikationer.
+
 Färdtjänsten är alltså en ersättning av kollektivtrafik för denna grupp. I Kungsbacka har vi en
 underfinansierad budget för färdtjänsten vilket medför att Nämnden för Teknik tvingats
 besluta om att inrätta två betalzoner inom kommunen för färdtjänsten för att få budgeten
 att gå ihop. Detta drabbar gruppen som nämns ovan. Alla vi som har förmånen att inte vara i
 behov av färdtjänst reser med kollektivtrafiken och betalar för en zon i hela kommunen. En
 likvärdighet ska naturligtvis gälla för våra äldre och andra som har svårighet med att använda
-
 kollektivtrafiken.
 
 Direktiv, att förvaltningen får till uppdrag samverka med Teknik för att erbjuda målgrupp
