@@ -1,4 +1,4 @@
-"""Krav: K14, K18, K22, K26, K27, K28, K36, K37, K39 och K51 i docs/02-KRAV.md,
+"""Krav: K14, K18, K22, K26, K27, K28, K36, K37, K39, K47 och K51 i docs/02-KRAV.md,
 ADR-0074 och ADR-0083 för temat. Test: tests/test_webbplats.py och
 tests/test_tema.py.
 
@@ -12,6 +12,7 @@ from datetime import datetime
 from html import escape
 
 from kommunhandlingar.konfiguration import Kommun
+from kommunhandlingar.webbplats.adresser import rot
 from kommunhandlingar.webbplats.inbaddning import stil
 from kommunhandlingar.webbplats.meny import GEMENSAM, meny, sajtnamn
 
@@ -51,7 +52,7 @@ def sida(mall: Mall, adress: str, rubrik: str, innehall: str) -> str:  # noqa: P
 <h1>{escape(rubrik)}</h1>
 {innehall}
 </main>
-{sidfot(mall)}
+{sidfot(mall, rot(adress))}
 </body>
 </html>
 """
@@ -75,7 +76,7 @@ def lank(adress: str, text: str) -> str:
     return f'<a href="{escape(adress)}">{escape(text)}</a>'
 
 
-def sidfot(mall: Mall) -> str:
+def sidfot(mall: Mall, till_rot: str) -> str:
     repo, kod = escape(mall.repo), escape(KALLKOD)
     tid = mall.byggd.strftime("%Y-%m-%d %H:%M UTC")
     lankar = (
@@ -83,4 +84,5 @@ def sidfot(mall: Mall) -> str:
         if mall.repo == KALLKOD
         else f'Data: <a href="{repo}">{repo}</a>. Källkod: <a href="{kod}">{kod}</a>'
     )
-    return f"<footer><p>{lankar}. Sidan byggdes {tid}.</p></footer>"
+    ai = f'För AI-chattar: <a href="{till_rot}llms.txt">llms.txt</a>'
+    return f"<footer><p>{lankar}. {ai}. Sidan byggdes {tid}.</p></footer>"

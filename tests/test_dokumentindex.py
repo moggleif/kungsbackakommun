@@ -91,6 +91,7 @@ class TestIndex(Index):
         self.assertIn("## Exempelby kommun", text)
         self.assertIn("(exempelby/index.jsonl)", text)
         self.assertIn("[Översikt](exempelby.html)", text)
+        self.assertIn("(https://moggleif.github.io/giffa/llms.txt)", text)
         self.assertLess(
             text.index("[Barn- och ungdomsnämnden](exempelby/bun.html)"),
             text.index("[Förskole- och skolnämnden](exempelby/fsn.html)"),

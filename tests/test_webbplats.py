@@ -1,4 +1,4 @@
-"""Krav: K7 och K14 i docs/02-KRAV.md. Kod: src/kommunhandlingar/webbplats/."""
+"""Krav: K7, K14 och K47 i docs/02-KRAV.md. Kod: src/kommunhandlingar/webbplats/."""
 
 import shutil
 import tempfile
@@ -157,6 +157,7 @@ class TestSidor(unittest.TestCase):
             self.assertIn(f'href="{rot}exempelby/status.html"', html)
             self.assertIn(f'href="{REPO}"', html)
             self.assertIn("2026-10-07 20:15 UTC", html)
+            self.assertIn(f'För AI-chattar: <a href="{rot}llms.txt">llms.txt</a>', html)
 
     def test_luckorna_per_organ_med_kallor(self):
         html = self.statussida(

@@ -2206,7 +2206,9 @@ inte in. Det visar poolen som den är; versionerna står i git (ADR-0003).
   kommunfilens ordning och de filer skrivna för hand som kommunen har
   (kalendern, målen, uppföljningarna, spårfilerna och projekten), länkade
   med `<repo>/raw/main/`. Webbplatsens sidor länkas relativt. Där står
-  också paragraferna och hur `beslut` ska läsas.
+  också paragraferna och hur `beslut` ska läsas, och en länk till Giffås
+  `llms.txt`, ingången till projektets alla sajter. Varje sidas sidfot
+  länkar `llms.txt`, så att en AI-chatt som läser sidan utan skript hittar dit.
 
 ### Paragraferna och ärendena
 
@@ -2358,7 +2360,8 @@ varje push till `main`, för hand och när ett issue med etiketten
   "Kalender" när den finns, en undermeny per grupp och sist "Om poolen"
   med statussidan och avvikelserna, och ingen rubrik upprepar kommunens
   namn ([ADR-0082](decisions/0082-en-kommuns-grupper-ar-menyns-poster.md)). Sidan har också en
-  sidfot som länkar till repot och säger när sidan byggdes. En pool i
+  sidfot som länkar till repot och till `llms.txt` och säger när sidan
+  byggdes. En pool i
   ett eget datarepo, som Region Hallands (ADR-0080), länkar sitt data och
   sina issues där, och dokumentationen och källkoden i kommunhandlingar
   (`KALLKOD` i `webbplats/mall.py`). Raden till
