@@ -2360,7 +2360,8 @@ varje push till `main`, för hand och när ett issue med etiketten
   "Kalender" när den finns, en undermeny per grupp och sist "Om poolen"
   med statussidan och avvikelserna, och ingen rubrik upprepar kommunens
   namn ([ADR-0082](decisions/0082-en-kommuns-grupper-ar-menyns-poster.md)). Sidan har också en
-  sidfot som länkar till repot och säger när sidan byggdes. En pool i
+  sidfot som länkar till repot och till `llms.txt` och säger när sidan
+  byggdes. En pool i
   ett eget datarepo, som Region Hallands (ADR-0080), länkar sitt data och
   sina issues där, och dokumentationen och källkoden i kommunhandlingar
   (`KALLKOD` i `webbplats/mall.py`). Raden till

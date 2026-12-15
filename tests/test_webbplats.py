@@ -1,4 +1,4 @@
-"""Krav: K7 och K14 i docs/02-KRAV.md. Kod: src/kommunhandlingar/webbplats/."""
+"""Krav: K7, K14 och K47 i docs/02-KRAV.md. Kod: src/kommunhandlingar/webbplats/."""
 
 import shutil
 import tempfile
