@@ -1635,7 +1635,11 @@ och [Steg 3: indexet](03-ARKITEKTUR.md#steg-3-indexet). Issue
 - **Så** har den en `llms.txt` i roten som säger vad poolen är, hur
   kvaliteten och de obekräftade talen ska läsas, var fälten förklaras, och
   för varje kommun länkar till indexet, kommunens översikt, varje organs
-  sida och kommunens filer skrivna för hand som finns.
+  sida och kommunens filer skrivna för hand som finns. Den länkar också
+  Giffås `llms.txt`, ingången till projektets alla sajter.
+- **Givet** en sida på webbplatsen
+- **När** en AI-chatt läser den utan att köra skript
+- **Så** länkar sidfoten till `llms.txt` i webbplatsens rot.
 
 ## K48 — Protokollen går att läsa paragraf för paragraf
 

@@ -2206,7 +2206,9 @@ inte in. Det visar poolen som den är; versionerna står i git (ADR-0003).
   kommunfilens ordning och de filer skrivna för hand som kommunen har
   (kalendern, målen, uppföljningarna, spårfilerna och projekten), länkade
   med `<repo>/raw/main/`. Webbplatsens sidor länkas relativt. Där står
-  också paragraferna och hur `beslut` ska läsas.
+  också paragraferna och hur `beslut` ska läsas, och en länk till Giffås
+  `llms.txt`, ingången till projektets alla sajter. Varje sidas sidfot
+  länkar `llms.txt`, så att en AI-chatt som läser sidan utan skript hittar dit.
 
 ### Paragraferna och ärendena
 

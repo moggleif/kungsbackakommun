@@ -35,6 +35,9 @@ Paragraferna har en rad per paragraf i protokollen, med rubriken,
 diarienumren, beslutet och sidan där paragrafen börjar. `beslut` är `null`
 när paragrafen saknar rubriken Beslut eller beslutet når sidans slut;
 läs det då på sidan. `arenden` i indexet är protokollets alla diarienummer.
+
+Projektets andra sajter nås från
+[Giffås llms.txt](https://moggleif.github.io/giffa/llms.txt).
 """
 
 
