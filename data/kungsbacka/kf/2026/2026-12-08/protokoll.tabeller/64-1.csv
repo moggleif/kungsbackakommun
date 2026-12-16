@@ -1,0 +1,10 @@
+Partigrupp,Partigruppsordning
+M,"M, KD, C, L, SD, S"
+C,"C, M, L, KD, MP, S, V, SD"
+L,"L, M, KD, C, SD"
+KD,"KD, M, L, C, SD, KB, S, MP, V"
+KB,KB
+MP,"MP, V, S, C, L, M, KD, KB"
+S,"S, V, MP, C, L, M, KD"
+V,"V, S, MP, C, KB, L, KD, M, SD"
+SD,"SD, KD, M, L, KB"
