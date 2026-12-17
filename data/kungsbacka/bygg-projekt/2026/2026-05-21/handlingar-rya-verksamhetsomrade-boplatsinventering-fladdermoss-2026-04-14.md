@@ -8,7 +8,7 @@ namn: rya-verksamhetsomrade-boplatsinventering-fladdermoss-2026-04-14
 kallnyckel: sitevision:18.1b92000c19e48bc807f374d
 tidigare_kallnycklar: []
 arenden: null
-kalla_url: https://kungsbacka.se/download/18.1b92000c19e48bc807f374d/1779363702817/Boplatsinventering%20fladderm%C3%B6ss%202026-04-14.pdf
+kalla_url: https://kungsbacka.se/download/18.1b92000c19e48bc807f374d/1797515090817/Boplatsinventering%20fladderm%C3%B6ss%202026-04-14.pdf
 sha256: ac93f6dd9dc96a35a7fd80d30d7fbc945771274b668ab42767ca275062aee25d
 bytes: 10157548
 sidor: 35
