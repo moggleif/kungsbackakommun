@@ -8,7 +8,7 @@ namn: vatten-och-spillvattenutbyggnad-i-vastra-runsas-vatten-och-avlopp-taxa-202
 kallnyckel: sitevision:18.58e850c319b35598f8642a
 tidigare_kallnycklar: []
 arenden: null
-kalla_url: https://kungsbacka.se/download/18.58e850c319b35598f8642a/1766132445512/Vatten%20och%20avlopp,%20taxa%202026.pdf
+kalla_url: https://kungsbacka.se/download/18.58e850c319b35598f8642a/1766132445512/Vatten%20och%20avlopp%202026,%20taxa.pdf
 sha256: afc6dbc5aea2888a8af6014371cd2a81efd32f313a796468502b675e073d096b
 bytes: 173227
 sidor: 15
