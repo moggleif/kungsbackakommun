@@ -70,7 +70,7 @@ jobs:
       - name: Kända sårbarheter i projektets beroenden, ur låsfilen
         # Undantag: GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940) gäller Pillows
         # ImageMath, som varken koden eller beroendena anropar, och har ingen
-        # rättad version. Tas bort när Dependabot för in en Pillow som rättar den.
+        # rättad version. Tas bort när en Pillow som rättar den finns (#632).
         run: >-
           pip-audit --disable-pip --require-hashes
           --ignore-vuln GHSA-rr9w-vmjp-9cg9
