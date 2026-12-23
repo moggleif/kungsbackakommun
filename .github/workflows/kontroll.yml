@@ -68,4 +68,10 @@ jobs:
       - name: Datakontrollerna (K11)
         run: python -m kommunhandlingar.datakontroll data
       - name: Kända sårbarheter i projektets beroenden, ur låsfilen
-        run: pip-audit --disable-pip --require-hashes -r "${{ steps.installera.outputs.krav }}"
+        # Undantag: GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940) gäller Pillows
+        # ImageMath, som varken koden eller beroendena anropar, och har ingen
+        # rättad version. Tas bort när en Pillow som rättar den finns (#632).
+        run: >-
+          pip-audit --disable-pip --require-hashes
+          --ignore-vuln GHSA-rr9w-vmjp-9cg9
+          -r "${{ steps.installera.outputs.krav }}"
