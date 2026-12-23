@@ -62,7 +62,7 @@ coverage report --sort=cover
 npx eslint
 npm test
 npx markdownlint-cli2 <ändrade .md-filer>
-pip-audit --disable-pip --require-hashes -r .venv/krav.txt
+pip-audit --disable-pip --require-hashes --ignore-vuln GHSA-rr9w-vmjp-9cg9 -r .venv/krav.txt
 ```
 
 Testerna körs under `coverage` (K75, ADR-0102): `coverage report` visar
@@ -81,7 +81,10 @@ kontrollerar rader per funktion och fil, som ruff saknar regler för.
 Markdown-lint (ADR-0021) körs med [markdownlint-cli2](https://www.npmjs.com/package/markdownlint-cli2)
 och Node på de `.md` som ändrats, med reglerna i
 `.markdownlint-cli2.jsonc`; hela poolen tar en halvtimme. `pip-audit`
-letar efter kända sårbarheter i projektets beroenden, och Dependabot
+letar efter kända sårbarheter i projektets beroenden. En sårbarhet som
+saknar rättad version och gäller en del av beroendet som poolen inte
+använder undantas med `--ignore-vuln`, med skälet i `kontroll.yml`, tills
+en rättad version finns. Dependabot
 (`.github/dependabot.yml`) föreslår nya versioner av beroendena, av ruff,
 pip-audit och coverage, av npm-paketen och av Actions. CI
 kontrollerar också att inga binärer är incheckade.
