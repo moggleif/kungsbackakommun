@@ -159,7 +159,7 @@ En ny ADR här tar numret efter det högsta i indexet och i tabellen.
 | 0112 | [Text snett och upp och ned räknas som text på högkant](0112-snett-och-upp-och-ned-som-hogkant.md) | accepted (0136 märker sidan osäker när sådan text ändrar tabellerna) |
 | 0113 | [Varje sammanträde med kallelse får sin sida, i alla organ och alla år](0113-varje-sammantrade-med-kallelse-far-sin-sida.md) | accepted |
 | 0114 | [Fokusområden står under kommunmålets spår också när budgeten skrev målet på ett annat sätt](0114-fokusomraden-under-ett-omdopt-kommunmal.md) | proposed |
-| 0115 | [Hämtningen tar bara https och har tak, stora sidor renderas inte, och nattkörningens gren mergas bara när den ändrar data](0115-sakerhetsgranser-for-hamtning-och-nattkorning.md) | accepted (0117 låser de transitiva beroendena, 0118 tar bort skrivrätten från jobben som läser det hämtade) |
+| 0115 | [Hämtningen tar bara https och har tak, stora sidor renderas inte, och nattkörningens gren mergas bara när den ändrar data](0115-sakerhetsgranser-for-hamtning-och-nattkorning.md) | accepted (0117 låser de transitiva beroendena, 0118 tar bort skrivrätten från jobben som läser det hämtade, 0149 släpper igenom `hamtningslage/`) |
 | 0117 | [Hela beroendeträdet installeras ur incheckade låsfiler med hashar: `uv.lock` för Python och `package-lock.json` för npm](0117-transitiva-beroenden-installeras-ur-lasfiler.md) | accepted |
 | 0118 | [Nattkörningens jobb som läser det hämtade har bara läsrätt, och ett eget jobb pushar grenen](0118-nattkorningens-tolkning-utan-skrivratt.md) | accepted |
 | 0116 | [Väg H bekräftar inte en rad med ett o som kan vara en nolla, och facit räknar inte utfyllnad under ett tecken](0116-vag-h-och-ett-o-som-kan-vara-en-nolla.md) | accepted (0138 tar också bort tecken som inte syns ur facit) |
@@ -176,3 +176,4 @@ En ny ADR här tar numret efter det högsta i indexet och i tabellen.
 | 0144 | [Korten länkar till punkten vars beslut steget är, och frågorna följs som interpellationerna](0144-fragor-och-kortens-lank-till-punkten.md) | accepted |
 | 0147 | [Inspelningarna står i en fil skriven för hand och länkas från sammanträdets sida](0147-inspelningarna-lankas-fran-sammantradets-sida.md) | accepted |
 | 0148 | [Inspelningens textning hämtas av ett kommando och lagras som Markdown bredvid poolen](0148-textningen-lagras-som-markdown.md) | accepted |
+| 0149 | [Hämtningsläget skrivs av steg 2 i en egen fil](0149-hamtningslaget-skrivs-av-steg-2.md) | accepted |

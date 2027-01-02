@@ -69,6 +69,7 @@ krav eller ett test. Det betyder:
 | En kommuns inspelade sammanträden               | `inspelningar/<kommun>.csv`        |
 | En inspelnings textning som text                | `textningar/<kommun>/`             |
 | Varje ny version av ett dokument, sedd i källan | `versioner/<kommun>.csv`           |
+| Hittade och hämtade dokument, för startsidan    | `hamtningslage/<kommun>.json`      |
 | En kommuns nämndmål och direktiv över tid       | `mal/<kommun>.csv`                 |
 | Nämndernas uppföljningar av målen i protokollen | `uppfoljningar/<kommun>.csv`       |
 | En kommuns lokalbehov steg för steg över tid    | `lokalbehov/<kommun>.csv`          |

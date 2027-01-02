@@ -462,7 +462,7 @@ Luckorna räknas fram ur poolen när webbplatsen byggs och lagras inte
 - **När** den ska checka in
 - **Så** körs datakontrollerna först, och bara om de går igenom checkas
   ändringen in, på en egen gren som en commit per del som bara rör filer
-  under `data/` och `versioner/` (K53);
+  under `data/`, `versioner/` (K53) och `hamtningslage/` (K125);
   den når `main` genom en PR där samma kontroller körs igen
   (ADR-0015).
 
@@ -2820,8 +2820,8 @@ minnet, eller föra in kod i `main`.
   av figurer renderar den i en så liten skala att bilden håller sig under
   Pillows varningsgräns.
 
-- **Givet** en gren från nattkörningen som ändrar något utanför `data/`
-  och `versioner/`, flyttar en fil dit från annat håll, lägger en
+- **Givet** en gren från nattkörningen som ändrar något utanför `data/`,
+  `versioner/` och `hamtningslage/`, flyttar en fil dit från annat håll, lägger en
   symbolisk länk eller en undermodul där, eller har en merge-commit
 - **När** jobbet som pushar grenen och öppnar PR:en körs
 - **Så** pushas grenen inte, ingen PR öppnas, ingen automatisk merge slås
@@ -3322,3 +3322,22 @@ textning hos plattformen, och textning är text som poolen kan lagra
 - **När** kommandot körs
 - **Så** stoppas det med "Stoppad: " och vad som är fel, och ingen fil
   skrivs för den raden.
+
+## K125 — Hämtningsläget går att läsa utifrån
+
+Hur står i [Hämtningsläget](03-ARKITEKTUR.md#hämtningsläget).
+Issue [#662](https://github.com/moggleif/kungsbackakommun/issues/662).
+PolitikSveriges startsida visar på en karta hur långt hämtningen kommit i
+varje kommun och region, och behöver talen från varje datarepo.
+
+- **Givet** en kandidatlista ur de levande källorna
+- **När** steg 2 är klart, eller en del av det
+- **Så** står det i `hamtningslage/<kommun>.json` hur många dokument
+  källorna har, och hur många av dem som är hämtade. Ett dokument som
+  väntar eller inte gick att hämta är hittat men inte hämtat. En fil som
+  upptäckten inte kunde göra till en kandidat är inte hittad.
+
+- **Givet** arkivets kandidatlista
+- **När** steg 2 körs med `--arkiv`
+- **Så** ändras inte filen: arkivet fyller luckor i det som källorna inte
+  längre har.

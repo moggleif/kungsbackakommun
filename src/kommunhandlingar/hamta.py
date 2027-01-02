@@ -1,7 +1,8 @@
-"""Krav: K4–K6, K8, K9, K11, K13, K16, K52, K53 och K79 i docs/02-KRAV.md,
-ADR-0004, ADR-0018, ADR-0019, ADR-0075, ADR-0077 och ADR-0088. Test:
+"""Krav: K4–K6, K8, K9, K11, K13, K16, K52, K53, K79 och K125 i docs/02-KRAV.md,
+ADR-0004, ADR-0018, ADR-0019, ADR-0075, ADR-0077, ADR-0088 och ADR-0149. Test:
 tests/test_hamta.py, tests/test_hamta_kommando.py, tests/test_omkonvertering.py,
-tests/test_tidsbudget.py och tests/test_versionslogg.py.
+tests/test_tidsbudget.py, tests/test_versionslogg.py och
+tests/test_hamtningslage.py.
 
 Steg 2: `python -m kommunhandlingar.hamta <kommunfil> <arbetskatalog>
 [--arkiv] [--start N] [--del MINUTER] [--utan-omkonvertering]`. Läser
@@ -14,7 +15,8 @@ med kod 4 när kandidater väntar inom budgeten; en kandidat som redan
 provats i körningen tas inte om i nästa del (K11, ADR-0088). Utan
 `--arkiv` får `versioner/<kommun>.csv` en rad för varje dokument som kom in
 nytt, med en ny adress eller med en ny sha256, också när steg 2 stoppas av
-ett fel. Med `--utan-omkonvertering` tas bara det nya och ändrade, så att
+ett fel, och `hamtningslage/<kommun>.json` skrivs när steg 2 är klart. Med
+`--utan-omkonvertering` tas bara det nya och ändrade, så att
 mötessidorna inte väntar på omkonverteringen.
 """
 
@@ -26,6 +28,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 from kommunhandlingar import (
+    hamtningslage,
     konfiguration,
     omkonvertering,
     pool,
@@ -105,6 +108,8 @@ def main(arg: argparse.Namespace) -> int:
     logg = None if steg.arkiv else steg.data.parent / "versioner" / f"{steg.kommun}.csv"
     korning = steg2(steg, att_prova, mjuk, logg)
     provade.skriv(provfil, korning.provade)
+    if not steg.arkiv:
+        hamtningslage.skriv(steg)
     for text, antal in sorted(korning.utfall.items()):
         print(f"{antal} {text}")
     return slutkod(korning.utfall, arg.start, mjuk)
