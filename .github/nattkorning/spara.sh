@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Checkar in det klara: datakontrollerna, bara textfiler under data/,
 # versioner/ och hamtningslage/, och en commit (K11, ADR-0088).
-# Varje fel stoppar körningen; det som redan checkats in följer med i jobbets bundle. Jobbet kan inte
-# pusha; det gör PR-jobbet (K95, ADR-0118).
+# Varje fel stoppar körningen; det som redan checkats in följer med i
+# jobbets bundle. Jobbet kan inte pusha; det gör PR-jobbet (K95, ADR-0118).
 # Användning: spara.sh <commit-meddelande>
 set -euo pipefail
 python -m kommunhandlingar.datakontroll data
