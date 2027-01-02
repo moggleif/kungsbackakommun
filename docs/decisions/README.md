@@ -176,3 +176,4 @@ En ny ADR här tar numret efter det högsta i indexet och i tabellen.
 | 0144 | [Korten länkar till punkten vars beslut steget är, och frågorna följs som interpellationerna](0144-fragor-och-kortens-lank-till-punkten.md) | accepted |
 | 0147 | [Inspelningarna står i en fil skriven för hand och länkas från sammanträdets sida](0147-inspelningarna-lankas-fran-sammantradets-sida.md) | accepted |
 | 0148 | [Inspelningens textning hämtas av ett kommando och lagras som Markdown bredvid poolen](0148-textningen-lagras-som-markdown.md) | accepted |
+| 0149 | [Hämtningsläget skrivs av steg 2 i en egen fil](0149-hamtningslaget-skrivs-av-steg-2.md) | accepted |

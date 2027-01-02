@@ -173,8 +173,8 @@ två startas står i K11.
   GitHubs gräns ([Actions limits](https://docs.github.com/en/actions/reference/limits),
   kontrollerat 2026-10-07); ändrar GitHub gränsen ändras budgeten.
 - **Datakontrollerna körs innan något checkas in**, och sedan att bara
-  filer under `data/` och `versioner/` har ändrats och att inget av dem är
-  binärt. Faller något checkas ingenting mer in.
+  filer under `data/`, `versioner/` och `hamtningslage/` har ändrats och
+  att inget av dem är binärt. Faller något checkas ingenting mer in.
 - **Varje jobb får en egen gren**,
   `nattkorning/<datum>-<körningens id>-<försök>-moten` och `-arkiv`, och datat
   når `main` genom en PR, där "Ren kod och tester" kör samma
@@ -195,8 +195,8 @@ två startas står i K11.
   bundlens commitar ur artefakten, och kör ingenting ur repot. Det pushar
   ingenting om grennamnet inte är körningens och delens, i något försök,
   eller om grenen
-  ändrar något annat än vanliga filer i `data/` och `versioner/` eller har
-  en merge-commit (K92, ADR-0115). Annars pushar det grenen med jobbets
+  ändrar något annat än vanliga filer i `data/`, `versioner/` och
+  `hamtningslage/` eller har en merge-commit (K92, ADR-0115). Annars pushar det grenen med jobbets
   egen token.
 - **Körningen öppnar PR:en själv** när hemligheten `NATTKORNING_TOKEN`
   finns, och slår på automatisk merge för den prövade commiten, i samma
@@ -232,7 +232,8 @@ Datakontrollerna, i körningen och i CI
   bort, enligt [Personuppgifter](#personuppgifter).
 
 Bara i körningen, eftersom en vanlig PR ändrar kod och dokument: att
-körningen bara har ändrat filer under `data/` och `versioner/`.
+körningen bara har ändrat filer under `data/`, `versioner/` och
+`hamtningslage/`.
 
 ### Gränssnittet mot datarepon
 
@@ -260,12 +261,29 @@ namn (K74):
   [ADR-0133](decisions/0133-kommunfilen-provas-med-ett-kommando.md)).
 - `python -m kommunhandlingar.textning <kommunfil>`, som skriver inspelningarnas textning och stoppar med "Stoppad: " (K124).
 - `from kommunhandlingar.konfiguration import las`.
+- `hamtningslage/<kommun>.json`, som steg 2 skriver och PolitikSveriges
+  startsida läser ([Hämtningsläget](#hämtningsläget), K125).
 - Katalogerna: kommunfilen ligger i en katalog i repots rot, och
   `hamtning.toml` och `data/` ligger i roten.
 - Paketdatat: varje fil i `webbplats/` som inte är Python följer med
   paketet genom mönstren i `pyproject.toml`.
 
 Ändras något i listan behöver datarepona ändras när de höjer sin version.
+
+### Hämtningsläget
+
+Hur och varför står i
+[ADR-0149](decisions/0149-hamtningslaget-skrivs-av-steg-2.md) (K125).
+
+`hamtningslage/<kommun>.json` skrivs när steg 2 utan `--arkiv` är klart,
+också efter en del, och har två heltal:
+
+| Fält      | Värde                                                            |
+| --------- | ---------------------------------------------------------------- |
+| `hittade` | Antalet källnycklar i den senaste upptäckten av de levande källorna. |
+| `hamtade` | Hur många av dem som poolen har, med en annan `kvalitet` än `ej-hamtad` eller som en tidigare källnyckel. |
+
+Filen har ingen tid, så att en körning utan ändringar inte ger en PR.
 
 ### Versionsloggen
 
@@ -405,6 +423,7 @@ kalender/<kommun>.csv  sammanträdena i kalendern, skrivna för hand (K22)
 inspelningar/<kommun>.csv  inspelade sammanträden, skrivna för hand (K123)
 textningar/<kommun>/<organ>/<år>/<datum>.md  en inspelnings textning, skriven av kommandot (K124)
 versioner/<kommun>.csv varje ny version från en levande källa, skriven av steg 2 (K53)
+hamtningslage/<kommun>.json hittade och hämtade dokument, skriven av steg 2 (K125)
 mal/<kommun>.csv       nämndernas mål och direktiv, skrivna för hand (K26)
 uppfoljningar/<kommun>.csv  nämndernas uppföljningar av målen i protokollen (K28)
 lokalbehov/<kommun>.csv  nämndernas lokalbehov steg för steg, skrivna för hand (K36)

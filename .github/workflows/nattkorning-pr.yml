@@ -3,8 +3,8 @@
 # nattkörningen som har skrivrätt och token, och det kör ingenting ur repot
 # eller ur det hämtade. Båda nattkörningens jobb anropar det (ADR-0077).
 # Commitarna kommer som en git-bundle i en artefakt från jobbet som läst
-# PDF:erna, och pushas bara om de ändrar enbart data/ och versioner/: ett
-# jobb som tagits över av en fil det läst ska varken kunna pusha eller
+# PDF:erna, och pushas bara om de ändrar enbart data/, versioner/ och
+# hamtningslage/: ett jobb som tagits över av en fil det läst ska varken kunna pusha eller
 # föra in kod i main (K92, K95, ADR-0115, ADR-0118).
 name: Nattkörningens gren och PR
 
@@ -68,8 +68,8 @@ jobs:
           name: ${{ steps.namnet.outputs.artefakt }}
           path: ${{ runner.temp }}/gren
       # Utan token: bundlen kommer från jobbet som läst PDF:erna. Bara
-      # vanliga filer och borttagningar under data/ och versioner/, inga
-      # namnbyten, länkar eller undermoduler, och inga merge-commits, så
+      # vanliga filer och borttagningar under data/, versioner/ och
+      # hamtningslage/, inga namnbyten, länkar eller undermoduler, och inga merge-commits, så
       # att diffen från merge-basen är det som mergas (ADR-0115).
       - id: provning
         env:
@@ -86,11 +86,11 @@ jobs:
             refs/remotes/main...refs/remotes/gren)
           # grep ger 1 när allt är data; ett annat fel stoppar steget.
           UTANFOR=$(grep -Ev \
-            $'^:[0-7]{6} (100644|100755|000000) [0-9a-f]{40} [0-9a-f]{40} [AMD]\t(data|versioner)/' \
+            $'^:[0-7]{6} (100644|100755|000000) [0-9a-f]{40} [0-9a-f]{40} [AMD]\t(data|versioner|hamtningslage)/' \
             <<< "$ANDRAT" || [ $? -eq 1 ])
           if [ -n "$MERGES$UTANFOR" ]; then
             printf '%s\n' "$MERGES" "$UTANFOR"
-            echo "Grenen \`$GREN\` ändrar annat än filer i data/ och versioner/; den pushas inte (ADR-0115)." \
+            echo "Grenen \`$GREN\` ändrar annat än filer i data/, versioner/ och hamtningslage/; den pushas inte (ADR-0115)." \
               | tee -a "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
