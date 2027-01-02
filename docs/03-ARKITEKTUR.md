@@ -281,9 +281,11 @@ också efter en del, och har två heltal:
 | Fält      | Värde                                                            |
 | --------- | ---------------------------------------------------------------- |
 | `hittade` | Antalet källnycklar i den senaste upptäckten av de levande källorna. |
-| `hamtade` | Hur många av dem som poolen har, med en annan `kvalitet` än `ej-hamtad` eller som en tidigare källnyckel. |
+| `hamtade` | Hur många av dem som är källnyckel, nu eller tidigare, för ett dokument i poolen med en annan `kvalitet` än `ej-hamtad`. |
 
-Filen har ingen tid, så att en körning utan ändringar inte ger en PR.
+Filen har ingen tid, så att en körning utan ändringar inte ger en PR. En
+fil som upptäckten inte kunde göra till en kandidat räknas inte som
+hittad. Är `hittade` 0 är läget okänt, inte 0 %.
 
 ### Versionsloggen
 

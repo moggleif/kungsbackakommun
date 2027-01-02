@@ -6,23 +6,24 @@ dem som är hämtade. Formatet står i docs/03-ARKITEKTUR.md#hämtningsläget.
 
 import json
 
-from kommunhandlingar.konvertering.kvalitet import EJ_HAMTAD
+from kommunhandlingar import frontmatter
+from kommunhandlingar.arkivluckor import hel
+from kommunhandlingar.pool import Pool
 from kommunhandlingar.poolskrivning import Steg2
 
 
-def ar_hamtad(steg: Steg2, kallnyckel: str) -> bool:
-    if kallnyckel in steg.pool.tidigare:
-        return True
-    sokvag = steg.pool.efter_nyckel.get(kallnyckel)
-    return bool(sokvag) and steg.pool.efter_sokvag[sokvag]["kvalitet"] != EJ_HAMTAD
-
-
-def rakna(steg: Steg2) -> dict[str, int]:
-    hamtade = sum(ar_hamtad(steg, nyckel) for nyckel in steg.nycklar)
-    return {"hittade": len(steg.nycklar), "hamtade": hamtade}
+def hamtade(pool: Pool) -> set[str]:
+    """Källnycklarna, också de tidigare, för varje dokument som är hämtat."""
+    nycklar = set()
+    for falt in filter(hel, pool.efter_sokvag.values()):
+        nycklar.add(falt["kallnyckel"])
+        nycklar.update(frontmatter.lista(falt["tidigare_kallnycklar"]))
+    return nycklar
 
 
 def skriv(steg: Steg2) -> None:
+    antal = len(steg.nycklar & hamtade(steg.pool))
     fil = steg.data.parent / "hamtningslage" / f"{steg.kommun}.json"
     fil.parent.mkdir(exist_ok=True)
-    fil.write_text(json.dumps(rakna(steg)) + "\n", encoding="utf-8")
+    lage = {"hittade": len(steg.nycklar), "hamtade": antal}
+    fil.write_text(json.dumps(lage) + "\n", encoding="utf-8")

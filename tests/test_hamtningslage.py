@@ -24,18 +24,28 @@ class TestHamtningslaget(Kommandofall):
         self.kor("--del", str(DEL), klocka=self.efter_forsta)
         self.assertEqual(self.lage(), {"hittade": 3, "hamtade": 1})
 
-    def test_en_tidigare_kallnyckel_ar_hamtad(self):
-        self.kor()
+    def byt_till_tidigare(self):
         md = next((self.rot / "data").rglob("protokoll.md"))
         text = md.read_text(encoding="utf-8")
         nya = text.replace("kallnyckel: s:1\n", "kallnyckel: s:9\n").replace(
             "tidigare_kallnycklar: []\n", "tidigare_kallnycklar: [s:1]\n"
         )
         md.write_text(nya, encoding="utf-8")
+
+    def test_en_tidigare_kallnyckel_ar_hamtad(self):
+        self.kor()
+        self.byt_till_tidigare()
         self.klient.anrop.clear()
         self.kor()
         self.assertEqual(self.klient.anrop, [])
         self.assertEqual(self.lage(), {"hittade": 3, "hamtade": 3})
+
+    def test_en_tidigare_kallnyckel_for_ett_ohamtat_dokument_ar_inte_hamtad(self):
+        self.klient.filer["u1"] = "fel:http-404"
+        self.kor()
+        self.byt_till_tidigare()
+        self.kor()
+        self.assertEqual(self.lage(), {"hittade": 3, "hamtade": 2})
 
     def test_arkivet_skriver_inget_lage(self):
         self.kor("--arkiv")

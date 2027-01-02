@@ -41,14 +41,18 @@ natt.
 * Bra, eftersom andelen också är rätt mitt i den första hämtningen.
 * Bra, eftersom en fil som saknas betyder att läget är okänt.
 * Dåligt, eftersom nattkörningens prövning av vilka filer som får
-  ändras släpper igenom en katalog till, här och i datarepona.
+  ändras släpper igenom en katalog till, här och i datarepona. Ett
+  datarepo måste släppa igenom den senast i den PR som höjer
+  `kodversion.txt` hit, annars stoppas dess nattkörning.
+* Dåligt, eftersom en källa som slutat svara inte syns i filen: steg 2
+  körs då inte, och de gamla talen står kvar.
 * Neutralt, eftersom ett dokument som källan har men som inte går att
-  hämta håller andelen under 100 %.
+  hämta håller andelen under 100 %, också en fil utan datum (ADR-0137).
 
 ### Confirmation
 
 `tests/test_hamtningslage.py` prövar talen när allt är hämtat, när en fil
-saknas, efter en del och för en tidigare källnyckel, och att arkivet inte
+saknas, efter en del och för en tidigare källnyckel, hämtad eller inte, och att arkivet inte
 skriver filen.
 
 ## Pros and Cons of the Options
@@ -69,3 +73,11 @@ skriver filen.
 * Bra, eftersom inget ändras här.
 * Dåligt, eftersom loggen kräver inloggning, raderas efter en tid och
   inte har ett format att lita på.
+
+## More Information
+
+Projektägaren bad 2027-01-02 om en karta på PolitikSveriges startsida där
+rött är under 20 % och grönt över 98 % av dokumenten. Formatet och platsen
+är AI-agentens förslag, som projektägaren tar ställning till när PR:en
+mergas. Region Hallands körning 2027-01-01 hade 22 161 kandidater, varav
+21 963 hämtade (99,1 %), och Kungsbackas 2 575, varav 2 574.

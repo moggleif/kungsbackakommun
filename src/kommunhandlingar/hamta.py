@@ -1,7 +1,8 @@
 """Krav: K4–K6, K8, K9, K11, K13, K16, K52, K53, K79 och K125 i docs/02-KRAV.md,
 ADR-0004, ADR-0018, ADR-0019, ADR-0075, ADR-0077, ADR-0088 och ADR-0149. Test:
 tests/test_hamta.py, tests/test_hamta_kommando.py, tests/test_omkonvertering.py,
-tests/test_tidsbudget.py och tests/test_versionslogg.py.
+tests/test_tidsbudget.py, tests/test_versionslogg.py och
+tests/test_hamtningslage.py.
 
 Steg 2: `python -m kommunhandlingar.hamta <kommunfil> <arbetskatalog>
 [--arkiv] [--start N] [--del MINUTER] [--utan-omkonvertering]`. Läser
